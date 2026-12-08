@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07130d">
+  <meta name="description" content="Privacy Notice and data protection information for the Nigeria Election Intelligence System (NEIS).">
+  <title>Privacy Notice &amp; Data Protection Charter | NEIS 2027</title>
+  <link rel="canonical" href="https://neis.ng/privacy">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/neis-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Open Graph / Twitter Card Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NEIS">
+  <meta property="og:title" content="Privacy Notice &amp; Data Protection Charter | NEIS">
+  <meta property="og:description" content="How NEIS describes privacy, data handling and rights across its civic products.">
+  <meta property="og:url" content="https://neis.ng/privacy">
+  <meta property="og:image" content="https://neis.ng/assets/img/Gemini_Generated_Image_25vip125vip125vi.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEIS Privacy Notice &amp; Data Protection Charter">
+  <meta name="twitter:description" content="Privacy Notice and data protection information for NEIS products and services.">
+
+  <!-- Theme Bootstrapper (FOUC Prevention) -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('neis-theme');
+      if (!savedTheme) savedTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch(e) {}
+  </script>
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://neis.ng/#organization",
+        "name": "Nigeria Election Intelligence System",
+        "alternateName": "NEIS",
+        "url": "https://neis.ng/",
+        "logo": "https://neis.ng/assets/img/Neis_Logo.svg",
+        "description": "Independent, non-partisan election intelligence and civic technology platform for Nigeria."
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://neis.ng/privacy#webpage",
+        "name": "Privacy Notice & Data Protection Charter",
+        "description": "Privacy Notice and data protection information for NEIS products and services.",
+        "url": "https://neis.ng/privacy",
+        "inLanguage": "en-NG",
+        "publisher": { "@id": "https://neis.ng/#organization" },
+        "datePublished": "2026-08-01",
+        "dateModified": "2026-12-06"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f4f6f4;
+      --surface: #ffffff;
+      --surface2: #f8fbf9;
+      --surface3: #edf5ef;
+      --ink: #0d1a12;
+      --ink-secondary: #2f4236;
+      --muted: #556c5c;
+      --line: #dfe7e1;
+      --line-subtle: #ebf1ed;
+      --green: #087443;
+      --green2: #10b981;
+      --green-light: #eaf5ee;
+      --accent-blue: #0284c7;
+      --accent-amber: #d97706;
+      --accent-red: #dc2626;
+      --shadow: 0 4px 20px rgba(0,0,0,.05);
+      --shadow-lg: 0 12px 36px rgba(0,0,0,.08);
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme=dark] {
+      --bg: #07130d;
+      --surface: #0e1a13;
+      --surface2: #13241b;
+      --surface3: #182e22;
+      --ink: #f0f7f2;
+      --ink-secondary: #c9ded0;
+      --muted: #8aa393;
+      --line: #1c3224;
+      --line-subtle: #14261b;
+      --green: #25d382;
+      --green2: #45dda0;
+      --green-light: #113121;
+      --accent-blue: #38bdf8;
+      --accent-amber: #fbbf24;
+      --accent-red: #f87171;
+      --shadow: 0 4px 20px rgba(0,0,0,.25);
+      --shadow-lg: 0 16px 44px rgba(0,0,0,.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.65;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 70px;
+    }
+
+    /* Accessibility Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -999px;
+      left: 16px;
+      z-index: 1000;
+      padding: 10px 16px;
+      background: var(--surface);
+      color: var(--green);
+      font-weight: 800;
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Topbar matching Civic Polls V2 */
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      height: 60px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+    }
+    .brand-link { display: flex; align-items: center; text-decoration: none; }
+    .brand-logo { height: 34px; width: auto; }
+
+     .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-light);
+      border: 1px solid var(--line);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+    }
+    .live-status-pill .pulse-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(16,185,129,.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16,185,129,.7); }
+      70% { box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+
+    .theme-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .theme-toggle-btn:hover {
+      color: var(--ink);
+      border-color: var(--green);
+    }
+    .theme-toggle-btn svg { width: 17px; height: 17px; }
+    .theme-toggle-btn .icon-sun { display: none; }
+    .theme-toggle-btn .icon-moon { display: block; }
+    [data-theme=light] .theme-toggle-btn .icon-sun { display: block; }
+    [data-theme=light] .theme-toggle-btn .icon-moon { display: none; }
+
+   /* Layout Structure */
+   .portal-view-hidden { display: none !important; }
+   .mobile-section-nav { display: none; }
+   @media (max-width: 1023px) {
+     .mobile-section-nav {
+       display: flex;
+       position: sticky;
+       top: 60px;
+       z-index: 110;
+       gap: 7px;
+       overflow-x: auto;
+       padding: 9px 14px;
+       background: var(--surface);
+       border-bottom: 1px solid var(--line);
+       scrollbar-width: none;
+     }
+     .mobile-section-nav::-webkit-scrollbar { display: none; }
+     .mobile-section-nav a {
+       flex: 0 0 auto;
+       padding: 7px 10px;
+       border: 1px solid var(--line);
+       border-radius: 999px;
+       color: var(--muted);
+       font-size: 10px;
+       font-weight: 700;
+       text-decoration: none;
+       white-space: nowrap;
+     }
+     .mobile-section-nav a.active { border-color: var(--green); background: var(--green-light); color: var(--green); }
+   }
+   .layout-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    /* Sticky Sidebar Command Rail */
+    .sidebar-rail {
+      position: sticky;
+      top: 92px;
+      align-self: start;
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding-right: 8px;
+    }
+    .rail-header {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .rail-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .rail-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-top: 2px;
+      color: var(--ink);
+    }
+
+    /* Search Box */
+    .rail-search-box {
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .rail-search-input {
+      width: 100%;
+      padding: 8px 12px 8px 32px;
+      font-size: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--ink);
+      outline: none;
+      font-family: var(--font);
+      transition: border-color .15s ease;
+    }
+    .rail-search-input:focus {
+      border-color: var(--green);
+      background: var(--surface);
+    }
+    .rail-search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Rail Nav Links */
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .rail-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all .15s ease;
+    }
+    .rail-nav-item:hover {
+      color: var(--ink);
+      background: var(--surface2);
+    }
+    .rail-nav-item.active {
+      color: var(--green);
+      background: var(--green-light);
+      font-weight: 700;
+      border-left: 3px solid var(--green);
+    }
+    .rail-nav-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 18px;
+    }
+    .rail-nav-item.active .rail-nav-num {
+      color: var(--green);
+    }
+
+    /* Trust Box */
+    .rail-trust-card {
+      margin-top: 24px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .rail-trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 6px;
+    }
+    .rail-trust-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .rail-trust-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Main Content Column */
+    .main-content { min-width: 0; }
+
+    /* Hero Section */
+    .privacy-hero {
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .hero-summary {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 900px;
+      margin-bottom: 24px;
+    }
+
+    /* Stat Cards */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .stat-chip {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .stat-chip-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .stat-chip-val {
+      font-size: 20px;
+      font-weight: 800;
+      font-family: var(--mono);
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .stat-chip-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Section Cards */
+    .spec-section {
+      scroll-margin-top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-num {
+      font-size: 11px;
+      font-weight: 800;
+      font-family: var(--mono);
+      color: var(--green);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .section-tag {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .spec-p {
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    /* Callouts */
+    .alert-box {
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+      font-size: 13px;
+      line-height: 1.6;
+      border-left: 4px solid var(--green);
+      background: var(--surface2);
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .alert-box.info {
+      border-left-color: var(--green);
+      background: var(--green-light);
+    }
+    .alert-title {
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+    }
+
+    .spec-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .card-item {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface2);
+    }
+    .card-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .card-item p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Table Styles */
+    .table-container {
+      overflow-x: auto;
+      margin: 20px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    .spec-table th {
+      background: var(--surface2);
+      padding: 12px 16px;
+      font-weight: 800;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .spec-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line-subtle);
+      color: var(--ink-secondary);
+      vertical-align: top;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table tr:hover td { background: var(--surface2); }
+    .table-chip {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--surface3);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* Standardized Site Footer matching Civic Polls V2 */
+    .site-footer {
+      margin-top: 40px;
+      padding: 24px 14px 16px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .footer-disclaimer {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 720px;
+      margin: 0 auto 12px;
+    }
+    .footer-nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .footer-nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .15s ease;
+    }
+    .footer-nav-links a:hover { color: var(--ink); }
+    .footer-nav-links .highlight { color: var(--green); font-weight: 700; }
+    .footer-nav-links span { color: var(--line); }
+    .footer-copy {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 150;
+      height: calc(56px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -4px 20px rgba(0,0,0,.08);
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .mobile-bottom-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .mobile-bottom-item svg { width: 18px; height: 18px; stroke-width: 2; }
+    .mobile-bottom-item.active { color: var(--green); }
+
+    /* Responsive Queries */
+    @media (max-width: 1024px) {
+      .layout-container {
+        grid-template-columns: 1fr;
+        padding: 20px 16px 80px;
+      }
+      .sidebar-rail { display: none; }
+      .hero-title { font-size: 28px; }
+      .hero-summary { font-size: 14.5px; }
+      .spec-section { padding: 22px 18px; }
+      .section-title { font-size: 20px; }
+      .spec-grid-2 { grid-template-columns: 1fr; }
+      .mobile-bottom-nav { display: grid; }
+    }
+
+    /* Mobile Responsive Card Transformation for Tables */
+    @media (max-width: 768px) {
+      .layout-container { padding: 16px 14px 76px; }
+      .hero-title { font-size: 24px; line-height: 1.2; word-break: break-word; }
+      .section-title { font-size: 19px; line-height: 1.25; word-break: break-word; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .spec-section { padding: 18px 14px; border-radius: 14px; margin-bottom: 20px; }
+      .table-container { border: none; overflow: visible; margin: 14px 0; }
+      .spec-table, .spec-table tbody, .spec-table tr, .spec-table td {
+        display: block;
+        width: 100%;
+      }
+      .spec-table thead { display: none; }
+      .spec-table tr {
+        background: var(--surface2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.03);
+      }
+      .spec-table td {
+        padding: 6px 0;
+        border-bottom: 1px solid var(--line-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 13px;
+        word-break: break-word;
+      }
+      .spec-table td:last-child { border-bottom: none; padding-bottom: 0; }
+      .spec-table td:first-child { padding-top: 0; }
+      .spec-table td::before {
+        content: attr(data-label);
+        font-size: 9.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .07em;
+        color: var(--muted);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .telemetry-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .stat-chip { padding: 10px 12px; }
+      .stat-chip-val { font-size: 17px; }
+      .stat-chip-meta { font-size: 10px; }
+    }
+
+    /* Ultra-Compact 320px Screens */
+    @media (max-width: 360px) {
+      .layout-container { padding: 12px 8px 72px; }
+      .spec-section { padding: 14px 10px; border-radius: 10px; margin-bottom: 16px; }
+      .hero-title { font-size: 21px; }
+      .hero-summary { font-size: 13.5px; }
+      .section-title { font-size: 17px; }
+      .telemetry-strip { grid-template-columns: 1fr; }
+      .alert-box { padding: 12px 10px; font-size: 12px; }
+      .card-item { padding: 12px 10px; }
+      .spec-table tr { padding: 10px 10px; }
+      .site-footer { padding: 20px 8px 12px; }
+      .footer-nav-links { font-size: 10.5px; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Reader Skip Target -->
+  <a class="skip-link" href="#privacyContent">Skip to privacy content</a>
+
+  <!-- Top Native Navigation Bar (Matching Civic Polls V2) -->
+  <header class="app-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="/elections" class="brand-link" aria-label="NEIS Home">
+          <img class="brand-logo" src="/assets/img/Neis_Logo.svg" alt="NEIS Logo">
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-status-pill" aria-live="polite">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="status-label">LIVE</span>
+        </div>
+        <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-section-nav" aria-label="Privacy sections">
+    <a href="#controller" class="active">Scope</a>
+    <a href="#lawful-basis">Lawful basis</a>
+    <a href="#product-lifecycles">Products</a>
+    <a href="#observer-shield">Observers</a>
+    <a href="#ballot-secrecy">Poll privacy</a>
+    <a href="#data-retention">Retention</a>
+    <a href="#subject-rights">Rights</a>
+    <a href="#dpo-contact">Contact</a>
+  </nav>
+
+  <!-- Responsive Layout Grid -->
+  <div class="layout-container">
+
+    <!-- Sticky Desktop Navigation Rail -->
+    <aside class="sidebar-rail" aria-label="Privacy Table of contents">
+      <div class="rail-header">
+        <span class="rail-kicker">Data Governance</span>
+        <h2 class="rail-title">Privacy Charter</h2>
+      </div>
+
+      <div class="rail-search-box">
+        <svg class="rail-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke-width="2"/></svg>
+        <input type="search" id="railSearchInput" class="rail-search-input" placeholder="Search privacy sections..." aria-label="Search privacy topics">
+      </div>
+
+      <nav class="rail-nav" id="railNav">
+        <a href="#controller" class="rail-nav-item active"><span class="rail-nav-num">01</span><span>Controller &amp; Scope</span></a>
+        <a href="#lawful-basis" class="rail-nav-item"><span class="rail-nav-num">02</span><span>Lawful Bases (NDPA)</span></a>
+        <a href="#product-lifecycles" class="rail-nav-item"><span class="rail-nav-num">03</span><span>Product Data Isolation</span></a>
+        <a href="#observer-shield" class="rail-nav-item"><span class="rail-nav-num">04</span><span>Observer Protection</span></a>
+        <a href="#ballot-secrecy" class="rail-nav-item"><span class="rail-nav-num">05</span><span>Ballot Secrecy &amp; Polls</span></a>
+        <a href="#data-retention" class="rail-nav-item"><span class="rail-nav-num">06</span><span>Retention Schedules</span></a>
+        <a href="#subject-rights" class="rail-nav-item"><span class="rail-nav-num">07</span><span>Your Legal Rights</span></a>
+        <a href="#dpo-contact" class="rail-nav-item"><span class="rail-nav-num">08</span><span>DPO &amp; Redress</span></a>
+      </nav>
+
+      <div class="rail-trust-card">
+        <div class="rail-trust-badge">
+          <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <span>Statutory Protection</span>
+        </div>
+        <div class="rail-trust-title">NDPA 2023 Compliant</div>
+        <p class="rail-trust-desc">We apply privacy by design across all 176,846 Polling Units. Your vote and personal identity are permanently decoupled.</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Stream -->
+    <main class="main-content" id="privacyContent">
+
+      <!-- Hero Header -->
+      <section class="privacy-hero">
+        <div class="hero-eyebrow">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span>Nigeria Data Protection Act (NDPA) 2023 Compliance Charter</span>
+        </div>
+        <h1 class="hero-title">Privacy Notice &amp; Individual Rights Charter</h1>
+        <p class="hero-summary">
+          The Nigeria Election Intelligence System (NEIS) treats privacy and responsible data handling as important operational requirements. This notice explains the products, categories of information, safeguards and rights that may apply under the Nigeria Data Protection Act 2023.
+        </p>
+
+        <!-- Dynamic Platform Badges -->
+        <div class="telemetry-strip">
+          <div class="stat-chip">
+            <span class="stat-chip-label">Governing Law</span>
+            <div class="stat-chip-val">NDPA 2023</div>
+            <div class="stat-chip-meta">Nigeria Data Protection Commission</div>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-label">Ballot Privacy</span>
+            <div class="stat-chip-val">Aggregate reporting</div>
+            <div class="stat-chip-meta">Public poll pages do not show individual vote rows</div>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-label">Observer Shield</span>
+            <div class="stat-chip-val">Access controls</div>
+            <div class="stat-chip-meta">Operational records are not intended for public display</div>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-label">Right to Erasure</span>
+            <div class="stat-chip-val">Guaranteed</div>
+            <div class="stat-chip-meta">Part VI Statutory Redress</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 01: Controller & Scope -->
+      <section id="controller" class="spec-section">
+        <div class="section-header">
+          <div>
+            <span class="section-num">Section 01</span>
+            <h2 class="section-title">Data Controller Identity &amp; Platform Scope</h2>
+          </div>
+          <span class="section-tag">Governance Boundary</span>
+        </div>
+
+        <p class="spec-p">
+          The Data Controller responsible for the processing of your information is the <strong>Nigeria Election Intelligence System (NEIS)</strong>. NEIS is an independent, non-partisan civic organization dedicated to election transparency, parallel vote tabulation, and civic participation across Nigeria’s 36 States and the Federal Capital Territory (FCT).
+        </p>
+
+        <div class="alert-box info">
+          <div class="alert-title">
+            <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><line x1="12" y1="16" x2="12" y2="12" stroke-width="2"/><line x1="12" y1="8" x2="12.01" y2="8" stroke-width="2"/></svg>
+            Scope of Application
+          </div>
+          This Privacy Notice applies to all public readers, civic poll voters, accredited field observers, discussion forum contributors, scenario analysts, and financial donors interacting with NEIS platforms via <code>https://neis.ng/</code> and associated progressive web applications.
+        </div>
+      </section>
+
+      <!-- Section 02: Lawful Basis -->
+      <section id="lawful-basis" class="spec-section">
+        <div class="section-header">
+          <div>
+            <span class="section-num">Section 02</span>
+            <h2 class="section-title">Lawful Bases for Data Processing (NDPA 2023)</h2>
+          </div>
+          <span class="section-tag">Statutory Authority</span>
+        </div>
+
+        <p class="spec-p">
+          In accordance with Section 25 of the Nigeria Data Protection Act 2023, NEIS processes personal data strictly under established lawful grounds:
+        </p>
+
+        <div class="table-container">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Data Category</th>
+                <th>Processing Activity</th>
+                <th>Lawful Basis</th>
+                <th>NDPA Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Data Category"><strong>Civic Poll Responses</strong></td>
+                <td data-label="Processing Activity">Aggregating public opinion by polling unit and geopolitical zone.</td>
+                <td data-label="Lawful Basis">Legitimate Civic Interest &middot; Public Interest</td>
+                <td data-label="NDPA Reference"><span class="table-chip">Section 25(1)(d)</span></td>
+              </tr>
+              <tr>
+                <td data-label="Data Category"><strong>Observer Credentials</strong></td>
+                <td data-label="Processing Activity">Vetting field observers, preventing duplicate polling unit coverage.</td>
+                <td data-label="Lawful Basis">Explicit Consent &middot; Observer Agreement</td>
+                <td data-label="NDPA Reference"><span class="table-chip">Section 25(1)(a)</span></td>
+              </tr>
+              <tr>
+                <td data-label="Data Category"><strong>Discussion Posts</strong></td>
+                <td data-label="Processing Activity">Publishing civic community priorities on Citizen Watch.</td>
+                <td data-label="Lawful Basis">Explicit Consent &middot; Forum Terms</td>
+                <td data-label="NDPA Reference"><span class="table-chip">Section 25(1)(a)</span></td>
+              </tr>
+              <tr>
+                <td data-label="Data Category"><strong>Micro-Donations</strong></td>
+                <td data-label="Processing Activity">Recording financial contributions and maintaining transparency ledgers.</td>
+                <td data-label="Lawful Basis">Contractual Necessity &middot; Legal Compliance</td>
+                <td data-label="NDPA Reference"><span class="table-chip">Section 25(1)(b)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 03: Product Data Isolation -->
+      <section id="product-lifecycles" class="spec-section">
+        <div class="section-header">
+          <div>
+            <span class="section-num">Section 03</span>
+            <h2 class="section-title">Product Data Isolation &amp; Architectural Boundaries</h2>
+          </div>
+          <span class="section-tag">Data Segregation</span>
+        </div>
+
+        <p class="spec-p">
+           NEIS describes the different purposes and data paths of its civic products. A user’s participation in one feature should not be presented as automatic enrollment in another:
+        </p>
+
+        <div class="spec-grid-2">
+          <div class="card-item">
+            <strong>Public Election Results &middot; Zero PII</strong>
+             <p>Public collation views are intended to present aggregate information and source context. The data used by a particular results workflow may vary; this notice does not promise that no personal data is ever processed in operational systems.</p>
+          </div>
+          <div class="card-item">
+            <strong>Projection Lab &middot; Client-Side Modeling</strong>
+             <p>The simulator accepts scenario inputs and presents them as user-created analysis. Personal data handling depends on whether a user saves, shares or otherwise uses an authenticated workflow.</p>
+          </div>
+          <div class="card-item">
+            <strong>Citizen Watch &middot; Anonymity Options</strong>
+             <p>Citizen Watch supports public discussion with the account and session options provided by the active workflow. Personal emails are not intended for public display, but operational records may be retained for access, moderation and security.</p>
+          </div>
+          <div class="card-item">
+            <strong>Micro-Donations &middot; Direct PCI-DSS Gateway</strong>
+             <p>Payments use the payment-provider workflow presented at checkout. NEIS should not be treated as the card issuer or payment processor; provider terms and the information requested at checkout govern payment handling.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 04: Observer Shield -->
+      <section id="observer-shield" class="spec-section">
+        <div class="section-header">
+          <div>
+            <span class="section-num">Section 04</span>
+            <h2 class="section-title">Field Observer Protection &amp; Confidentiality Shield</h2>
+          </div>
+          <span class="section-tag">Observer Safety</span>
+        </div>
+
+        <p class="spec-p">
+           Field observers and volunteers may provide personal and operational information for coordination and review. Access controls and operational safeguards are applied according to the relevant environment; this page does not claim military-grade protection:
+        </p>
+
+        <div class="alert-box info">
+          <div class="alert-title">
+            <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Zero Public Personal Data Exposure
+          </div>
+          The public Coverage Portal is designed to display aggregate coverage status rather than volunteer contact or identity fields. Operational records may contain names, contact details or identification fields where collected, and access is restricted by application roles and operational need.
+        </div>
+
+        <p class="spec-p">
+          Volunteer records are stored in NEIS operational systems and access is limited by application roles and operational need. This notice does not claim a particular database-encryption algorithm unless that control is confirmed for the relevant environment.
+        </p>
+      </section>
+
+      <!-- Section 05: Ballot Secrecy & Polls -->
+      <section id="ballot-secrecy" class="spec-section">
+        <div class="section-header">
+          <div>
+            <span class="section-num">Section 05</span>
+            <h2 class="section-title">True Ballot Secrecy on Civic Polls V2</h2>
+          </div>
+          <span class="section-tag">Poll privacy boundary</span>
+        </div>
+
+        <p class="spec-p">
+          Civic Polls is a public-opinion product, not an election ballot. NEIS uses voter hashes, scope controls and aggregate reporting to support duplicate protection; this should not be described as an absolute guarantee of anonymity or irreversible unlinkability:
+        </p>
+
+        <div class="spec-grid-2">
+          <div class="card-item">
+            <strong>Duplicate protection</strong>
+            <p>Poll V2 uses voter hashes, polling-unit scope, uniqueness constraints, rate limits and review states to reduce duplicate or abusive submissions. These controls do not make the poll an official election or guarantee that all abuse is detected.</p>
+          </div>
+          <div class="card-item">
+            <strong>Aggregate public reporting</strong>
+            <p>Public pages expose aggregate poll results rather than individual vote rows. Operational records remain linked for integrity and administration, so NEIS does not claim that re-identification is mathematically impossible.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 06: Retention Schedules -->
+      <section id="data-retention" class="spec-section">
+        <div class="section-header">
+          <div>
+            <span class="section-num">Section 06</span>
+            <h2 class="section-title">Data Retention &amp; Automated Purge Schedules</h2>
+          </div>
+          <span class="section-tag">Storage Limitation</span>
+        </div>
+
+        <p class="spec-p">
+           NEIS aims to apply data minimization and storage limitation principles under the NDPA 2023. Retention depends on the purpose, record type, legal obligations and operational needs; the summary below is not a promise of automated deletion on a fixed schedule:
+        </p>
+
+        <div class="table-container">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Data Category</th>
+                <th>Retention Period</th>
+                <th>Post-Retention Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Data Category"><strong>Anti-Bot Attestation Tokens</strong></td>
+                <td data-label="Retention Period">As needed for the relevant security and operational purpose</td>
+                <td data-label="Post-Retention Action">Review, deletion or de-identification where appropriate and technically supported.</td>
+              </tr>
+              <tr>
+                <td data-label="Data Category"><strong>Volunteer Field Records</strong></td>
+                <td data-label="Retention Period">As needed for coordination, review and applicable obligations</td>
+                <td data-label="Post-Retention Action">Deletion, correction or de-identification may be considered subject to legal and operational requirements.</td>
+              </tr>
+              <tr>
+                <td data-label="Data Category"><strong>Citizen Watch Sessions</strong></td>
+                <td data-label="Retention Period">Depends on the session and account workflow</td>
+                <td data-label="Post-Retention Action">Sessions may expire or be revoked according to product controls.</td>
+              </tr>
+              <tr>
+                <td data-label="Data Category"><strong>Public Collation Archives</strong></td>
+                <td data-label="Retention Period">May be retained as a public historical record</td>
+                <td data-label="Post-Retention Action">Public records may be corrected or qualified when an error is confirmed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 07: Legal Rights -->
+      <section id="subject-rights" class="spec-section">
+        <div class="section-header">
+          <div>
+            <span class="section-num">Section 07</span>
+            <h2 class="section-title">Your Enforceable Rights under NDPA 2023</h2>
+          </div>
+          <span class="section-tag">Part VI Rights</span>
+        </div>
+
+        <p class="spec-p">
+          As a data subject under the Nigeria Data Protection Act 2023, you may have rights regarding your personal information, subject to the Act, applicable exemptions and the circumstances of the processing:
+        </p>
+
+        <div class="spec-grid-2">
+          <div class="card-item">
+            <strong>Right of Access (Section 34)</strong>
+            <p>You have the right to request confirmation of whether NEIS processes your personal data and to obtain an intelligible copy of that data free of charge.</p>
+          </div>
+          <div class="card-item">
+            <strong>Right to Rectification (Section 35)</strong>
+            <p>You have the right to request the prompt correction of inaccurate personal data or completion of incomplete information held in your volunteer profile.</p>
+          </div>
+          <div class="card-item">
+            <strong>Right to Erasure / Right to be Forgotten (Section 36)</strong>
+            <p>You have the right to request the permanent deletion of your personal records where consent is withdrawn or the data is no longer necessary for operational observation.</p>
+          </div>
+          <div class="card-item">
+            <strong>Right to Object &amp; Restrict Processing (Section 37)</strong>
+            <p>You have the right to object to the processing of your data on legitimate grounds, including unsubscribing from any civic notification or volunteer communications.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 08: DPO Contact -->
+      <section id="dpo-contact" class="spec-section">
+        <div class="section-header">
+          <div>
+            <span class="section-num">Section 08</span>
+            <h2 class="section-title">Privacy Contact &amp; Redress</h2>
+          </div>
+          <span class="section-tag">Statutory Inquiries</span>
+        </div>
+
+        <p class="spec-p">
+          If you wish to exercise your statutory rights (such as requesting profile erasure or obtaining a copy of your records), or if you have any questions regarding our data protection posture, you may contact our designated Data Protection Officer:
+        </p>
+
+        <div class="card-item" style="border-left: 3px solid var(--green); margin: 16px 0;">
+          <strong>Data Protection Office &middot; NEIS</strong>
+          <p style="margin-bottom:6px;"><strong>Email:</strong> <a href="/cdn-cgi/l/email-protection#afdcdadfdfc0dddbefc1cac6dc81c1c890dcdacdc5caccdb92ffddc6d9ceccd68a9d9ffdcadedacadcdb" style="color:var(--green); font-weight:700;"><span class="__cf_email__" data-cfemail="50232520203f2224103e3539237e3e37">[email&#160;protected]</span></a></p>
+          <p style="margin-bottom:6px;"><strong>Response Time:</strong> We will acknowledge requests and respond within the applicable statutory or reasonable operational timeframe. The exact period may depend on the request, verification and applicable legal requirements.</p>
+          <p><strong>Regulatory Authority:</strong> You also have the right to lodge a complaint with the <strong>Nigeria Data Protection Commission (NDPC)</strong> at <code>https://ndpc.gov.ng/</code> if you believe your data protection rights have been infringed.</p>
+        </div>
+      </section>
+
+      <!-- Standardized Site Footer matching Civic Polls V2 -->
+      <footer class="site-footer" role="contentinfo">
+        <p class="footer-disclaimer">
+          Disclaimer: NEIS is an independent Parallel Vote Tabulation (PVT) tracking platform. Collation data shown here is unofficial, compiled from field observer submissions and public data feeds. Final and official declarations remain the exclusive statutory authority of INEC.
+        </p>
+        <div class="footer-nav-links">
+          <a href="/coverage" class="highlight">Civic Agent Coverage</a>
+          <span>•</span>
+          <a href="/elections" class="highlight">Live Collation</a>
+          <span>•</span>
+          <a href="/civicpolls" class="highlight">Civic Polls V2</a>
+          <span>•</span>
+          <a href="/simulate" class="highlight">Projections Lab</a>
+          <span>•</span>
+          <a href="/watch" class="highlight">Community Discussion</a>
+          <span>•</span>
+          <a href="/methodology" class="highlight">Methodology</a>
+          <span>•</span>
+          <a href="/candidate-photos" class="highlight">Candidate Photos</a>
+          <span>•</span>
+          <a href="/donate">Donate</a>
+          <span>•</span>
+          <a href="/privacy" class="highlight">Privacy Policy</a>
+          <span>•</span>
+          <a href="/terms">Terms of Service</a>
+        </div>
+        <small class="footer-copy">© 2026 NEIS · All rights reserved.</small>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Bottom Navigation">
+    <a href="/elections" class="mobile-bottom-item">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Results</span>
+    </a>
+    <a href="/civicpolls" class="mobile-bottom-item">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+      <span>Polls</span>
+    </a>
+    <a href="/simulate" class="mobile-bottom-item">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      <span>Simulator</span>
+    </a>
+    <a href="/watch" class="mobile-bottom-item">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      <span>Watch</span>
+    </a>
+    <a href="/methodology" class="mobile-bottom-item">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      <span>Methodology</span>
+    </a>
+  </nav>
+
+  <!-- Interactive Scripts (Theme Toggle, Live Scroll-Spy, Topic Filtering) -->
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    (function() {
+      // Theme Toggle
+      var toggleBtn = document.getElementById('themeToggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function() {
+          var root = document.documentElement;
+          var current = root.getAttribute('data-theme') || 'dark';
+          var target = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', target);
+          try { localStorage.setItem('neis-theme', target); } catch(e) {}
+        });
+      }
+
+       // Portal section navigation, matching the product references.
+       var navLinks = document.querySelectorAll('#railNav .rail-nav-item');
+       var sections = document.querySelectorAll('.spec-section');
+
+       function showSection(id, focusSection) {
+         if (!document.getElementById(id)) return;
+         sections.forEach(function(sec) {
+           sec.classList.toggle('portal-view-hidden', sec.id !== id);
+         });
+         document.querySelectorAll('#railNav a, .mobile-section-nav a').forEach(function(link) {
+           var active = link.getAttribute('href') === '#' + id;
+           link.classList.toggle('active', active);
+           if (active) link.setAttribute('aria-current', 'page');
+           else link.removeAttribute('aria-current');
+         });
+         if (focusSection) document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+         else window.scrollTo({ top: 0, behavior: 'auto' });
+       }
+
+       document.addEventListener('click', function(e) {
+         var link = e.target.closest && e.target.closest('#railNav a, .mobile-section-nav a');
+         if (!link) return;
+         var href = link.getAttribute('href') || '';
+         if (href.charAt(0) !== '#') return;
+         e.preventDefault();
+         showSection(href.slice(1), true);
+         if (history.replaceState) history.replaceState(null, '', href);
+       });
+       showSection((location.hash || '#controller').slice(1), Boolean(location.hash));
+
+      // Rail Search / Filter Input
+      var searchInput = document.getElementById('railSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', function(e) {
+          var query = e.target.value.toLowerCase().trim();
+          navLinks.forEach(function(link) {
+            var text = link.textContent.toLowerCase();
+            if (!query || text.indexOf(query) !== -1) {
+              link.style.display = 'flex';
+            } else {
+              link.style.display = 'none';
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+# IMPLEMENTATION PLAN
+
+**Last updated:** 2026-12-06
+**Scope:** production-grade 37-state election intelligence platform (Laravel 13 + React/TypeScript/Inertia + Flutter + PostgreSQL)
+**Status vocabulary:** NOT STARTED Â· INVESTIGATING Â· INVESTIGATION COMPLETE Â· DESIGN APPROVED Â· IMPLEMENTATION IN PROGRESS Â· IMPLEMENTED Â· TESTING IN PROGRESS Â· VERIFIED Â· PARTIALLY VERIFIED Â· BLOCKED Â· REJECTED Â· DEFERRED
+
+## 1. Verified current state
+
+### Foundation â€” VERIFIED
+- Laravel 13.45, React 19, TypeScript 6, Vite 7, Tailwind 4, PostgreSQL 18; 19 migrations applied.
+- Auth with session login, lockout (5/min per email+IP), RBAC, audit logging and active-user enforcement.
+- Security headers, restrictive CORS, named rate limiters and private evidence uploads implemented.
+- 58 passing feature tests / 484 assertions in the last full run; `tsc` and production build pass.
+- ZAP passive baseline captured and health endpoint hardened; active scan and k6 remain pending.
+
+### Geography â€” VERIFIED
+- 37 states (36+FCT), 774 LGAs, 8,809 wards, 176,846 polling units.
+- 0 orphan wards/PUs; per-ward captured totals reconcile; `neis:import-geography` is idempotent with `--fresh`/`--dry-run`.
+
+### Elections and candidates â€” PARTIALLY VERIFIED
+- 2023 presidential archive: national totals verified; 4 candidate rows; PU-level IReV archive not imported.
+- 2026 Ekiti/Osun: elections and 8 candidate rows; candidate-level result data not imported.
+- 2027: 28 governorship elections on **2027-02-06** with **445 official candidates**; presidential election on **2027-01-16** with **0 candidates** (official list not imported).
+- 2027 governorship provenance: 28 INEC PDFs reconciled; 446 official rows accounted for; 4 NEIS extras excluded; 1 court-order placeholder not imported; 445 imported.
+- 2027 presidential: honest empty state; API returns `[]`; submissions rejected; no placeholder people.
+- FCT and off-cycle states correctly have no fabricated 2027 governorship race.
+
+### Submission/review â€” VERIFIED for the web workflow
+- `/submission/create` has election, cascading geography, per-candidate votes, accredited/rejected totals, GPS/device/notes and signed-form uploads.
+- State-scoped elections lock the state selector and reject out-of-state polling units server-side.
+- Ballot-party membership, total valid votes, duplicate submissions and evidence validation are enforced.
+- Review workflow blocks self-review and re-review, creates verification rows and propagates statuses.
+- Browser E2E verified submission, evidence, review, discrepancy and admin pages.
+
+### Gaps still to close
+- Full EC8A field mapping; PU sub-units; Senate/HOR/State Assembly race schema.
+- 2023 PU-level IReV archive and full candidate-result data; 2026 off-cycle candidate/result data.
+- Five verification checks, result aggregation, realtime/maps, polls/projections, volunteer/coverage.
+- ZAP, k6, CI, observability, deployment, Flutter.
+- Cleanup of browser-audit data and E2E artifacts.
+
+## 2. Architectural guardrails
+- Modular monolith with service layer + repositories where it earns its keep; no premature microservices.
+- API-first JSON endpoints for cascading geography/candidates and future mobile/realtime clients.
+- Domain invariants enforced server-side; UI guards are convenience only.
+- PostgreSQL source of truth; cache/queue/websockets optional and never required for correctness.
+- Every displayed election value carries provenance and freshness; missing values are omitted, never estimated.
+- State-scoped races use `elections.state_id`; future district races use explicit `election_races`.
+- Demo fixtures are separate, labelled and blocked in production; no fake election results in production paths.
+- Evidence and PII encrypted/restricted; signed forms are private; no NEIS/INEC assets copied.
+- Accessibility, mobile-first layout, keyboard/focus support and reduced-motion support are acceptance criteria.
+- Zero-downtime-capable migrations and rollback notes for every schema change.
+
+## 3. Phases and acceptance criteria
+
+### Phase 1 â€” Foundation (VERIFIED)
+Acceptance:
+- Fresh install seeds geography, parties, elections and archive data without manual SQL.
+- Auth/RBAC/audit protect private routes; health endpoint works; seeders idempotent.
+- Production build passes; core public pages render without console errors.
+
+### Phase 2 â€” Data platform (PARTIALLY VERIFIED)
+Work:
+1. Full 2023 archive: all presidential candidates and state-level results, then PU-level IReV rows where legally/operationally permitted.
+2. 2026 Ekiti/Osun candidate and result import from official sources.
+3. Official 2027 presidential list import when published, with the same reconciliation discipline.
+4. Senate/HOR/State Assembly schema (`election_races`, `race_id`, district/constituency) before any import.
+5. PU component/sub-unit schema only with an authoritative source.
+6. Robust PDF/table parser with page/row provenance and fail-closed reconciliation.
+7. Data-source register updated before ingestion; licences and retrieval dates recorded.
+
+Acceptance:
+- Every imported row traces to a registered source and a checksum/manifest.
+- Reconciliation counts balance (`official rows = imported + excluded + placeholders + corrections`).
+- No candidate/result rows from NEIS-only or unverified data.
+- Admin import preflight reports missing/duplicate/unmatched rows and refuses partial silent imports.
+- Data coverage dashboard reports completeness by state/race and labels gaps.
+
+### Phase 3 â€” Citizen experience (PARTIALLY VERIFIED)
+Work:
+1. Election archive/detail: complete candidate and result views, filters, provenance, freshness and status labels.
+2. Geography drill-down: stateâ†’LGAâ†’wardâ†’PU with real result aggregation and empty/error states.
+3. Candidates: official names/running mates; licensed photos or initials fallback; no scraped assets.
+4. Compare candidates and parties with source-backed fields only.
+5. Result explorer with PUâ†’wardâ†’LGAâ†’stateâ†’national aggregation and download (CSV/JSON) with citations.
+6. Search across elections, states/LGAs/wards/PUs, candidates and parties with accessible results.
+7. Public methodology, corrections and changelog pages.
+8. Accessibility audit (axe) and mobile verification for every public page.
+
+Acceptance:
+- No placeholder or fabricated value is visible; empty states explain what is missing and why.
+- Every result shows source, freshness, verification status and reporting-unit coverage.
+- Aggregation reconciles to the national baseline where applicable.
+- Keyboard-only and screen-reader checks pass core journeys; no critical axe findings.
+
+### Phase 4 â€” Reporting and verification (VERIFIED web; hardening pending)
+Work:
+1. Harden EC8A form: map every field, optional/required rules, party-agent fields where appropriate, and clear guidance.
+2. Ensure submitted votes are persisted per ballot candidate and total valid/rejected/cast arithmetic is enforced.
+3. Evidence pipeline: signed forms, checksum, previews, private access, retention and delete policy.
+4. Five checks: completeness, arithmetic, turnout plausibility, evidence match and cross-source consistency.
+5. Agent assignment/check-in and coverage tracking.
+6. Offline queue in Flutter with encrypted local storage and idempotent sync.
+7. SMS/USSD fallback only with a documented provider and consent.
+
+Acceptance:
+- A polling officer can complete the form on mobile, attach the signed EC8A, submit and receive a reference.
+- Duplicate, out-of-state, unknown-party and no-candidate submissions fail closed.
+- Reviewers can approve/reject with notes; statuses propagate; every action is audited.
+- Offline submissions sync exactly once and never overwrite reviewed data.
+
+### Phase 5 â€” Trust, participation and funding (PARTIALLY VERIFIED)
+Work:
+1. Volunteer application, consent, referral and verification workflow.
+2. Coverage page from real assignment/reporting data.
+3. Opinion polls with methodology, sample size and prominent non-result disclaimer.
+4. Section 134 projection calculator with sourced formula, assumptions and scenario labels.
+5. For-media data downloads, press kit and citation guidance.
+6. Donation pledges/ledger; live payment only with a licensed provider and reconciliation.
+7. Privacy notice, terms, data-subject request path, retention schedule and cookie/consent behavior.
+
+Acceptance:
+- Polls are visually and semantically separate from official results.
+- Projection output is labelled as a scenario, never a prediction or result.
+- Money movement is disabled unless provider credentials and reconciliation exist.
+- Every form stores consent and exposes a deletion/export path where required.
+
+### Phase 6 â€” Security and performance (IN PROGRESS)
+Work:
+1. Complete OWASP Top 10 review: auth/session, access control, injection, XSS/CSRF, SSRF, uploads, secrets, logging, business logic.
+2. ZAP baseline against `127.0.0.1:8000` only; document findings and fixes.
+3. k6 smoke/load/stress with latency/error thresholds; no tests against NEIS/INEC.
+4. Dependency audit (`composer audit`, `npm audit`), secret scan and lockfile review.
+5. DB backup/restore drill, rate-limit verification, upload abuse tests and CSP tightening.
+6. Optional DB-backed sessions/queues/websockets; production TLS/proxy documentation.
+7. Audit-log tamper resistance and PII minimization review.
+
+Acceptance:
+- No high/critical unresolved security finding in the owned environment.
+- ZAP baseline report retained; k6 thresholds met at documented load.
+- Backups restore successfully; secrets never appear in logs or repository.
+- Security claims are evidence-based, not aspirational.
+
+### Phase 7 â€” Realtime, maps and operations (NOT STARTED)
+Work:
+1. Reverb events for verified/rejected submissions and coverage updates; polling fallback.
+2. Accessible map with keyboard/list fallback and no color-only meaning.
+3. Observability: structured logs, metrics, health/readiness, error tracking, alert thresholds.
+4. CI: lint, types, tests, build, security scans; protected deployment workflow.
+5. Deployment docs, migrations strategy, rollback, backups, retention and incident runbook.
+
+Acceptance:
+- WebSocket failure degrades to polling without data loss.
+- Map is usable without a pointer and exposes the same facts as the list.
+- CI fails on tests/type errors; deploy and rollback are documented and rehearsed (not executed without approval).
+
+### Phase 8 â€” Flutter app (NOT STARTED)
+Work: offline PU reporting, EC8A capture, encrypted queue, sync, conflict resolution, review, accessibility, device tests.
+Acceptance: airplane-mode submission survives restart and syncs once; conflicts are surfaced, never auto-overwritten.
+
+## 4. Second-wave whole-system audit
+After the above phases, run an independent audit with a fresh requirement matrix. Verify:
+1. Every route/page/button/action is implemented or explicitly disabled with a reason.
+2. Every displayed number traces to a registered source or a labelled computation.
+3. Every mutation enforces authorization, validation, idempotency and audit.
+4. Every documented feature is reachable by its intended role and has an automated test.
+5. Every empty/error/loading state is honest and actionable.
+6. No demo data, placeholder person, orphan record or dead link remains.
+7. Security, accessibility, responsiveness and performance meet the acceptance criteria above.
+8. Operations can install, seed, import, back up, restore, deploy and roll back using only the docs.
+
+Deliverables: audit report with VERIFIED/PARTIAL/BROKEN/MISSING per requirement, evidence links, screenshots/tests, risk register, remediation plan and a release/no-release recommendation.
+
+## 5. Immediate order of work
+1. Finish documentation refresh and re-run the full suite; update the recorded counts.
+2. Map `/submission/create` against EC8A and close field/validation gaps.
+3. Run dependency audits and ZAP baseline; fix findings.
+4. Run k6 smoke/load against the local app; record thresholds.
+5. Re-index `codebase-memory`; clean browser-audit data, E2E submission/evidence and screenshots.
+6. Start Phase 2 data gaps (2023 full archive, 2026 off-cycle, race schema) and Phase 7 operations.
+7. Execute the second-wave audit and produce the checkpoint report.

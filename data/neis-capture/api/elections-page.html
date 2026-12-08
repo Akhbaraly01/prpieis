@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEIS">
+  <link rel="apple-touch-icon" href="/assets/img/icons/apple-touch-icon.png?v=20260824.74">
+  <script>
+    (function () {
+      var standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+      if (standalone || window.navigator.standalone === true) {
+        document.documentElement.classList.add('is-standalone');
+      }
+    }());
+  </script>
+  <meta name="description" content="Follow State House of Assembly results for Governorship/State House of Assembly Election (2027) from the national picture to polling-unit returns on NEIS.">
+  <link rel="canonical" href="https://neis.ng/elections?election_id=14&amp;race=assembly">
+  <meta property="og:site_name" content="NEIS">
+  <meta property="og:title" content="State House of Assembly Results — Governorship/State House of Assembly Election (2027) | NEIS">
+  <meta property="og:description" content="Follow State House of Assembly results for Governorship/State House of Assembly Election (2027) from the national picture to polling-unit returns on NEIS.">
+  <meta property="og:url" content="https://neis.ng/elections?election_id=14&amp;race=assembly">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://neis.ng/api/v1/public/og_image.php?election_id=14&amp;race=assembly">
+  <meta property="og:image:secure_url" content="https://neis.ng/api/v1/public/og_image.php?election_id=14&amp;race=assembly">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="State House of Assembly Results — Governorship/State House of Assembly Election (2027) | NEIS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@neis_ng">
+  <meta name="twitter:creator" content="@neis_ng">
+  <meta name="twitter:title" content="State House of Assembly Results — Governorship/State House of Assembly Election (2027) | NEIS">
+  <meta name="twitter:description" content="Follow State House of Assembly results for Governorship/State House of Assembly Election (2027) from the national picture to polling-unit returns on NEIS.">
+  <meta name="twitter:image" content="https://neis.ng/api/v1/public/og_image.php?election_id=14&amp;race=assembly">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nigeria Election Intelligence System","url":"https://neis.ng","logo":"https://neis.ng/assets/img/Neis_Logo.svg","description":"Election results aggregation and parallel vote tabulation platform for Nigeria."}</script>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/neis-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/pwa.css?v=1796124436.2">
+  <link rel="stylesheet" href="/assets/css/election-portal.css?v=1796043264.2">
+  <title>State House of Assembly Results — Governorship/State House of Assembly Election (2027) | NEIS</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9PZQ3Q9564"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9PZQ3Q9564');
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#portalView">Skip to results</a>
+
+<div class="portal-app-loader open" id="portalAppLoader" role="status" aria-live="polite" aria-hidden="false">
+  <div class="portal-app-loader-inner">
+    <div class="portal-loader-signal" aria-hidden="true">
+      <span class="portal-loader-orbit orbit-one"></span>
+      <span class="portal-loader-orbit orbit-two"></span>
+      <span class="portal-loader-orbit orbit-three"></span>
+      <img src="/assets/img/neis-mark.svg" alt="">
+    </div>
+    <div class="portal-loader-status"><span id="portalLoaderText">Preparing election results</span><i aria-hidden="true">...</i></div>
+    <div class="portal-loader-progress" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+
+<header class="app-bar">
+  <a class="brand" href="/elections" aria-label="NEIS election results">
+    <img class="neis-brand-mark" src="/assets/img/Neis_Logo.svg" alt="NEIS">
+  </a>
+  <div class="app-actions">
+    <div class="network-badge" id="networkStatus" role="status" aria-live="polite">
+      <i aria-hidden="true"></i><span>Online</span>
+    </div>
+    <div class="app-clock" id="appClock" aria-label="Current time in Nigeria"></div>
+    <button class="icon-btn" id="searchOpen" type="button" aria-label="Search election results">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    </button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+    <button class="header-share" id="headerShare" type="button" aria-label="Share or embed election results" aria-haspopup="dialog" aria-controls="shareSheet">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></svg><span>Share</span>
+    </button>
+    <a class="header-link header-donate" href="/donate">Donate</a>
+    <a class="header-link" href="/login">Sign In</a>
+    <button class="mobile-menu-button" id="mobileMenuOpen" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobileMenuSheet">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="context-bar" id="portalControls">
+  <section class="context-card" aria-label="Election and location">
+    <div class="context-races">
+      <button class="context-picker" id="electionOpen" type="button" aria-haspopup="dialog" aria-controls="electionSheet">
+        <span class="flag" aria-hidden="true"></span>
+        <span><small>Select election</small><strong id="electionLabel">Loading elections…</strong></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>
+      </button>
+      <div class="race-strip" id="raceStrip" aria-label="Current races"></div>
+    </div>
+  </section>
+</div>
+
+<section class="election-ticker" id="electionTicker" aria-label="Election desk updates" hidden>
+  <div class="ticker-heading"><i aria-hidden="true"></i><span>Election desk</span></div>
+  <div class="ticker-viewport">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+  <button class="ticker-toggle" id="tickerToggle" type="button" aria-label="Pause election updates" aria-pressed="false">
+    <svg class="ticker-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+    <svg class="ticker-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+  </button>
+</section>
+
+<main id="portalView" tabindex="-1"></main>
+
+<footer class="portal-footer">
+  <p><strong>NEIS is an independent election results and parallel vote tabulation platform.</strong> Data shown on this portal is not an official declaration. Final statutory declarations remain the responsibility of INEC.</p>
+  <nav class="portal-footer-links" aria-label="NEIS services and information">
+    <a class="footer-link-highlight" href="/donate">Donate</a>
+    <a class="footer-link-highlight" href="/projection">Projections Lab</a>
+    <a class="footer-link-highlight" href="/community">Community Discussion</a>
+    <a class="footer-link-highlight" href="/civicpolls">2027 Civic Polls</a>
+    <a class="footer-link-highlight" href="/candidate-photos">Candidate Photos</a>
+    <a class="footer-link-highlight" href="/coverage">Civic Agent Coverage</a>
+    <a class="footer-link-highlight" href="/civic">Civic Agent</a>
+    <a href="/privacy">Privacy Policy (NDPR)</a>
+    <a href="/terms">Terms of Service</a>
+    <a href="/cdn-cgi/l/email-protection#a4d7d1d4d4cbd6d0e4cac1cdd78acac3">Contact NEIS</a>
+  </nav>
+  <p class="portal-footer-copyright">© 2026 NEIS · All rights reserved.</p>
+</footer>
+
+<nav class="bottom-nav race-bottom-nav" id="raceBottomNav" aria-label="Election races">
+  <button data-mobile-race="president" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.1-6 7-6s6.2 2 7 6"/></svg><span>President</span></button>
+  <button data-mobile-race="governor" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Governor</span></button>
+  <button data-mobile-race="senate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5M4 20h16M6 9v8m4-8v8m4-8v8m4-8v8"/></svg><span>Senate</span></button>
+  <button data-mobile-race="hor" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-4 2.5-6 6-6s5.5 2 6 6m0-5c3.2 0 5 1.7 5.5 5"/></svg><span>House of Reps</span></button>
+  <button data-mobile-race="assembly" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5m-8-2 5 5M5 19l8-8m-9 9h8M13 4l7 7"/></svg><span>State Assembly</span></button>
+</nav>
+
+<div class="result-workspace" id="resultWorkspace" hidden aria-hidden="true">
+  <button class="result-workspace-shade" id="resultWorkspaceShade" type="button" aria-label="Close result details"></button>
+  <section class="result-workspace-panel" id="resultWorkspacePanel" role="dialog" aria-modal="true" aria-labelledby="resultWorkspaceTitle" data-mode="detail">
+    <header class="result-workspace-header">
+      <button class="result-workspace-back" id="resultWorkspaceBack" type="button" aria-label="Go back" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Back</span>
+      </button>
+      <div class="result-workspace-heading">
+        <h2 id="resultWorkspaceTitle" tabindex="-1">Election result</h2>
+        <p id="resultWorkspaceSubtitle"></p>
+      </div>
+      <button class="close-btn result-workspace-close" id="resultWorkspaceClose" type="button" aria-label="Close result details">×</button>
+    </header>
+    <div class="result-workspace-path">
+      <nav class="result-workspace-breadcrumbs" id="resultWorkspaceBreadcrumbs" aria-label="Result path"></nav>
+    </div>
+    <div class="result-workspace-body" id="resultWorkspaceBody" tabindex="-1"></div>
+  </section>
+</div>
+
+<div class="sheet" id="electionSheet" hidden>
+  <button class="sheet-shade" data-close-sheet type="button" aria-label="Close"></button>
+  <section class="sheet-card ep-picker-card" role="dialog" aria-modal="true" aria-labelledby="electionSheetTitle">
+    <div class="sheet-grab"></div>
+    <div class="ep-picker-head">
+      <div>
+        <h2 id="electionSheetTitle">Switch election</h2>
+        <p>Choose an election event first. Contest and geography come next.</p>
+      </div>
+      <button class="ep-picker-close close-btn" data-close-sheet type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="ep-picker-body">
+      <div class="ep-picker-tabs" role="tablist">
+        <button class="ep-picker-tab active" id="epTabCurrent" data-ep-tab="current" role="tab" aria-selected="true">Current &amp; upcoming</button>
+        <button class="ep-picker-tab" id="epTabArchive" data-ep-tab="archive" role="tab" aria-selected="false">Archive</button>
+      </div>
+      <div class="ep-picker-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="electionSearch" type="search" placeholder="Search election, state or constituency…" autocomplete="off">
+      </div>
+      <div class="ep-picker-pane active" id="epPaneCurrent" data-ep-pane="current" role="tabpanel" aria-labelledby="epTabCurrent"></div>
+      <div class="ep-picker-pane" id="epPaneArchive" data-ep-pane="archive" role="tabpanel" aria-labelledby="epTabArchive"></div>
+    </div>
+  </section>
+</div>
+
+<div class="sheet" id="searchSheet" hidden>
+  <button class="sheet-shade" data-close-sheet type="button" aria-label="Close"></button>
+  <section class="sheet-card search-sheet-card" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="sheet-grab"></div>
+    <header><div><span class="kicker">FIND RESULTS</span><h2 id="searchTitle">Where do you want to go?</h2></div><button class="close-btn" data-close-sheet type="button" aria-label="Close">×</button></header>
+    <label class="search-field search-primary"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="globalSearch" type="search" placeholder="Candidate, state, district, LGA or PU code" autocomplete="off"></label>
+    <div class="search-help" id="searchHelp">Search within the selected election.</div>
+    <div class="search-results" id="searchResults"></div>
+  </section>
+</div>
+
+<div class="sheet" id="candidateSheet" hidden>
+  <button class="sheet-shade" data-close-sheet type="button" aria-label="Close"></button>
+  <section class="sheet-card candidate-sheet-card" role="dialog" aria-modal="true" aria-labelledby="candidateSheetTitle">
+    <div class="sheet-grab"></div>
+    <header><div><span class="kicker">ALL CANDIDATES</span><h2 id="candidateSheetTitle">Candidate standings</h2></div><button class="close-btn" data-close-sheet type="button" aria-label="Close">×</button></header>
+    <div id="candidateSheetBody"></div>
+  </section>
+</div>
+
+<div class="sheet" id="shareSheet" hidden>
+  <button class="sheet-shade" data-close-sheet type="button" aria-label="Close"></button>
+  <section class="sheet-card share-sheet-card" role="dialog" aria-modal="true" aria-labelledby="shareSheetTitle">
+    <div class="sheet-grab"></div>
+    <header>
+      <div><span class="kicker">SHARE OR EMBED</span><h2 id="shareSheetTitle">Election results</h2><p>Share this election or place its live results on another website.</p></div>
+      <button class="close-btn" data-close-sheet type="button" aria-label="Close">×</button>
+    </header>
+    <div class="share-block">
+      <label for="shareLinkUrl">Direct sharing link</label>
+      <div class="share-copy-row"><input id="shareLinkUrl" type="text" readonly><button id="shareCopyLink" type="button">Copy</button></div>
+    </div>
+    <div class="share-networks" aria-label="Share on social media">
+      <button id="shareWhatsApp" type="button">WhatsApp</button>
+      <button id="shareX" type="button">X</button>
+      <button id="shareFacebook" type="button">Facebook</button>
+    </div>
+    <div class="share-divider"></div>
+    <div class="embed-options">
+      <label><span>Election race</span><select id="shareEmbedRace"></select></label>
+      <label><span>Widget theme</span><select id="shareEmbedTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </div>
+    <div class="share-block">
+      <label for="shareEmbedCode">Website embed code</label>
+      <textarea id="shareEmbedCode" rows="3" readonly></textarea>
+      <button class="share-copy-embed" id="shareCopyEmbed" type="button">Copy embed code</button>
+    </div>
+  </section>
+</div>
+
+<div class="sheet" id="mobileMenuSheet" hidden>
+  <button class="sheet-shade" data-close-sheet type="button" aria-label="Close"></button>
+  <section class="sheet-card mobile-menu-sheet" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle">
+    <div class="sheet-grab"></div>
+
+    <!-- Brand bar -->
+    <div class="mmenu-brand-bar">
+      <img class="mmenu-logo" src="/assets/img/Neis_Logo.svg" alt="NEIS" aria-hidden="true">
+      <button class="mmenu-close-btn" data-close-sheet type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Current election context card -->
+    <div class="mmenu-election-card" id="mmenuElectionCard">
+      <div class="mmenu-election-top">
+        <span class="mmenu-election-pill" id="mmenuElectionPill">Election</span>
+        <button class="mmenu-switch-btn" data-open-election-picker type="button">Switch election ›</button>
+      </div>
+      <div class="mmenu-election-name" id="mmenuElectionName">2027 General Elections</div>
+    </div>
+
+    <!-- Quick actions row -->
+    <div class="mmenu-quick-grid">
+      <button class="mmenu-quick-card" type="button" data-menu-share>
+        <span class="mmenu-quick-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+        </span>
+        <span>Share &amp; embed</span>
+      </button>
+      <a class="mmenu-quick-card" href="/login">
+        <span class="mmenu-quick-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+        </span>
+        <span>Sign in</span>
+      </a>
+    </div>
+
+    <!-- Services -->
+    <nav class="mmenu-nav" aria-label="NEIS services">
+      <div class="mmenu-section-label">Services</div>
+      <div class="mmenu-list">
+        <a class="mmenu-row" href="/civicpolls">
+          <span class="mmenu-row-icon mmenu-row-icon--teal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span class="mmenu-row-copy">
+            <b>2027 Civic Polls</b>
+            <small>Public opinion &amp; research</small>
+          </span>
+          <svg class="mmenu-row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="mmenu-row" href="/candidate-photos">
+          <span class="mmenu-row-icon mmenu-row-icon--rose">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </span>
+          <span class="mmenu-row-copy">
+            <b>Candidate Photos</b>
+            <small>Crowdsource candidate portraits</small>
+          </span>
+          <svg class="mmenu-row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="mmenu-row" href="/coverage">
+          <span class="mmenu-row-icon mmenu-row-icon--blue">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <span class="mmenu-row-copy">
+            <b>Agent Coverage</b>
+            <small>Check which PU is already covered</small>
+          </span>
+          <svg class="mmenu-row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="mmenu-row" href="/civic">
+          <span class="mmenu-row-icon mmenu-row-icon--purple">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.1-6 7-6s6.2 2 7 6"/></svg>
+          </span>
+          <span class="mmenu-row-copy">
+            <b>Civic Agent</b>
+            <small>Register to Submit your PU result on election day</small>
+          </span>
+          <svg class="mmenu-row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="mmenu-row" href="/projection">
+          <span class="mmenu-row-icon mmenu-row-icon--amber">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </span>
+          <span class="mmenu-row-copy">
+            <b>Projections Lab</b>
+            <small>Scenario modelling</small>
+          </span>
+          <svg class="mmenu-row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a class="mmenu-row" href="/community">
+          <span class="mmenu-row-icon mmenu-row-icon--green">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span class="mmenu-row-copy">
+            <b>Community</b>
+            <small>Citizens Discussion and Reporting around the Elections</small>
+          </span>
+          <svg class="mmenu-row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
+
+      <!-- Donate banner -->
+      <a class="mmenu-donate-banner" href="/donate">
+        <span class="mmenu-donate-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </span>
+        <span class="mmenu-donate-copy">
+          <strong>Support NEIS</strong>
+          <span>Donate to keep elections transparent</span>
+        </span>
+        <svg class="mmenu-row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+
+      <!-- Footer legal row -->
+      <div class="mmenu-legal-row">
+        <a href="/privacy">Privacy</a>
+        <span aria-hidden="true">·</span>
+        <a href="/terms">Terms</a>
+        <span aria-hidden="true">·</span>
+        <a href="/cdn-cgi/l/email-protection#691a1c1919061b1d29070c001a47070e">Contact</a>
+      </div>
+    </nav>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/assets/js/data.js?v=1796124436.2" defer></script>
+<script src="/assets/js/result-social.js?v=1796124436.2" defer></script>
+<script src="/assets/js/election-portal-races.js?v=1790977158.2" defer></script>
+<script src="/assets/js/election-portal-app.js?v=1796049546.2" defer></script>
+<script src="/assets/js/pwa-loader.js?v=1796124436.2" defer></script>
+<script src="/assets/js/civic-push.js?v=1792779604.2" defer></script>
+</body>
+</html>

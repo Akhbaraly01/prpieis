@@ -1,0 +1,37 @@
+# Root monorepo
+/.idea
+/.vscode
+.DS_Store
+Thumbs.db
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and build output
+platform/vendor/
+platform/node_modules/
+platform/public/build/
+platform/storage/*.key
+platform/storage/logs/*.log
+platform/database/database.sqlite
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+
+# Test and tooling artifacts
+platform/.phpunit.cache/
+platform/coverage/
+platform/test-results/
+platform/playwright-report/
+platform/blob-report/
+platform/.playwright/
+platform/.vite/
+tests/artifacts/
+
+# OS and editor
+*.swp

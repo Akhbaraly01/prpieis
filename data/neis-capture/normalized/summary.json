@@ -1,0 +1,234 @@
+{
+  "states": 37,
+  "lgas": 774,
+  "wards": 8809,
+  "polling_units": 176846,
+  "per_state": [
+    {
+      "state_id": 21,
+      "lga_count": 17,
+      "ward_count": 184,
+      "pu_count": 4062
+    },
+    {
+      "state_id": 9,
+      "lga_count": 20,
+      "ward_count": 212,
+      "pu_count": 5423
+    },
+    {
+      "state_id": 27,
+      "lga_count": 8,
+      "ward_count": 105,
+      "pu_count": 2244
+    },
+    {
+      "state_id": 1,
+      "lga_count": 23,
+      "ward_count": 276,
+      "pu_count": 5102
+    },
+    {
+      "state_id": 10,
+      "lga_count": 27,
+      "ward_count": 312,
+      "pu_count": 5071
+    },
+    {
+      "state_id": 28,
+      "lga_count": 18,
+      "ward_count": 193,
+      "pu_count": 3281
+    },
+    {
+      "state_id": 8,
+      "lga_count": 21,
+      "ward_count": 226,
+      "pu_count": 4104
+    },
+    {
+      "state_id": 29,
+      "lga_count": 25,
+      "ward_count": 270,
+      "pu_count": 5863
+    },
+    {
+      "state_id": 23,
+      "lga_count": 13,
+      "ward_count": 171,
+      "pu_count": 2946
+    },
+    {
+      "state_id": 30,
+      "lga_count": 18,
+      "ward_count": 192,
+      "pu_count": 4519
+    },
+    {
+      "state_id": 32,
+      "lga_count": 16,
+      "ward_count": 177,
+      "pu_count": 2445
+    },
+    {
+      "state_id": 24,
+      "lga_count": 17,
+      "ward_count": 260,
+      "pu_count": 4145
+    },
+    {
+      "state_id": 7,
+      "lga_count": 6,
+      "ward_count": 62,
+      "pu_count": 2822
+    },
+    {
+      "state_id": 11,
+      "lga_count": 11,
+      "ward_count": 114,
+      "pu_count": 2988
+    },
+    {
+      "state_id": 25,
+      "lga_count": 27,
+      "ward_count": 305,
+      "pu_count": 4758
+    },
+    {
+      "state_id": 14,
+      "lga_count": 27,
+      "ward_count": 287,
+      "pu_count": 4522
+    },
+    {
+      "state_id": 15,
+      "lga_count": 23,
+      "ward_count": 255,
+      "pu_count": 8012
+    },
+    {
+      "state_id": 16,
+      "lga_count": 44,
+      "ward_count": 484,
+      "pu_count": 11222
+    },
+    {
+      "state_id": 26,
+      "lga_count": 31,
+      "ward_count": 329,
+      "pu_count": 4353
+    },
+    {
+      "state_id": 17,
+      "lga_count": 34,
+      "ward_count": 361,
+      "pu_count": 6652
+    },
+    {
+      "state_id": 18,
+      "lga_count": 21,
+      "ward_count": 225,
+      "pu_count": 3743
+    },
+    {
+      "state_id": 2,
+      "lga_count": 21,
+      "ward_count": 239,
+      "pu_count": 3508
+    },
+    {
+      "state_id": 3,
+      "lga_count": 16,
+      "ward_count": 193,
+      "pu_count": 2887
+    },
+    {
+      "state_id": 33,
+      "lga_count": 20,
+      "ward_count": 245,
+      "pu_count": 13325
+    },
+    {
+      "state_id": 4,
+      "lga_count": 13,
+      "ward_count": 147,
+      "pu_count": 3256
+    },
+    {
+      "state_id": 5,
+      "lga_count": 25,
+      "ward_count": 274,
+      "pu_count": 4950
+    },
+    {
+      "state_id": 34,
+      "lga_count": 20,
+      "ward_count": 236,
+      "pu_count": 5042
+    },
+    {
+      "state_id": 35,
+      "lga_count": 18,
+      "ward_count": 203,
+      "pu_count": 3933
+    },
+    {
+      "state_id": 36,
+      "lga_count": 30,
+      "ward_count": 332,
+      "pu_count": 3763
+    },
+    {
+      "state_id": 37,
+      "lga_count": 33,
+      "ward_count": 351,
+      "pu_count": 6390
+    },
+    {
+      "state_id": 6,
+      "lga_count": 17,
+      "ward_count": 207,
+      "pu_count": 4989
+    },
+    {
+      "state_id": 31,
+      "lga_count": 23,
+      "ward_count": 319,
+      "pu_count": 6866
+    },
+    {
+      "state_id": 22,
+      "lga_count": 21,
+      "ward_count": 326,
+      "pu_count": 5720
+    },
+    {
+      "state_id": 19,
+      "lga_count": 23,
+      "ward_count": 244,
+      "pu_count": 3991
+    },
+    {
+      "state_id": 12,
+      "lga_count": 16,
+      "ward_count": 168,
+      "pu_count": 3597
+    },
+    {
+      "state_id": 13,
+      "lga_count": 17,
+      "ward_count": 178,
+      "pu_count": 2823
+    },
+    {
+      "state_id": 20,
+      "lga_count": 14,
+      "ward_count": 147,
+      "pu_count": 3529
+    }
+  ],
+  "errors": [],
+  "error_count": 0,
+  "warnings": [],
+  "warning_count": 0
+}

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+  <meta name="theme-color" content="#07130d">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Help build Nigeria's verified candidate photo database. Contribute a clear portrait of any 2027 candidate, upvote the best community photos, and track coverage across every race.">
+  <title>NEIS 2027 — Candidate Photos</title>
+  <link rel="canonical" href="https://neis.ng/candidate-photos">
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NEIS">
+  <meta property="og:title" content="NEIS 2027 — Candidate Photo Project">
+  <meta property="og:description" content="Crowdsource verified portraits for every 2027 candidate. Add a photo, upvote the best, and watch national coverage grow.">
+  <meta property="og:url" content="https://neis.ng/candidate-photos">
+  <meta property="og:image" content="https://neis.ng/assets/img/Gemini_Generated_Image_25vip125vip125vi.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEIS 2027 — Candidate Photo Project">
+  <meta name="twitter:description" content="Crowdsource verified portraits for every 2027 candidate. Add a photo, upvote the best, and watch national coverage grow.">
+  <meta name="monetag" content="bb98342141e4f53462aeaf18d9ae7292">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9PZQ3Q9564"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9PZQ3Q9564');
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/neis-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/candidate-photos.css?v=1791381760">
+  <link rel="stylesheet" href="/assets/css/pwa.css?v=1796124436">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script>
+    (function(){
+      var t = localStorage.getItem('neis-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <div class="app-shell" id="appShell">
+    <!-- ══════════════ Native Top Navigation Bar ══════════════ -->
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <a href="/elections" class="brand-link" aria-label="NEIS Home">
+          <img class="brand-logo" src="/assets/img/Neis_Logo.svg" alt="NEIS Logo">
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ══════════════ Main Responsive Layout ══════════════ -->
+    <div class="main-layout" id="mainContent">
+      <!-- Desktop Left Rail (>=1024px) -->
+      <aside class="desktop-rail">
+        <div class="rail-card rail-election-card">
+          <div class="rail-card-head">
+            <span class="rail-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+            </span>
+            <div class="rail-card-info">
+              <small>Active Election</small>
+              <strong id="railElectionTitle">—</strong>
+            </div>
+          </div>
+          <p class="rail-card-meta" id="railElectionMeta">Loading eligible elections…</p>
+        </div>
+
+        <div class="rail-card rail-progress-card">
+          <div class="rail-progress-head">
+            <span>Photo Coverage</span>
+            <strong id="railProgressText">0%</strong>
+          </div>
+          <div class="rail-progress-bar"><span id="railProgressBarFill"></span></div>
+          <small id="railProgressSub">Verified portraits across all candidates.</small>
+        </div>
+
+        <div class="desktop-mode-nav" role="tablist" aria-label="Sections">
+          <button class="desktop-mode-btn active" data-tab="browse" role="tab" type="button"><span class="mode-icon">🗂️</span><span>Browse</span></button>
+          <button class="desktop-mode-btn" data-tab="search" role="tab" type="button"><span class="mode-icon">🔎</span><span>Search</span></button>
+          <button class="desktop-mode-btn" data-tab="impact" role="tab" type="button"><span class="mode-icon">📊</span><span>Impact</span></button>
+          <button class="desktop-mode-btn" data-tab="about" role="tab" type="button"><span class="mode-icon">🛡️</span><span>About</span></button>
+        </div>
+
+        <div class="rail-trust-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.6 3.2 8.8 7.5 9.8 4.3-1 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p><strong>Verified &amp; tamper-evident</strong><br>Every portrait is community-uploaded, upvoted, and admin-approved before it locks a ballot.</p>
+        </div>
+      </aside>
+
+      <!-- Central Experience Canvas -->
+      <section class="experience-canvas">
+        <!-- ═══════════ TAB 1: BROWSE ═══════════ -->
+        <div class="tab-pane active" id="browseView" role="tabpanel" aria-labelledby="tabBrowse">
+          <header class="canvas-head">
+            <div class="canvas-head-copy">
+              <h1 class="canvas-headline">Candidate Photo Project</h1>
+              <p class="canvas-lead" id="browseLead">Help Nigeria's voters recognise every candidate. Pick a race to see who still needs a verified portrait.</p>
+            </div>
+          </header>
+
+          <!-- Race-type segmented stepper (populated from schema) -->
+          <nav class="race-stepper-bar" id="raceTypeStepper" aria-label="Race types"></nav>
+
+          <!-- Context breadcrumb chips -->
+          <div class="context-bar" id="contextBar"></div>
+
+          <!-- Dynamic browse content: state prompt / race list / candidate grid -->
+          <div id="browseContent">
+            <div class="cand-grid" id="candGridSkeletonHost" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- ═══════════ TAB 2: SEARCH ═══════════ -->
+        <div class="tab-pane" id="searchView" role="tabpanel" aria-labelledby="tabSearch" hidden>
+          <header class="canvas-head">
+            <div class="canvas-head-copy">
+              <h1 class="canvas-headline">Find a Candidate</h1>
+              <p class="canvas-lead">Search any 2027 candidate by name, party, or race.</p>
+            </div>
+          </header>
+          <div class="search-field-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input type="search" id="searchInput" placeholder="e.g. Yusuf, APC, Kano…" autocomplete="off" enterkeyhint="search" aria-label="Search candidates">
+            <button class="search-clear-btn" id="searchClearBtn" type="button" aria-label="Clear search" hidden>✕</button>
+          </div>
+          <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <!-- ═══════════ TAB 3: IMPACT ═══════════ -->
+        <div class="tab-pane" id="impactView" role="tabpanel" aria-labelledby="tabImpact" hidden>
+          <header class="canvas-head">
+            <div class="canvas-head-copy">
+              <h1 class="canvas-headline">National Impact</h1>
+              <p class="canvas-lead">Live coverage of the crowdsourced candidate photo database.</p>
+            </div>
+          </header>
+
+          <div class="metric-tiles-row">
+            <div class="metric-tile"><small>Verified Portraits</small><strong id="statApproved">0</strong></div>
+            <div class="metric-tile"><small>Candidates Covered</small><strong id="statCovered">0</strong></div>
+            <div class="metric-tile"><small>Active Submissions</small><strong id="statSubmissions">0</strong></div>
+            <div class="metric-tile"><small>Open Slots</small><strong id="statSlots">0</strong></div>
+          </div>
+
+          <div class="impact-progress-card">
+            <div class="impact-progress-head">
+              <span>Database completion</span>
+              <strong id="impactPct">0%</strong>
+            </div>
+            <div class="impact-progress-track"><span id="impactProgressFill"></span></div>
+            <small id="impactProgressSub">Loading…</small>
+          </div>
+
+          <div class="impact-breakdown" id="impactBreakdown"></div>
+        </div>
+
+        <!-- ═══════════ TAB 4: ABOUT ═══════════ -->
+        <div class="tab-pane" id="aboutView" role="tabpanel" aria-labelledby="tabAbout" hidden>
+          <header class="canvas-head">
+            <div class="canvas-head-copy">
+              <h1 class="canvas-headline">How It Works</h1>
+              <p class="canvas-lead">A public, evidence-based effort to put a verified face to every name on the 2027 ballot.</p>
+            </div>
+          </header>
+
+          <div class="steps-stack">
+            <div class="step-card"><span class="step-num">1</span><div><strong>Find a candidate missing a photo</strong><p>Browse by race or search. Cards marked “Needs photo” have no verified portrait yet.</p></div></div>
+            <div class="step-card"><span class="step-num">2</span><div><strong>Upload a clear portrait</strong><p>A recent, front-facing photo of the correct person. JPEG/PNG/WebP up to 5&nbsp;MB, min 200×200.</p></div></div>
+            <div class="step-card"><span class="step-num">3</span><div><strong>The community upvotes</strong><p>Voters confirm the best, most accurate photo. Flag anything wrong or inappropriate.</p></div></div>
+            <div class="step-card"><span class="step-num">4</span><div><strong>Admins verify &amp; lock</strong><p>An approved portrait becomes the candidate's official ballot photo — locked platform-wide.</p></div></div>
+          </div>
+
+          <details class="methodology-card">
+            <summary>Integrity, privacy &amp; anti-abuse controls</summary>
+            <div class="methodology-body">
+              <p><strong>Identity:</strong> Contributing, upvoting, and flagging require a one-time sign-in (Google or an emailed magic link) so each verified person can act only once per photo. Browsing needs no account, name, phone, or NIN.</p>
+              <p><strong>Anti-abuse:</strong> Interactive bot verification, per-IP rate limiting, cryptographic upload tokens, SHA-256 duplicate detection, and community flagging that auto-quarantines a photo at 50 flags.</p>
+              <p><strong>Storage:</strong> Images are uploaded directly to secure object storage (Cloudflare R2) over signed URLs — the photo never passes through, or is stored on, our web servers.</p>
+              <p><strong>Limits:</strong> Each candidate has at most 3 open photo slots. Once a portrait is admin-approved, that candidate is locked and no further uploads are accepted.</p>
+            </div>
+          </details>
+
+          <div class="about-actions-grid">
+            <a class="about-action-card" href="/donate?ref=candidate_photos"><span class="aac-icon" aria-hidden="true">🛡️</span><div><small>Evidence Fund</small><strong>Support NEIS</strong></div></a>
+            <a class="about-action-card" href="/volunteer?ref=candidate_photos"><span class="aac-icon" aria-hidden="true">👁️</span><div><small>Civic Agent</small><strong>Defend the count</strong></div></a>
+            <button class="about-action-card" id="aboutShareBtn" type="button"><span class="aac-icon" aria-hidden="true">↗️</span><div><small>Citizen Voice</small><strong>Share this project</strong></div></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════════ Mobile Bottom Navigation ══════════════ -->
+    <nav class="mobile-bottom-nav" aria-label="Primary">
+      <button class="nav-tab active" data-tab="browse" id="tabBrowse" type="button">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span class="tab-text">Browse</span>
+      </button>
+      <button class="nav-tab" data-tab="search" id="tabSearch" type="button">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <span class="tab-text">Search</span>
+      </button>
+      <button class="nav-tab" data-tab="impact" id="tabImpact" type="button">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 3-4 3 3 4-6"/></svg>
+        <span class="tab-text">Impact</span>
+        <span class="tab-badge" id="navImpactBadge" hidden></span>
+      </button>
+      <button class="nav-tab" data-tab="about" id="tabAbout" type="button">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.6 3.2 8.8 7.5 9.8 4.3-1 7.5-5.2 7.5-9.8V6L12 3Z"/></svg>
+        <span class="tab-text">About</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- MODAL SHEETS                                              -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+
+  <!-- Candidate detail sheet -->
+  <div class="modal-backdrop" id="candidateModal" hidden>
+    <div class="modal-window sheet-tall" role="dialog" aria-modal="true" aria-labelledby="candidateModalTitle">
+      <header class="modal-header">
+        <div class="modal-header-copy">
+          <span class="modal-kicker" id="candidateModalKicker">Candidate</span>
+          <h2 class="modal-title" id="candidateModalTitle">Candidate</h2>
+        </div>
+        <button class="modal-close-btn" data-close="candidateModal" type="button" aria-label="Close">✕</button>
+      </header>
+      <div class="modal-scroll-body" id="candidateModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Upload flow sheet (multi-step) -->
+  <div class="modal-backdrop" id="uploadModal" hidden>
+    <div class="modal-window sheet-tall" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+      <header class="modal-header">
+        <div class="modal-header-copy">
+          <span class="modal-kicker" id="uploadStepLabel">Step 1 of 4</span>
+          <h2 class="modal-title" id="uploadModalTitle">Add a candidate photo</h2>
+        </div>
+        <button class="modal-close-btn" data-close="uploadModal" type="button" aria-label="Close">✕</button>
+      </header>
+      <div class="step-progress-track" id="uploadStepTrack" aria-hidden="true">
+        <span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span>
+      </div>
+      <div class="modal-scroll-body" id="uploadModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Flag dialog -->
+  <div class="modal-backdrop" id="flagModal" hidden>
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="flagModalTitle">
+      <header class="modal-header">
+        <div class="modal-header-copy">
+          <span class="modal-kicker">Report a problem</span>
+          <h2 class="modal-title" id="flagModalTitle">Flag this photo</h2>
+        </div>
+        <button class="modal-close-btn" data-close="flagModal" type="button" aria-label="Close">✕</button>
+      </header>
+      <div class="modal-scroll-body">
+        <p class="sheet-hint">Tell us what's wrong. Flags are private and help moderators remove bad photos. At 5 flags a pending photo is auto-hidden.</p>
+        <div class="flag-reasons" id="flagReasons" role="radiogroup" aria-label="Flag reason">
+          <button class="flag-reason" type="button" role="radio" aria-checked="false" data-reason="wrong_person"><span>Not this person</span></button>
+          <button class="flag-reason" type="button" role="radio" aria-checked="false" data-reason="misleading"><span>Misleading / doctored</span></button>
+          <button class="flag-reason" type="button" role="radio" aria-checked="false" data-reason="low_quality"><span>Low quality / blurry</span></button>
+          <button class="flag-reason" type="button" role="radio" aria-checked="false" data-reason="inappropriate"><span>Inappropriate content</span></button>
+          <button class="flag-reason" type="button" role="radio" aria-checked="false" data-reason="other"><span>Something else</span></button>
+        </div>
+        <div class="sheet-field">
+          <label class="field-label" for="flagNotes">Notes <span class="optional">(optional)</span></label>
+          <textarea class="text-input textarea" id="flagNotes" rows="2" maxlength="255" placeholder="Add context for moderators…"></textarea>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button class="btn btn-secondary full-btn" data-close="flagModal" type="button">Cancel</button>
+        <button class="btn btn-danger full-btn" id="flagSubmitBtn" type="button" disabled>Submit flag</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Generic confirm dialog -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="dialog-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="dialog-icon-wrap"><div class="dialog-icon-circle" id="confirmIcon">?</div></div>
+      <span class="dialog-kicker" id="confirmKicker">Please confirm</span>
+      <h2 class="dialog-title" id="confirmTitle">Are you sure?</h2>
+      <p class="dialog-desc" id="confirmDesc"></p>
+      <div class="dialog-actions-row">
+        <button class="btn btn-secondary" data-close="confirmModal" type="button">Cancel</button>
+        <button class="btn btn-primary" id="confirmOkBtn" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success dialog -->
+  <div class="modal-backdrop" id="successModal" hidden>
+    <div class="dialog-box" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="dialog-icon-wrap"><div class="dialog-icon-circle success-green" id="successIcon">✓</div></div>
+      <span class="dialog-kicker">Contribution received</span>
+      <h2 class="dialog-title" id="successTitle">Thank you!</h2>
+      <p class="dialog-desc" id="successDesc">Your photo is pending community review and moderator approval.</p>
+      <div class="dialog-actions-row single">
+        <button class="btn btn-primary full-btn" data-close="successModal" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-bubble" id="toastBubble" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="footer-disclaimer">The NEIS Candidate Photo Project is an independent, non-partisan civic effort. Uploaded portraits are reviewed by moderators and the community before they become a candidate's official ballot photo. NEIS is not affiliated with INEC or any political party.</p>
+    <nav class="footer-nav-links" aria-label="Footer">
+      <a href="/elections">Elections</a><span>·</span>
+      <a href="/donate">Donate</a><span>·</span>
+      <a href="/projection">Projections Lab</a><span>·</span>
+      <a href="/community">Community Discussion</a><span>·</span>
+      <a href="/civicpolls">2027 Civic Polls</a><span>·</span>
+      <a href="/coverage">Civic Agent Coverage</a><span>·</span>
+      <a href="/civic">Civic Agent</a><span>·</span>
+      <a href="/methodology">Methodology</a><span>·</span>
+      <a href="/privacy">Privacy Policy (NDPR)</a><span>·</span>
+      <a href="/terms">Terms of Service</a><span>·</span>
+      <a href="/cdn-cgi/l/email-protection#c0b3b5b0b0afb2b480aea5a9b3eeaea7" class="highlight">Contact NEIS</a>
+    </nav>
+    <p class="footer-copy">© 2026 NEIS · All rights reserved.</p>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/assets/js/candidate-photos.js?v=1790977158"></script>
+  <script src="/assets/js/pwa-loader.js?v=1796124436"></script>
+  <script src="/assets/js/civic-push.js?v=1792779604"></script>
+</body>
+</html>
