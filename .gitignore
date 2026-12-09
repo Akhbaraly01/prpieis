@@ -35,3 +35,18 @@ tests/artifacts/
 
 # OS and editor
 *.swp
+
+# Local capture / probe artifacts (kept locally, not published)
+data/neis-capture/
+!data/neis-capture/normalized/
+**/scripts
+**/tmp_probe*
+platform/tmp_app_probe.php
+**/check_status.php
+**/*.png
+
+# Tooling state
+.platform/
+platform/.serena/
+.playwright-mcp/
+.workbuddy-ai/
