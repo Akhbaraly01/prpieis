@@ -41,7 +41,7 @@ data/neis-capture/
 !data/neis-capture/normalized/
 **/scripts
 **/tmp_probe*
-platform/tmp_app_probe.php
+**/tmp_app_probe.php
 **/check_status.php
 **/*.png
 
