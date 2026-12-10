@@ -37,7 +37,7 @@ services:
       - key: APP_FALLBACK_LOCALE
         value: en
       - key: APP_DEMO_MODE
-        value: "false"
+        value: "true"
       - key: APP_SUPPORT_EMAIL
         sync: false
       - key: FORCE_HTTPS
@@ -73,6 +73,8 @@ services:
       - key: MAIL_MAILER
         value: log
       - key: RUN_MIGRATIONS
-        value: "false"
+        value: "true"
+      - key: RUN_BAUCHI_SCENARIO_SEEDER
+        value: "true"
       - key: BCRYPT_ROUNDS
         value: "12"

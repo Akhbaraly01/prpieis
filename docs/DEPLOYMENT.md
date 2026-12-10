@@ -180,7 +180,9 @@ No force-push is needed or permitted: the remote is empty.
 | `APP_URL` | `https://<service>.onrender.com` | update after Cloudflare is added |
 | `DB_URL` | Aiven service URI | the only database secret |
 | `APP_SUPPORT_EMAIL` | real address | used in public copy |
-| `RUN_MIGRATIONS` | `false` | schema is created by `deploy/import-dataset.sh` |
+| `RUN_MIGRATIONS` | `true` | pending migrations run on container start |
+| `APP_DEMO_MODE` | `true` | Bauchi governorship scenario demo data is visible and labelled as synthetic |
+| `RUN_BAUCHI_SCENARIO_SEEDER` | `true` | entrypoint runs the idempotent Bauchi scenario seeder on start (skips real box-01 units) |
 
 Everything else is already pinned in `render.yaml`.
 
