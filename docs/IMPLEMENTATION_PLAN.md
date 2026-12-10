@@ -39,6 +39,12 @@
 - ZAP, k6, CI, observability, deployment, Flutter.
 - Cleanup of browser-audit data and E2E artifacts.
 
+### 2026-12-10 update — VERIFIED locally
+- Time-limited RBAC: `users.role_expires_at` and `user_permissions.expires_at` are indexed nullable timestamps. Expired role grants and expired permission overrides are ignored everywhere; explicit denies remain active until re-granted or cleared. Super-admin assignments cannot carry an expiry, the last active super admin cannot be demoted or revoked, and users cannot change their own access. The RBAC console exposes per-user role expiry, multi-select temporary grants/denies for one or many permissions, revoke-now and override clearing; denying a permission blocks it immediately even if the role grants it, until a super admin grants it again or clears the override. Suspend/restore now compares the `UserStatus` enum correctly.
+- Bauchi 2027 governorship scenario seeder and tests are implemented and verified locally (20 LGAs, 212 wards, 5,423 polling units, one demo submission per ward, PRP leading at PU/LGA/state level). The seeder is intentionally not registered in `DatabaseSeeder` and has not been run against production.
+- Responsive sweep applied to public and admin tables/forms (horizontal-scroll containers with minimum table widths on small screens).
+- Verification after the RBAC change: `php artisan test` = 97 passed (752 assertions); `npx tsc --noEmit` passes; `npm run build` passes; local browser check of `/admin/rbac` Users tab and the Manage access modal passed with no console errors, including reversible single- and multi-permission grant/deny/clear cycles.
+
 ## 2. Architectural guardrails
 - Modular monolith with service layer + repositories where it earns its keep; no premature microservices.
 - API-first JSON endpoints for cascading geography/candidates and future mobile/realtime clients.
