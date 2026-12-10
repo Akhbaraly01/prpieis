@@ -76,5 +76,7 @@ services:
         value: "true"
       - key: RUN_BAUCHI_SCENARIO_SEEDER
         value: "true"
+      - key: RUN_REGISTERED_VOTERS_SYNC
+        value: "true"
       - key: BCRYPT_ROUNDS
         value: "12"
