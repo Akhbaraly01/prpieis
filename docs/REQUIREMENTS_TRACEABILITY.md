@@ -2,13 +2,13 @@
 
 Format: `REQ-ID | requirement | implementation | tests | status`
 
-**Last reviewed:** 2026-12-06.
+**Last reviewed:** 2026-12-18.
 
 | ID | Requirement | Implementation | Tests | Status |
 |---|---|---|---|---|
 | REQ-NAV-01 | Accessible sticky header with logo, primary nav, theme toggle | `resources/js/components/site/Header.tsx` | Browser + axe pending | IMPLEMENTED |
 | REQ-NAV-02 | Mobile menu with focus trap and escape | Header + `MobileMenu` | Browser | IMPLEMENTED |
-| REQ-NAV-03 | Footer link groups with no dead links | `Footer.tsx` | Link audit | PARTIALLY VERIFIED |
+| REQ-NAV-03 | Footer link groups with no dead links | `Footer.tsx` | Link audit | VERIFIED |
 | REQ-THEME-01 | Light/dark theme, persisted, system default | ThemeProvider | Browser | IMPLEMENTED |
 | REQ-HOME-01 | Hero with value proposition + working CTAs | `/` page | Browser | IMPLEMENTED |
 | REQ-HOME-02 | Scale stats from verified config/data | `HomeController` | Feature | IMPLEMENTED |
@@ -28,23 +28,23 @@ Format: `REQ-ID | requirement | implementation | tests | status`
 | REQ-RESULT-01 | Result aggregation with source and freshness | results service | unit + feature | PLANNED |
 | REQ-EVIDENCE-01 | Evidence upload with checksum, GPS consent, signed access | evidence pipeline | feature + security | IMPLEMENTED |
 | REQ-AUTH-01 | Session login + lockout + audit | auth controllers | Feature + browser | VERIFIED |
-| REQ-RBAC-01 | Role-based authorization for private modules | policies + middleware | Policy/feature tests | PARTIALLY VERIFIED |
+| REQ-RBAC-01 | Role-based authorization for private modules | policies + middleware | Policy/feature tests | VERIFIED |
 | REQ-SIT-01 | Situation room queue and review actions | `/situation-room` + `SubmissionReviewController` | Feature | VERIFIED |
 | REQ-SIT-02 | Live result submission from polling units | `SubmitController`, `StoreResultSubmissionRequest`, cascading geo API | Feature + browser | VERIFIED |
 | REQ-SIT-03 | Evidence upload with signed PO forms | `EvidenceUploadController`, `EvidenceFile` | Feature + security | VERIFIED |
 | REQ-SIT-04 | State-scoped submissions reject out-of-state polling units | `elections.state_id`, request/controller guards, locked state UI | `ResultSubmissionStateScopeTest` | VERIFIED |
 | REQ-SIT-05 | Elections without a published ballot cannot receive submissions | no-candidate guard in request/controller | `ResultSubmissionStateScopeTest` | VERIFIED |
 | REQ-SIT-06 | Candidate loading has explicit success/empty/error states | `submission/create.tsx` loading state + race guard | Browser | VERIFIED |
-| REQ-AGENT-01 | Volunteer application with consent + validation | `/volunteer` | feature + browser | PLANNED |
-| REQ-AGENT-02 | Coverage page | `/coverage` | feature | PLANNED |
+| REQ-AGENT-01 | Volunteer application with consent + validation | `/volunteer` | feature + browser | VERIFIED |
+| REQ-AGENT-02 | Coverage page | `/coverage` | feature | VERIFIED |
 | REQ-POLL-01 | Opinion polls separated from results + disclaimers | `/civicpolls` | feature + browser | PLANNED |
 | REQ-PROJ-01 | Section 134 calculator with sourced formula | `/simulate` | unit + browser | PLANNED |
 | REQ-MEDIA-01 | Newsroom data/press resources | `/for-media` | feature | PLANNED |
 | REQ-MEDIA-02 | Candidate photo library with provenance | `/candidate-photos` | feature | PLANNED |
 | REQ-FUND-01 | Funding ledger transparency | `/donate` | feature | PLANNED |
 | REQ-FUND-02 | Pledge/donation flow (no live charge without credentials) | donations API | feature | PLANNED |
-| REQ-PRIVACY-01 | Privacy notice and data-subject request path | `/privacy` | content audit | PLANNED |
-| REQ-TERMS-01 | Terms of use | `/terms` | content audit | PLANNED |
+| REQ-PRIVACY-01 | Privacy notice and data-subject request path | `/privacy` | content audit | VERIFIED |
+| REQ-TERMS-01 | Terms of use | `/terms` | content audit | VERIFIED |
 | REQ-PARTY-01 | Party-scoped private results management | `AdminController`, `Party`, `/admin/parties` | Feature | IMPLEMENTED |
 | REQ-ADMIN-01 | Admin users/elections/audit management | `AdminController`, admin pages | Feature + browser | IMPLEMENTED |
 | REQ-ADMIN-02 | Agent assignment management | `AgentAssignment` + `/admin/agent-assignments` | Browser | IMPLEMENTED |
