@@ -50,3 +50,5 @@ data/neis-capture/
 platform/.serena/
 .playwright-mcp/
 .workbuddy-ai/
+.config/
+.config/
