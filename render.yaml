@@ -1,4 +1,4 @@
-# Render Blueprint — PRP Independent Election Intelligence System (PRPIEIS)
+# Render Blueprint — APM Realtime Election Intelligence Tracking System (APM REITS)
 #
 # One Docker web service. No worker or cron service is declared because the
 # application dispatches no queued jobs and registers no scheduled tasks
@@ -9,7 +9,7 @@
 
 services:
   - type: web
-    name: prpieis
+    name: apm-reits
     runtime: docker
     plan: free
     region: frankfurt
@@ -21,7 +21,7 @@ services:
     autoDeploy: true
     envVars:
       - key: APP_NAME
-        value: "PRP Independent Election Intelligence System"
+        value: "APM Realtime Election Intelligence Tracking System"
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
@@ -77,6 +77,8 @@ services:
       - key: RUN_BAUCHI_SCENARIO_SEEDER
         value: "true"
       - key: RUN_REGISTERED_VOTERS_SYNC
+        value: "true"
+      - key: RUN_FULL_SEEDER
         value: "true"
       - key: BCRYPT_ROUNDS
         value: "12"
