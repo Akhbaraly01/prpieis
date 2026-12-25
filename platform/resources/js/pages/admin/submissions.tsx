@@ -135,6 +135,7 @@ export default function AdminSubmissions({ submissions, elections, statuses, fil
                                 <th className="px-4 py-3 text-left">Valid Votes</th>
                                 <th className="px-4 py-3 text-left">Evidence</th>
                                 <th className="px-4 py-3 text-left">Date</th>
+                                <th className="px-4 py-3 text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-border">
@@ -169,11 +170,20 @@ export default function AdminSubmissions({ submissions, elections, statuses, fil
                                     <td className="px-4 py-3 text-sm text-muted-foreground">
                                         {new Date(s.created_at).toLocaleDateString()}
                                     </td>
+                                    <td className="px-4 py-3 text-right">
+                                        <Link
+                                            href={`/submission/${s.id}`}
+                                            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary/10"
+                                        >
+                                            <Edit2 className="h-3.5 w-3.5" />
+                                            Manage
+                                        </Link>
+                                    </td>
                                 </tr>
                             ))}
                             {submissions.data.length === 0 && (
                                 <tr>
-                                    <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
+                                    <td colSpan={9} className="px-4 py-8 text-center text-muted-foreground">
                                         No submissions found.
                                     </td>
                                 </tr>

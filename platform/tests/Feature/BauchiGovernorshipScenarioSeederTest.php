@@ -174,10 +174,7 @@ class BauchiGovernorshipScenarioSeederTest extends TestCase
         $state = State::factory()->create(['name' => 'Bauchi', 'code' => 'BA']);
         DataSource::factory()->create(['key' => 'platform-demo-seed', 'name' => 'Platform Demo Seed']);
 
-        $apm = Party::query()->firstOrCreate(
-            ['acronym' => 'APM'],
-            ['name' => 'Allied Peoples Movement', 'color' => '#b45309', 'founded_year' => 2018, 'is_active' => true],
-        );
+        $lp = Party::factory()->create(['name' => 'Labour Party', 'acronym' => 'LP']);
         $apc = Party::factory()->create(['name' => 'All Progressives Congress', 'acronym' => 'APC']);
 
         $election = Election::factory()->create([
@@ -199,8 +196,8 @@ class BauchiGovernorshipScenarioSeederTest extends TestCase
         ]);
         ElectionCandidate::factory()->create([
             'election_id' => $election->id,
-            'party_id' => $apm->id,
-            'name' => 'APM Candidate',
+            'party_id' => $lp->id,
+            'name' => 'LP Candidate',
             'is_demo' => false,
         ]);
 

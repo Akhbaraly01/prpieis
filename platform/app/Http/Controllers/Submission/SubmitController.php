@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers\Submission;
 
+use App\Enums\Permission;
 use App\Enums\SubmissionStatus;
+use App\Enums\UserRole;
+use App\Enums\UserStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Submission\StoreResultSubmissionRequest;
 use App\Http\Requests\Submission\UpdateResultSubmissionRequest;
@@ -352,14 +355,16 @@ class SubmitController extends Controller
 
     public function show(Request $request, ResultSubmission $submission): Response
     {
-        // Only the submitter or an officer whose placement covers this
-        // submission may view it (national roles see everything).
+        // Only the submitter, an officer whose placement covers this
+        // submission, or an agent holding an active temporary edit grant
+        // may view it (national roles see everything).
         $user = $request->user();
         if ($submission->submitted_by !== $user->id) {
-            $visible = AgentScope::scopeSubmissions(
-                ResultSubmission::query()->whereKey($submission->id),
-                $user
-            )->exists();
+            $visible = $submission->activeEditGrantFor($user) !== null
+                || AgentScope::scopeSubmissions(
+                    ResultSubmission::query()->whereKey($submission->id),
+                    $user
+                )->exists();
             abort_unless($visible, 403, 'This submission is outside your assigned area.');
         }
 
@@ -393,6 +398,51 @@ class SubmitController extends Controller
             'verification_status' => $r->verification_status->value,
             'verification_label' => $r->verification_status->label(),
         ]);
+
+        $canManage = $user?->hasPermission(Permission::SubmissionsManage) ?? false;
+        $myGrant = $user !== null && ! $canManage ? $submission->activeEditGrantFor($user) : null;
+
+        $editGrants = $canManage
+            ? $submission->editGrants()
+                ->with(['user', 'grantedBy', 'revokedBy'])
+                ->orderByDesc('created_at')
+                ->get()
+                ->map(fn ($g) => [
+                    'id' => $g->id,
+                    'user' => [
+                        'id' => $g->user?->id,
+                        'name' => $g->user?->fullName() ?? $g->user?->name,
+                        'email' => $g->user?->email,
+                        'role_label' => $g->user?->role?->label(),
+                    ],
+                    'granted_by' => $g->grantedBy?->fullName() ?? $g->grantedBy?->name,
+                    'expires_at' => $g->expires_at->toIso8601String(),
+                    'revoked_at' => $g->revoked_at?->toIso8601String(),
+                    'revoked_by' => $g->revokedBy?->fullName() ?? $g->revokedBy?->name,
+                    'status' => $g->status(),
+                ])
+                ->values()
+                ->all()
+            : [];
+
+        $eligibleAgents = $canManage
+            ? User::query()
+                ->whereIn('role', [UserRole::Agent->value, UserRole::SuperAgent->value])
+                ->where('status', UserStatus::Active->value)
+                ->where(function ($q): void {
+                    $q->whereNull('role_expires_at')->orWhere('role_expires_at', '>', now());
+                })
+                ->orderBy('name')
+                ->get(['id', 'name', 'first_name', 'middle_name', 'surname', 'email', 'role'])
+                ->map(fn (User $agent) => [
+                    'id' => $agent->id,
+                    'name' => $agent->fullName(),
+                    'email' => $agent->email,
+                    'role_label' => $agent->role?->label(),
+                ])
+                ->values()
+                ->all()
+            : [];
 
         return Inertia::render('submission/show', [
             'submission' => [
@@ -444,10 +494,14 @@ class SubmitController extends Controller
                 'is_public' => $f->is_public,
                 'uploader' => $f->uploader?->name,
             ]),
-            'can_edit' => $submission->status === SubmissionStatus::Pending
-                && ($request->user()?->hasPermission(\App\Enums\Permission::SubmissionsManage) ?? false),
-            'can_manage' => $request->user()?->hasPermission(\App\Enums\Permission::SubmissionsManage) ?? false,
-            'can_verify' => $request->user()?->canVerify() ?? false,
+            'can_edit' => $submission->isEditableBy($user),
+            'can_manage' => $canManage,
+            'can_verify' => $user?->canVerify() ?? false,
+            'my_edit_grant' => $myGrant !== null
+                ? ['expires_at' => $myGrant->expires_at->toIso8601String()]
+                : null,
+            'edit_grants' => $editGrants,
+            'eligible_agents' => $eligibleAgents,
         ]);
     }
 

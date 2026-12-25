@@ -29,7 +29,7 @@ class ElectionSeeder extends Seeder
             'Held on 20 June 2026 across 16 LGAs and 2,445 polling units, per INEC. Candidate and polling-unit results are imported from official INEC unit-level returns.',
             2_445,
             [
-                // APC leads every seeded election: the demo-labelled APM
+                // APC leads every seeded election: the demo-labelled APC
                 // contestant carries the top declared share, the remaining
                 // candidates rotate down one place (last place takes zero).
                 ['party' => 'APC', 'name' => 'All Progressives Congress Candidate (Demo)', 'running_mate' => null, 'votes' => 98_423, 'state' => 'EK', 'demo' => true],

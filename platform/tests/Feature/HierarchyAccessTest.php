@@ -165,4 +165,116 @@ class HierarchyAccessTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.0.id', $this->homeWard->id);
     }
+
+    public function test_ward_head_sees_agent_contacts_but_not_peers_or_superiors(): void
+    {
+        $wardHead = $this->placedUser(UserRole::SuperAgent, 'ward');
+        $agent = $this->placedUser(UserRole::Agent, 'polling_unit');
+        $peerWardHead = $this->placedUser(UserRole::SuperAgent, 'ward');
+        $lgaHead = $this->placedUser(UserRole::LgaAdmin, 'lga');
+
+        $chain = $this->actingAs($wardHead)->getJson('/admin/hierarchy/chain')->assertOk();
+        $reports = collect($chain->json('reports'))->keyBy('id');
+
+        $this->assertSame('08030000000', $reports[$agent->id]['phone']);
+        $this->assertNotNull($reports[$agent->id]['email']);
+        $this->assertNull($reports[$peerWardHead->id]['phone']);
+        $this->assertArrayNotHasKey($lgaHead->id, $reports->all());
+
+        $this->assertNull($chain->json('head.phone'));
+    }
+
+    public function test_lga_head_sees_only_strictly_beneath_in_own_lga(): void
+    {
+        $lgaHead = $this->placedUser(UserRole::LgaAdmin, 'lga');
+        $stateHead = $this->placedUser(UserRole::StateAdmin, 'state');
+        $peerLgaHead = User::factory()->create([
+            'role' => UserRole::LgaAdmin->value,
+            'state_id' => $this->homeState->id,
+            'lga_id' => $this->homeLga->id,
+        ]);
+        $wardHead = $this->placedUser(UserRole::SuperAgent, 'ward');
+        $agent = $this->placedUser(UserRole::Agent, 'polling_unit');
+
+        $otherLga = Lga::factory()->create(['state_id' => $this->homeState->id]);
+        $otherWard = Ward::factory()->create(['lga_id' => $otherLga->id]);
+        $otherUnit = PollingUnit::factory()->create(['ward_id' => $otherWard->id]);
+        $agentInOtherLga = User::factory()->create([
+            'role' => UserRole::Agent->value,
+            'state_id' => $this->homeState->id,
+            'lga_id' => $otherLga->id,
+            'ward_id' => $otherWard->id,
+            'polling_unit_id' => $otherUnit->id,
+        ]);
+
+        $scope = $lgaHead->hierarchy();
+
+        $this->assertTrue($scope->canViewContactsOf($wardHead));
+        $this->assertTrue($scope->canViewContactsOf($agent));
+        $this->assertTrue($scope->canViewContactsOf($lgaHead));
+        $this->assertFalse($scope->canViewContactsOf($stateHead));
+        $this->assertFalse($scope->canViewContactsOf($peerLgaHead));
+        $this->assertFalse($scope->canViewContactsOf($agentInOtherLga));
+    }
+
+    public function test_state_head_sees_only_strictly_beneath_in_own_state_and_resolves_partial_placement(): void
+    {
+        $stateHead = $this->placedUser(UserRole::StateAdmin, 'state');
+        $peerStateHead = User::factory()->create([
+            'role' => UserRole::StateAdmin->value,
+            'state_id' => $this->homeState->id,
+        ]);
+        $lgaHead = $this->placedUser(UserRole::LgaAdmin, 'lga');
+        $wardHead = $this->placedUser(UserRole::SuperAgent, 'ward');
+        $agent = $this->placedUser(UserRole::Agent, 'polling_unit');
+
+        $foreignLgaHead = User::factory()->create([
+            'role' => UserRole::LgaAdmin->value,
+            'state_id' => $this->foreignState->id,
+            'lga_id' => Lga::factory()->create(['state_id' => $this->foreignState->id])->id,
+        ]);
+
+        $unitOnlyAgent = User::factory()->create([
+            'role' => UserRole::Agent->value,
+            'polling_unit_id' => $this->homeUnit->id,
+        ]);
+
+        $scope = $stateHead->hierarchy();
+
+        $this->assertTrue($scope->canViewContactsOf($lgaHead));
+        $this->assertTrue($scope->canViewContactsOf($wardHead));
+        $this->assertTrue($scope->canViewContactsOf($agent));
+        $this->assertTrue($scope->canViewContactsOf($unitOnlyAgent));
+        $this->assertFalse($scope->canViewContactsOf($peerStateHead));
+        $this->assertFalse($scope->canViewContactsOf($foreignLgaHead));
+        $this->assertFalse($scope->canViewContactsOf(User::factory()->create(['role' => UserRole::Admin->value])));
+    }
+
+    public function test_polling_unit_agent_sees_only_own_contact_and_national_roles_see_all(): void
+    {
+        $agent = $this->placedUser(UserRole::Agent, 'polling_unit');
+        $peerAgent = User::factory()->create([
+            'role' => UserRole::Agent->value,
+            'status' => 'active',
+            'state_id' => $this->homeState->id,
+            'lga_id' => $this->homeLga->id,
+            'ward_id' => $this->homeWard->id,
+            'polling_unit_id' => $this->homeUnit->id,
+            'phone' => '08039999999',
+        ]);
+        $wardHead = $this->placedUser(UserRole::SuperAgent, 'ward');
+        $stateHead = $this->placedUser(UserRole::StateAdmin, 'state');
+
+        $scope = $agent->hierarchy();
+
+        $this->assertTrue($scope->canViewContactsOf($agent));
+        $this->assertFalse($scope->canViewContactsOf($peerAgent));
+        $this->assertFalse($scope->canViewContactsOf($wardHead));
+
+        $analyst = $this->placedUser(UserRole::AnalystAdmin, 'none');
+
+        $this->assertTrue($analyst->hierarchy()->canViewContactsOf($stateHead));
+        $this->assertTrue($analyst->hierarchy()->canViewContactsOf($wardHead));
+        $this->assertTrue($analyst->hierarchy()->canViewContactsOf($peerAgent));
+    }
 }

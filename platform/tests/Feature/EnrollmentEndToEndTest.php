@@ -71,7 +71,7 @@ class EnrollmentEndToEndTest extends TestCase
             'registered_voters' => 500,
         ]);
 
-        $this->party = Party::factory()->create(['name' => 'Allied Peoples Movement', 'acronym' => 'APM']);
+        $this->party = Party::factory()->create(['name' => 'All Progressives Congress', 'acronym' => 'APC']);
         $this->election = Election::factory()->create([
             'name' => 'Bauchi 2027 Governorship',
             'slug' => 'bauchi-2027-governorship',

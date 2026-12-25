@@ -4,29 +4,29 @@ All notable changes are recorded here. No releases yet.
 
 ## [Unreleased]
 
-### Fixed â€” 2026-12-07
+### Fixed ” 2026-12-07
 - `/situation-room` no longer returns 500 when recent submissions exist: the controller eager-loaded `elections.title` (the column is `name`) and read the wrong attribute. `SituationRoomTest` now asserts the election relation.
 - `/api/states` response time reduced from 26.5 s to 1.56 s by replacing per-row polling-unit hydration with aggregate `withCount`/`withSum` subqueries; `/api/lgas` and `/api/wards` use the same pattern.
 - `/up` is now a minimal `{"status":"ok"}` JSON endpoint, replacing the framework health page that loaded Tailwind and Bunny Fonts from third-party CDNs.
 - `X-Powered-By` is removed from application responses and Apache static-file responses; app responses retain nosniff, frame, referrer, permissions and COOP headers.
 
-### Added â€” 2026-12-07
+### Added ” 2026-12-07
 - `GeoApiAggregatesTest` covers state/LGA/ward counts and voter totals without N+1 hydration.
 - `HealthTest` covers the minimal health endpoint.
 - ZAP passive baseline captured over public, authenticated, API and admin URLs, including alert triage for PHP version disclosure, CSP unsafe-inline, XSRF cookie readability, SRI and redirect findings.
 
-### Added â€” 2026-12-06
+### Added ” 2026-12-06
 - `elections.state_id` (nullable, `nullOnDelete`) with backfill migration; `Election` relation/casts; state-scoped governorship elections.
 - State-scoped submission enforcement in `SubmitController`, `StoreResultSubmissionRequest` and the candidate API; ballot-party membership checks; out-of-state polling units rejected.
-- `CascadingSelect` locked-state mode with â€œLocked to {name} for this election.â€; election selector keyed by slug so switching elections resets dependent state.
+- `CascadingSelect` locked-state mode with “Locked to {name} for this election.”; election selector keyed by slug so switching elections resets dependent state.
 - Official 2027 governorship candidate importer (`inec:import-2027-candidates`) backed by 28 INEC PDFs and curated `candidates-2027-official.json`; 21 parties, 445 candidates across 28 states, 0 fabricated rows.
 - Reconciliation report with `dataset_candidates`, `official_candidate_rows`, `found`, `missing`, `corrected`, `excluded_neis_extras`, `placeholders`, `party_corrections`, `importable_candidates` and `all_official_rows_accounted_for`.
-- Submission UX loading state, request-id race guard, `res.ok` handling and an honest â€œNo candidates have been published for this election yet.â€ empty state.
+- Submission UX loading state, request-id race guard, `res.ok` handling and an honest “No candidates have been published for this election yet.” empty state.
 - No-candidate submission guard in the form request and controller; zero-vote submissions for an election without a published ballot are rejected.
 - `ResultSubmissionStateScopeTest` covering out-of-state rejection, in-state acceptance, conflicting state query scoping and no-candidate rejection.
 - `DiscrepancyReviewTest` passing as part of the full suite.
 
-### Changed â€” 2026-12-06
+### Changed ” 2026-12-06
 - 2027 governorship election date corrected to **2027-02-06** everywhere; 2027 presidential remains **2027-01-16**.
 - 2027 presidential candidates reduced to zero. The four previously seeded placeholder candidates were deleted; the UI and API now show an honest empty state and submissions fail closed.
 - 2027 governorship rows replaced with the official 445-candidate dataset; 4 NEIS-only extras excluded, Kano `COURT ORDER` retained as a placeholder without importing a person, Plateau name corrected, and Delta `YP` mapped to canonical `YPP`.
@@ -34,12 +34,12 @@ All notable changes are recorded here. No releases yet.
 - Submission status whitelist now includes `upcoming` so scheduled 2027 elections appear in the form.
 - Full feature suite now reports **58 passing tests / 484 assertions** after the ZAP, Geo API, health and situation-room changes.
 
-### Fixed â€” 2026-12-06
-- `/submission/create` no longer stays on â€œLoading candidatesâ€¦â€ forever when an election has no candidates; it shows the published empty state instead.
+### Fixed ” 2026-12-06
+- `/submission/create` no longer stays on “Loading candidates…” forever when an election has no candidates; it shows the published empty state instead.
 - State codes in the importer no longer fail for Kebbi (`KE` vs `KB`) and Rivers (`RI` vs `RV`); matching uses normalized state names plus explicit aliases.
 - 2027 election pages no longer imply candidate data or results that have not been verified.
 
-### Security â€” 2026-12-06
+### Security ” 2026-12-06
 - State scope and ballot membership are enforced server-side, not only in the UI.
 - Submissions for elections without a published candidate set are rejected before any submission or result row is created.
 

@@ -27,6 +27,7 @@ use App\Http\Controllers\PublicContentController;
 use App\Http\Controllers\SituationRoomController;
 use App\Http\Controllers\StateController;
 use App\Http\Controllers\Submission\SubmitController;
+use App\Http\Controllers\Submission\SubmissionEditGrantController;
 use App\Http\Controllers\SubmissionReviewController;
 use App\Http\Controllers\VolunteerController;
 use App\Http\Controllers\WardController;
@@ -87,6 +88,8 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::get('submission/{submission}', [SubmitController::class, 'show'])->name('submission.show');
     Route::put('submission/{submission}', [SubmitController::class, 'update'])->name('submission.update');
     Route::delete('submission/{submission}', [SubmitController::class, 'destroy'])->name('submission.destroy');
+    Route::post('submission/{submission}/edit-grants', [SubmissionEditGrantController::class, 'store'])->name('submission.edit-grants.store');
+    Route::delete('submission/{submission}/edit-grants/{grant}', [SubmissionEditGrantController::class, 'destroy'])->name('submission.edit-grants.destroy');
 
     Route::get('evidence/upload', [EvidenceUploadController::class, 'create'])->name('evidence.upload');
     Route::post('evidence', [EvidenceUploadController::class, 'store'])->middleware('throttle:uploads')->name('evidence.store');

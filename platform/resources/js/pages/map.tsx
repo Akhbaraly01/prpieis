@@ -1,6 +1,6 @@
 import { Head, Link, usePage, router } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
-import { MapPin, ChevronRight, ArrowLeft, Trophy, Activity, Users } from 'lucide-react';
+import { MapPin, ChevronRight, ArrowLeft, Activity, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import type { SharedProps } from '@/types';
@@ -78,10 +78,6 @@ export default function MapPage({
     const containerRef = useRef<HTMLDivElement>(null);
     const [markers, setMarkers] = useState<any[]>([]);
 
-    const apmCandidate = candidates.find(
-        (c) => c.party?.acronym === 'APM',
-    );
-
     useEffect(() => {
         if (!containerRef.current || mapRef.current) return;
 
@@ -113,14 +109,14 @@ export default function MapPage({
         features.forEach((feature) => {
             if (!feature.center) return;
 
-            const isApm = feature.leader?.party?.acronym === 'APM';
+            const hasLeader = feature.leader !== null && feature.reported_units > 0;
             const color = feature.color || '#12A150';
             const el = document.createElement('div');
             el.className = 'relative';
             el.innerHTML = `
               <div class="relative">
                 <div class="marker-dot" style="background:${color}; width:10px; height:10px; border-radius:50%; border:2px solid white; box-shadow:0 1px 3px rgba(0,0,0,0.3);"></div>
-                ${isApm ? '<div class="marker-ring" style="position:absolute; top:-4px; left:-4px; width:18px; height:18px; border-radius:50%; border:2px solid #12A150; opacity:0.6; animation:ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>' : ''}
+                ${hasLeader ? '<div class="marker-ring" style="position:absolute; top:-4px; left:-4px; width:18px; height:18px; border-radius:50%; border:2px solid #12A150; opacity:0.6; animation:ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>' : ''}
               </div>
             `;
             el.style.position = 'relative';
@@ -242,19 +238,11 @@ export default function MapPage({
                             <span>{numberFormatter.format(features.length)} {levelLabels[level] || level} displayed</span>
                         </div>
 
-                        {apmCandidate && (
-                            <div className="rounded-lg border border-primary/20 bg-primary/5 p-3">
-                                <div className="flex items-center gap-2 mb-2">
-                                    <Trophy className="size-4 text-primary" aria-hidden="true" />
-                                    <span className="text-sm font-semibold text-primary">
-                                        APM Leading: {apmCandidate.name}
-                                    </span>
-                                </div>
-                                <p className="text-xs text-primary/70">
-                                    APM strongholds are highlighted with a pulsing ring on the map.
-                                </p>
-                            </div>
-                        )}
+                        <div className="rounded-lg border border-primary/20 bg-primary/5 p-3">
+                            <p className="text-xs text-primary/80">
+                                Areas with a reported leader are highlighted with a pulsing ring on the map.
+                            </p>
+                        </div>
 
                         <div className="space-y-2">
                             {features.slice(0, 10).map((feature) => (
@@ -268,9 +256,9 @@ export default function MapPage({
                                             {feature.name}
                                             <span className="ml-1 text-xs text-muted">{feature.code}</span>
                                         </h3>
-                                        {feature.leader?.party?.acronym === 'APM' && (
+                                        {feature.leader?.party?.acronym && (
                                             <Badge tone="primary" size="sm">
-                                                APM
+                                                {feature.leader.party.acronym}
                                             </Badge>
                                         )}
                                     </div>

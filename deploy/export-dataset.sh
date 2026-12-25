@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Export the PRPIEIS production dataset from the local PostgreSQL database.
+# Export the REITS production dataset from the local PostgreSQL database.
 #
 # Scope (agreed 2026-12-09):
 #   - Full reference data: geography, elections, candidates, parties, users,

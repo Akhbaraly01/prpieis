@@ -67,8 +67,9 @@ function formatNumber(value: number | null | undefined): string {
 }
 
 export default function AnalyticsPage({ election, standing, candidates }: Props) {
-    const apmCandidate = candidates.find((c) => c.party?.acronym === 'APM');
-    const isApmLeading = apmCandidate && standing.leader?.name === apmCandidate.name;
+    const leaderCandidate = standing.leader
+        ? candidates.find((c) => c.name === standing.leader?.name)
+        : undefined;
 
     const totalVotes = standing.valid_votes ?? standing.live_votes;
     const chartData = candidates
@@ -114,7 +115,7 @@ export default function AnalyticsPage({ election, standing, candidates }: Props)
                         <Trophy className="size-6 text-primary" aria-hidden="true" />
                         <div className="min-w-0 flex-1">
                             <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted">
-                                {isApmLeading ? 'APM leading' : 'Leading candidate'}
+                                Leading candidate
                             </p>
                             <p className="mt-1 text-lg font-semibold">
                                 {standing.leader.name}
@@ -212,10 +213,10 @@ export default function AnalyticsPage({ election, standing, candidates }: Props)
                                 { label: 'Basis', value: standing.basis === 'live' ? 'Live field reports' : 'Declared results' },
                                 { label: 'Status', value: election.status_label },
                                 { label: 'Election date', value: election.election_date ?? 'To be confirmed' },
-                                { label: 'APM candidate', value: apmCandidate ? apmCandidate.name : 'Not on ballot' },
-                                { label: 'APM position', value: apmCandidate?.position ?? '—' },
-                                { label: 'APM votes', value: formatNumber(apmCandidate?.votes ?? null) },
-                                { label: 'APM share', value: apmCandidate?.share !== null ? `${apmCandidate?.share}%` : '—' },
+                                { label: 'Leading candidate', value: leaderCandidate ? leaderCandidate.name : 'Not on ballot' },
+                                { label: 'Leading position', value: leaderCandidate?.position ?? '—' },
+                                { label: 'Leading votes', value: formatNumber(leaderCandidate?.votes ?? null) },
+                                { label: 'Leading share', value: leaderCandidate?.share !== null && leaderCandidate?.share !== undefined ? `${leaderCandidate.share}%` : '—' },
                             ].map((item) => (
                                 <div key={item.label} className="flex justify-between text-sm">
                                     <span className="text-muted">{item.label}</span>
@@ -242,11 +243,11 @@ export default function AnalyticsPage({ election, standing, candidates }: Props)
                             <tbody className="divide-y divide-border/70">
                                 {candidates.map((c, idx) => {
                                     const position = c.position ?? idx + 1;
-                                    const isApm = c.party?.acronym === 'APM';
+                                    const isLeader = standing.leader?.name === c.name;
                                     return (
                                         <tr
                                             key={c.id}
-                                            className={`border-b border-border/70 last:border-0 ${isApm ? 'bg-primary/5' : ''}`}
+                                            className={`border-b border-border/70 last:border-0 ${isLeader ? 'bg-primary/5' : ''}`}
                                         >
                                             <td className="px-4 py-3">
                                                 <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-foreground/5 text-[10px] font-semibold tabular-nums">

@@ -120,7 +120,7 @@ export default function EvidenceUpload({ submissions }: Props) {
                     <option value="">Choose a submission</option>
                     {submissions.map((s) => (
                         <option key={s.id} value={s.id}>
-                            {s.reference} â€” {s.polling_unit} ({s.status})
+                            {s.reference} ” {s.polling_unit} ({s.status})
                         </option>
                     ))}
                 </select>
@@ -162,7 +162,7 @@ export default function EvidenceUpload({ submissions }: Props) {
                         ) : (
                             <p className="text-sm text-muted">Click to upload or drag and drop</p>
                         )}
-                        <p className="text-xs text-muted">PDF, PNG, JPG â€” max 10 MB</p>
+                        <p className="text-xs text-muted">PDF, PNG, JPG ” max 10 MB</p>
                     </label>
                 </div>
             </div>
@@ -242,7 +242,7 @@ export default function EvidenceUpload({ submissions }: Props) {
                     className="w-full md:w-auto"
                 >
                     <Upload className="size-4" aria-hidden="true" />
-                    {uploading ? 'Uploadingâ€¦' : 'Upload Evidence File'}
+                    {uploading ? 'Uploading…' : 'Upload Evidence File'}
                 </Button>
             </form>
         </PublicLayout>

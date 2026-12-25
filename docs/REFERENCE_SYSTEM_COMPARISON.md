@@ -17,8 +17,8 @@
 - Donation flow records a transparent ledger; live payment processing is deferred until credentials and compliance review exist.
 
 ## Prohibited replication
-- Copying HTML/CSS/JS, images, copy or datasets from NEIS.
-- Scraping or load-testing NEIS/INEC.
+- Copying HTML/CSS/JS, images, copy or datasets from the former reference system.
+- Scraping or load-testing third-party systems or INEC.
 - Implying endorsement by INEC, parties or cited media.
 
 ## Legal and ethical posture

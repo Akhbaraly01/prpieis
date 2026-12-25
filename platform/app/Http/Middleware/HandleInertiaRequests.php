@@ -70,8 +70,6 @@ class HandleInertiaRequests extends Middleware
                 'name' => $brand['name'] ?? config('app.name'),
                 'short_name' => $brand['short_name'] ?? 'REITS',
                 'acronym' => $brand['acronym'] ?? 'REITS',
-                'party' => $brand['party'] ?? 'All Progressives Congress',
-                'party_acronym' => $brand['party_acronym'] ?? 'APC',
                 'tagline' => $brand['tagline'] ?? '',
                 'logo' => $brand['logo'] ?? '/reits.svg',
             ],

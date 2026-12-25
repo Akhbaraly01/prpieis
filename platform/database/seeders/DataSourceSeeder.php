@@ -85,8 +85,8 @@ class DataSourceSeeder extends Seeder
                 'notes' => 'Verified against the 28 official state PDFs: 446 official rows, 445 importable candidates, 4 unverified extras excluded, 1 Kano NDC placeholder excluded, 1 Plateau name correction, and 1 Delta YP-to-YPP alias. See data/inec-final-lists/verification-report.json.',
             ],
             [
-                'key' => 'apm-2027-candidates',
-                'name' => 'APM 2027 Candidate and Race Dataset',
+                'key' => 'reits-2027-candidates',
+                'name' => 'REITS 2027 Candidate and Race Dataset',
                 'publisher' => 'Realtime Election Intelligence Tracking System',
                 'url' => null,
                 'published_at' => null,
@@ -105,8 +105,8 @@ class DataSourceSeeder extends Seeder
                 'notes' => 'Official state and FCT identity used to anchor the hierarchy. The 46 Ekiti and Osun LGAs referenced in the 2026 off-cycle notices are also attributed to this reference.',
             ],
             [
-                'key' => 'apm-geography-capture',
-                'name' => 'APM Ward and Polling Unit Geography Capture',
+                'key' => 'reits-geography-capture',
+                'name' => 'REITS Ward and Polling Unit Geography Capture',
                 'publisher' => 'Realtime Election Intelligence Tracking System',
                 'url' => null,
                 'published_at' => null,

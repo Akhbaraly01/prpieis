@@ -104,24 +104,24 @@ class PollingUnitResultSeeder extends Seeder
             return [];
         }
 
-        // APM always leads: award it a strict majority by stable party_id,
+        // APC always leads: award it a strict majority by stable party_id,
         // then split the remainder evenly. (The previous first-candidate
         // weighting handed the lead to whichever party was listed first.)
-        $apmPartyId = Party::query()->where('acronym', 'APC')->value('id');
-        $apmPartyId = $apmPartyId !== null ? (int) $apmPartyId : null;
-        $apmEligible = $apmPartyId !== null && in_array($apmPartyId, $partyIds, true);
+        $apcPartyId = Party::query()->where('acronym', 'APC')->value('id');
+        $apcPartyId = $apcPartyId !== null ? (int) $apcPartyId : null;
+        $apcEligible = $apcPartyId !== null && in_array($apcPartyId, $partyIds, true);
 
         $shares = array_fill_keys($partyIds, 0);
         $remaining = $totalVotes;
 
-        if ($apmEligible) {
-            $apmShare = max((int) floor($totalVotes * 0.55), intdiv($totalVotes, 2) + 1);
-            $apmShare = min($totalVotes, $apmShare);
-            $shares[$apmPartyId] = $apmShare;
-            $remaining -= $apmShare;
+        if ($apcEligible) {
+            $apcShare = max((int) floor($totalVotes * 0.55), intdiv($totalVotes, 2) + 1);
+            $apcShare = min($totalVotes, $apcShare);
+            $shares[$apcPartyId] = $apcShare;
+            $remaining -= $apcShare;
         }
 
-        $others = array_values(array_filter($partyIds, fn ($id) => $id !== $apmPartyId));
+        $others = array_values(array_filter($partyIds, fn ($id) => $id !== $apcPartyId));
         $otherCount = count($others);
 
         if ($otherCount > 0) {

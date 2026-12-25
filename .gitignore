@@ -37,8 +37,8 @@ tests/artifacts/
 *.swp
 
 # Local capture / probe artifacts (kept locally, not published)
-data/neis-capture/
-!data/neis-capture/normalized/
+data/reits-capture/
+*.dump
 **/scripts
 **/tmp_probe*
 **/tmp_app_probe.php
@@ -50,5 +50,4 @@ data/neis-capture/
 platform/.serena/
 .playwright-mcp/
 .workbuddy-ai/
-.config/
 .config/

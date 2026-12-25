@@ -16,7 +16,7 @@ class PollSeeder extends Seeder
     public function run(): void
     {
         $poll = Poll::query()->updateOrCreate(
-            ['slug' => 'apm-reits-coverage-priorities'],
+            ['slug' => 'reits-coverage-priorities'],
             [
                 'title' => 'Which election-coverage improvement matters most?',
                 'description' => 'REITS is a demo opinion poll: tell us where realtime election tracking should improve first. Results update live and are labelled as opinion — never as election results.',

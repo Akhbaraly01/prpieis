@@ -51,7 +51,7 @@ export default function CommunicationsPage() {
                         <div className="space-y-3">
                             {[{
                                 label: 'All agents nationwide',
-                                desc: 'Broadcast to every deployed APM agent',
+                                desc: 'Broadcast to every deployed field agent',
                                 badge: 'National',
                             }, {
                                 label: 'State-level alert',

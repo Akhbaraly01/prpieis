@@ -1,11 +1,10 @@
-# Deployment Runbook — PRPIEIS
+# Deployment Runbook — REITS
 
 **Target stack:** GitHub → Render (Docker) → Aiven PostgreSQL → Cloudflare (later)
 **Audited:** 2026-12-09
 **Application root in this repository:** `platform/`
 
-This document records the verified deployment path for the PRP Independent
-Election Intelligence System. It contains no secrets. Every credential lives
+This document records the verified deployment path for REITS (Realtime Election Intelligence Tracking System). It contains no secrets. Every credential lives
 in the Render dashboard or in the operator's own shell.
 
 ---
@@ -93,7 +92,7 @@ bash deploy/import-dataset.sh
 ### Verified on a scratch database
 
 The full export → migrate → import path was rehearsed against a local
-`prpieis_restore_test` database:
+`reits_restore_test` database:
 
 | Table | Restored | Matches source |
 |---|---|---|

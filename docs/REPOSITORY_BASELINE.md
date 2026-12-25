@@ -5,7 +5,7 @@
 **Shell:** Windows PowerShell 5.1 (win32)
 
 ## Initial state (verified)
-- The directory contained exactly one entry: `.playwright-mcp/` (browser evidence from the NEIS reference investigation).
+- The directory contained exactly one entry: `.playwright-mcp/` (browser evidence from the reference-system investigation).
 - No source code, no `package.json`, no `composer.json`, no database, no CI configuration.
 - `git rev-parse --is-inside-work-tree` → exit 128, "not a git repository". The project was **not** a git repository.
 

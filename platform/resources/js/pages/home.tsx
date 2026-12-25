@@ -476,7 +476,8 @@ export default function Home({ presidency, stateCards, explorer, filters, filter
                             From the first polling unit to the final collation, this is REITS'
                             realtime window on Nigerian elections — verified field reports, signed result
                             sheets and transparent tallies across all 36 states and the Federal Capital Territory.
-                            No rumours. Only evidence.
+                            No rumours. Only evidence. Free and fair elections depend on every vote being
+                            counted in the open — this platform exists so citizens can see that happen.
                         </p>
 
                         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -489,7 +490,7 @@ export default function Home({ presidency, stateCards, explorer, filters, filter
                                 <span className={buttonStyles('secondary', 'lg')}>Signed in as {user.name}</span>
                             ) : (
                                 <Link href="/login" className={buttonStyles('primary', 'lg')}>
-                                    Enter the APM situation room
+                                    Open the situation room
                                     <ArrowRight className="size-4" aria-hidden="true" />
                                 </Link>
                             )}
@@ -578,7 +579,7 @@ export default function Home({ presidency, stateCards, explorer, filters, filter
                                 <span className="text-primary">•</span>
                                 <span>{coverage.states} states + FCT covered</span>
                                 <span className="text-primary">•</span>
-                                <span>APM agent network nationwide</span>
+                                <span>Field agent network nationwide</span>
                                 <span className="text-primary">•</span>
                             </span>
                         ))}
@@ -590,12 +591,12 @@ export default function Home({ presidency, stateCards, explorer, filters, filter
                         {
                             icon: Radio,
                             title: 'Realtime from the polling unit',
-                            body: 'As votes are counted, APM agents send in polling-unit figures with signed evidence — no waiting for rumours or press summaries.',
+                            body: 'As votes are counted, field agents send in polling-unit figures with signed evidence — no waiting for rumours or press summaries.',
                         },
                         {
                             icon: Vote,
                             title: 'Every vote, every unit',
-                            body: 'From ward collation to state totals, the platform follows the same chain INEC uses — so APM always knows where it stands.',
+                            body: 'From ward collation to state totals, the platform follows the same chain INEC uses — so every campaign and observer knows where it stands.',
                         },
                         {
                             icon: FileCheck,
@@ -609,8 +610,8 @@ export default function Home({ presidency, stateCards, explorer, filters, filter
                         },
                         {
                             icon: Activity,
-                            title: 'APM situation room',
-                            body: 'Campaign teams watch coverage, submissions and evidence in real time — and see exactly which units are still outstanding.',
+                            title: 'Situation room',
+                            body: 'Teams watch coverage, submissions and evidence in real time — and see exactly which units are still outstanding.',
                         },
                         {
                             icon: Eye,
@@ -633,7 +634,7 @@ export default function Home({ presidency, stateCards, explorer, filters, filter
                         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">How it works</p>
                         <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                             {[
-                                { step: '01', icon: Users, title: 'Assign agents', body: 'APM officers are placed in wards and polling units across Nigeria.' },
+                                { step: '01', icon: Users, title: 'Assign agents', body: 'Field officers are placed in wards and polling units across Nigeria.' },
                                 { step: '02', icon: Radio, title: 'Report live', body: 'Agents submit polling-unit figures with GPS, ballot accounting and evidence.' },
                                 { step: '03', icon: ShieldCheck, title: 'Verify evidence', body: 'Reviewers confirm the signed sheets match the figures before counting them.' },
                                 { step: '04', icon: Eye, title: 'Publish with proof', body: 'Verified tallies appear with full provenance — live, declared, or awaiting record.' },

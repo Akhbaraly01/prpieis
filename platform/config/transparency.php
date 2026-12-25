@@ -18,8 +18,6 @@ return [
         'name' => 'Realtime Election Intelligence Tracking System',
         'short_name' => 'REITS',
         'acronym' => 'REITS',
-        'party' => 'All Progressives Congress',
-        'party_acronym' => 'APC',
         'tagline' => 'Realtime election intelligence tracking for Nigeria',
         'logo' => '/reits.svg',
     ],

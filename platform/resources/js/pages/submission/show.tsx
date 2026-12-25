@@ -1,5 +1,8 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
+import type { FormEvent, ReactNode } from 'react';
 import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { Input, inputStyles } from '@/components/ui/Input';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import { ArrowRight, Upload } from 'lucide-react';
 import { numberToWords } from '@/lib/number-to-words';
@@ -80,6 +83,28 @@ type EvidenceFile = {
     uploader: string | null;
 };
 
+type EditGrant = {
+    id: number;
+    user: {
+        id: number | null;
+        name: string | null;
+        email: string | null;
+        role_label: string | null;
+    };
+    granted_by: string | null;
+    expires_at: string;
+    revoked_at: string | null;
+    revoked_by: string | null;
+    status: 'active' | 'expired' | 'revoked';
+};
+
+type EligibleAgent = {
+    id: number;
+    name: string;
+    email: string;
+    role_label: string | null;
+};
+
 type Props = {
     submission: Submission;
     candidates: Candidate[];
@@ -89,6 +114,9 @@ type Props = {
     can_edit: boolean;
     can_manage: boolean;
     can_verify: boolean;
+    my_edit_grant: { expires_at: string } | null;
+    edit_grants: EditGrant[];
+    eligible_agents: EligibleAgent[];
 };
 
 const statusTone: Record<string, 'primary' | 'success' | 'warning' | 'neutral' | 'danger'> = {
@@ -111,8 +139,81 @@ function formatNumber(value: number | null) {
     return numberFormatter.format(value ?? 0);
 }
 
-export default function SubmissionShow({ submission, results, reviews, evidence_files, can_manage, can_verify }: Props) {
+function toDateTimeLocal(value: string | null): string {
+    if (!value) {
+        return '';
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return '';
+    }
+
+    const pad = (part: number) => String(part).padStart(2, '0');
+
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function textValue(value: number | string | null): string {
+    return value === null || value === undefined ? '' : String(value);
+}
+
+const grantTone: Record<EditGrant['status'], 'success' | 'warning' | 'danger'> = {
+    active: 'success',
+    expired: 'warning',
+    revoked: 'danger',
+};
+
+export default function SubmissionShow({
+    submission,
+    results,
+    reviews,
+    evidence_files,
+    can_edit,
+    can_manage,
+    can_verify,
+    my_edit_grant,
+    edit_grants,
+    eligible_agents,
+}: Props) {
     const totalCast = (submission.total_valid_votes ?? 0) + (submission.rejected_votes ?? 0);
+
+    const editForm = useForm({
+        registered_voters: textValue(submission.registered_voters),
+        accredited_voters: textValue(submission.accredited_voters),
+        ballot_papers_issued: textValue(submission.ballot_papers_issued),
+        unused_ballot_papers: textValue(submission.unused_ballot_papers),
+        spoiled_ballot_papers: textValue(submission.spoiled_ballot_papers),
+        total_valid_votes: textValue(submission.total_valid_votes),
+        rejected_votes: textValue(submission.rejected_votes),
+        presiding_officer_name: textValue(submission.presiding_officer_name),
+        presiding_officer_phone: textValue(submission.presiding_officer_phone),
+        agent_phone: textValue(submission.agent_phone),
+        result_announced_at: toDateTimeLocal(submission.result_announced_at),
+        notes: textValue(submission.notes),
+        gps_latitude: textValue(submission.gps_latitude),
+        gps_longitude: textValue(submission.gps_longitude),
+        device_id: textValue(submission.device_id),
+    });
+
+    const grantForm = useForm({
+        user_id: '',
+        expires_at: '',
+    });
+
+    const submitEdit = (event: FormEvent) => {
+        event.preventDefault();
+        editForm.put(`/submission/${submission.id}`, { preserveScroll: true });
+    };
+
+    const submitGrant = (event: FormEvent) => {
+        event.preventDefault();
+        grantForm.post(`/submission/${submission.id}/edit-grants`, {
+            preserveScroll: true,
+            onSuccess: () => grantForm.reset(),
+        });
+    };
 
     return (
         <PublicLayout>
@@ -209,6 +310,277 @@ export default function SubmissionShow({ submission, results, reviews, evidence_
                     <Stat label="Total Votes Cast" value={totalCast} />
                 </div>
             </div>
+
+            {can_edit && (
+                <div className="glass rounded-3xl p-6 mb-8">
+                    <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+                        <div>
+                            <h2 className="text-lg font-semibold">Edit Submission</h2>
+                            <p className="mt-1 text-xs text-muted">
+                                Correct the result details while the submission is still pending.
+                            </p>
+                        </div>
+                        {my_edit_grant && (
+                            <Badge tone="warning">
+                                Temporary edit access expires{' '}
+                                {new Date(my_edit_grant.expires_at).toLocaleString('en-NG')}
+                            </Badge>
+                        )}
+                    </div>
+
+                    <form onSubmit={submitEdit} className="space-y-5">
+                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            <Field label="Registered Voters" error={editForm.errors.registered_voters}>
+                                <Input
+                                    type="number"
+                                    min={0}
+                                    value={editForm.data.registered_voters}
+                                    onChange={(e) => editForm.setData('registered_voters', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Accredited Voters" error={editForm.errors.accredited_voters}>
+                                <Input
+                                    type="number"
+                                    min={0}
+                                    value={editForm.data.accredited_voters}
+                                    onChange={(e) => editForm.setData('accredited_voters', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Ballot Papers Issued" error={editForm.errors.ballot_papers_issued}>
+                                <Input
+                                    type="number"
+                                    min={0}
+                                    value={editForm.data.ballot_papers_issued}
+                                    onChange={(e) => editForm.setData('ballot_papers_issued', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Unused Ballot Papers" error={editForm.errors.unused_ballot_papers}>
+                                <Input
+                                    type="number"
+                                    min={0}
+                                    value={editForm.data.unused_ballot_papers}
+                                    onChange={(e) => editForm.setData('unused_ballot_papers', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Spoiled Ballot Papers" error={editForm.errors.spoiled_ballot_papers}>
+                                <Input
+                                    type="number"
+                                    min={0}
+                                    value={editForm.data.spoiled_ballot_papers}
+                                    onChange={(e) => editForm.setData('spoiled_ballot_papers', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Total Valid Votes" error={editForm.errors.total_valid_votes}>
+                                <Input
+                                    type="number"
+                                    min={0}
+                                    value={editForm.data.total_valid_votes}
+                                    onChange={(e) => editForm.setData('total_valid_votes', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Rejected Votes" error={editForm.errors.rejected_votes}>
+                                <Input
+                                    type="number"
+                                    min={0}
+                                    value={editForm.data.rejected_votes}
+                                    onChange={(e) => editForm.setData('rejected_votes', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Presiding Officer Name" error={editForm.errors.presiding_officer_name}>
+                                <Input
+                                    value={editForm.data.presiding_officer_name}
+                                    onChange={(e) => editForm.setData('presiding_officer_name', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Presiding Officer Phone" error={editForm.errors.presiding_officer_phone}>
+                                <Input
+                                    value={editForm.data.presiding_officer_phone}
+                                    onChange={(e) => editForm.setData('presiding_officer_phone', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Agent Phone" error={editForm.errors.agent_phone}>
+                                <Input
+                                    value={editForm.data.agent_phone}
+                                    onChange={(e) => editForm.setData('agent_phone', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Result Announced At" error={editForm.errors.result_announced_at}>
+                                <Input
+                                    type="datetime-local"
+                                    value={editForm.data.result_announced_at}
+                                    onChange={(e) => editForm.setData('result_announced_at', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="Device ID" error={editForm.errors.device_id}>
+                                <Input
+                                    value={editForm.data.device_id}
+                                    onChange={(e) => editForm.setData('device_id', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="GPS Latitude" error={editForm.errors.gps_latitude}>
+                                <Input
+                                    type="number"
+                                    step="any"
+                                    value={editForm.data.gps_latitude}
+                                    onChange={(e) => editForm.setData('gps_latitude', e.target.value)}
+                                />
+                            </Field>
+                            <Field label="GPS Longitude" error={editForm.errors.gps_longitude}>
+                                <Input
+                                    type="number"
+                                    step="any"
+                                    value={editForm.data.gps_longitude}
+                                    onChange={(e) => editForm.setData('gps_longitude', e.target.value)}
+                                />
+                            </Field>
+                        </div>
+
+                        <Field label="Notes" error={editForm.errors.notes}>
+                            <textarea
+                                rows={3}
+                                className={`${inputStyles} h-auto py-2.5`}
+                                value={editForm.data.notes}
+                                onChange={(e) => editForm.setData('notes', e.target.value)}
+                            />
+                        </Field>
+
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Button type="submit" disabled={editForm.processing}>
+                                {editForm.processing ? 'Saving…' : 'Save Changes'}
+                            </Button>
+                            <Button
+                                variant="secondary"
+                                onClick={() => editForm.reset()}
+                                disabled={editForm.processing || !editForm.isDirty}
+                            >
+                                Reset
+                            </Button>
+                        </div>
+                    </form>
+                </div>
+            )}
+
+            {can_manage && (
+                <div className="glass rounded-3xl p-6 mb-8">
+                    <h2 className="text-lg font-semibold">Temporary Edit Access</h2>
+                    <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted">
+                        Administrators can edit pending submissions by default. To let one agent correct a
+                        single submission for a limited period, grant temporary edit access below. Revoking
+                        access is immediate and permanent for that agent on this submission.
+                    </p>
+
+                    {submission.status === 'pending' ? (
+                        <form onSubmit={submitGrant} className="mt-4 grid gap-4 md:grid-cols-[1fr_220px_auto] md:items-end">
+                            <Field label="Agent" error={grantForm.errors.user_id}>
+                                <select
+                                    className="h-11 w-full rounded-xl border border-border bg-input px-3.5 text-sm text-foreground shadow-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/25"
+                                    value={grantForm.data.user_id}
+                                    onChange={(e) => grantForm.setData('user_id', e.target.value)}
+                                >
+                                    <option value="">Select an agent</option>
+                                    {eligible_agents.map((agent) => (
+                                        <option key={agent.id} value={String(agent.id)}>
+                                            {agent.name} ({agent.role_label ?? 'Agent'}) — {agent.email}
+                                        </option>
+                                    ))}
+                                </select>
+                            </Field>
+                            <Field label="Expires At" error={grantForm.errors.expires_at}>
+                                <Input
+                                    type="datetime-local"
+                                    value={grantForm.data.expires_at}
+                                    onChange={(e) => grantForm.setData('expires_at', e.target.value)}
+                                />
+                            </Field>
+                            <Button type="submit" disabled={grantForm.processing} className="md:mb-0.5">
+                                {grantForm.processing ? 'Granting…' : 'Grant Access'}
+                            </Button>
+                        </form>
+                    ) : (
+                        <p className="mt-3 text-sm text-muted">
+                            Only pending submissions can be edited, so new edit grants are disabled.
+                        </p>
+                    )}
+
+                    {(grantForm.errors as Record<string, string | undefined>).submission && (
+                        <p className="mt-2 text-xs text-danger">
+                            {(grantForm.errors as Record<string, string | undefined>).submission}
+                        </p>
+                    )}
+
+                    <div className="mt-5 overflow-x-auto rounded-2xl border border-border bg-card">
+                        <table className="min-w-[720px] w-full text-left text-sm">
+                            <thead className="bg-foreground/[0.02]">
+                                <tr>
+                                    <th className="px-4 py-3 font-medium text-muted">Agent</th>
+                                    <th className="px-4 py-3 font-medium text-muted">Granted By</th>
+                                    <th className="px-4 py-3 font-medium text-muted">Expires</th>
+                                    <th className="px-4 py-3 font-medium text-muted">Status</th>
+                                    <th className="px-4 py-3 font-medium text-muted text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-border/50">
+                                {edit_grants.length > 0 ? (
+                                    edit_grants.map((grant) => (
+                                        <tr key={grant.id}>
+                                            <td className="px-4 py-3">
+                                                <div className="font-medium">{grant.user.name ?? 'Deleted user'}</div>
+                                                <div className="text-xs text-muted">
+                                                    {grant.user.role_label ?? 'Agent'}
+                                                    {grant.user.email ? ` · ${grant.user.email}` : ''}
+                                                </div>
+                                            </td>
+                                            <td className="px-4 py-3 text-sm text-muted">{grant.granted_by ?? '—'}</td>
+                                            <td className="px-4 py-3 text-sm text-muted">
+                                                {new Date(grant.expires_at).toLocaleString('en-NG')}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                <Badge tone={grantTone[grant.status] ?? 'neutral'}>
+                                                    {grant.status}
+                                                </Badge>
+                                                {grant.revoked_at && (
+                                                    <div className="mt-1 text-[11px] text-muted">
+                                                        {grant.revoked_by ?? 'Administrator'} ·{' '}
+                                                        {new Date(grant.revoked_at).toLocaleString('en-NG')}
+                                                    </div>
+                                                )}
+                                            </td>
+                                            <td className="px-4 py-3 text-right">
+                                                {grant.status === 'active' && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            if (
+                                                                window.confirm(
+                                                                    `Revoke edit access for ${grant.user.name ?? 'this agent'}? They will never be able to edit this submission again.`,
+                                                                )
+                                                            ) {
+                                                                router.delete(
+                                                                    `/submission/${submission.id}/edit-grants/${grant.id}`,
+                                                                    { preserveScroll: true },
+                                                                );
+                                                            }
+                                                        }}
+                                                        className="text-sm font-medium text-danger hover:underline"
+                                                    >
+                                                        Revoke
+                                                    </button>
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td colSpan={5} className="px-4 py-6 text-center text-sm text-muted">
+                                            No edit grants recorded for this submission.
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            )}
 
             <div className="glass rounded-3xl p-6 mb-8">
                 <h2 className="text-lg font-semibold mb-4">Results by Party</h2>
@@ -403,6 +775,24 @@ export default function SubmissionShow({ submission, results, reviews, evidence_
                 </div>
             </div>
         </PublicLayout>
+    );
+}
+
+function Field({
+    label,
+    error,
+    children,
+}: {
+    label: string;
+    error?: string;
+    children: ReactNode;
+}) {
+    return (
+        <label className="block">
+            <span className="mb-1.5 block text-xs font-medium text-muted">{label}</span>
+            {children}
+            {error && <span className="mt-1 block text-xs text-danger">{error}</span>}
+        </label>
     );
 }
 

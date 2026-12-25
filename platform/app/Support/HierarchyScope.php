@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Enums\Permission;
 use App\Enums\UserRole;
 use App\Models\Lga;
+use App\Models\PollingUnit;
 use App\Models\User;
 use App\Models\Ward;
 use Illuminate\Database\Eloquent\Builder;
@@ -101,11 +102,14 @@ class HierarchyScope
      * Rules (strict downward visibility):
      * - National roles (super admin, admin, analyst, situation room): everyone.
      * - Polling-unit agents: nobody (not even peers in the same unit).
-     * - Ward heads: only users placed in their ward or below it.
-     * - LGA heads: only users placed in their LGA or below it.
-     * - State heads: only users placed in their state.
-     * - Placement chain matching: the target must share the viewer's
-     *   assignment at the viewer's level (state_id / lga_id / ward_id).
+     * - Ward heads: only lower-ranked users placed in their ward or below it.
+     * - LGA heads: only lower-ranked users placed in their LGA or below it.
+     * - State heads: only lower-ranked users placed in their state.
+     * - "Lower-ranked" means a strictly junior role; peers and superiors above
+     *   the viewer are never exposed, regardless of shared geography.
+     * - The target's geography is resolved upward from its deepest placement
+     *   (polling unit -> ward -> LGA -> state) so partially placed records
+     *   still match the viewer's level.
      */
     public function canViewContactsOf(User $target): bool
     {
@@ -122,16 +126,62 @@ class HierarchyScope
             return false;
         }
 
+        $actorRank = $this->rankOf($this->user->role);
+        $targetRank = $this->rankOf($target->role);
+
+        if ($actorRank === null || $targetRank === null || $targetRank <= $actorRank) {
+            return false;
+        }
+
+        $targetGeo = $this->geographyOf($target);
+
         return match ($level) {
-            'ward' => $this->user->ward_id !== null && $target->ward_id === $this->user->ward_id,
-            'lga' => $this->user->lga_id !== null && ($target->lga_id === $this->user->lga_id
-                || ($target->lga_id === null && $target->ward_id !== null
-                    && Ward::query()->whereKey($target->ward_id)->where('lga_id', $this->user->lga_id)->exists())),
-            'state' => $this->user->state_id !== null && ($target->state_id === $this->user->state_id
-                || ($target->state_id === null && $target->lga_id !== null
-                    && Lga::query()->whereKey($target->lga_id)->where('state_id', $this->user->state_id)->exists())),
+            'ward' => $this->user->ward_id !== null
+                && $targetGeo['ward_id'] === $this->user->ward_id,
+            'lga' => $this->user->lga_id !== null
+                && $targetGeo['lga_id'] === $this->user->lga_id,
+            'state' => $this->user->state_id !== null
+                && $targetGeo['state_id'] === $this->user->state_id,
             default => false,
         };
+    }
+
+    /**
+     * Resolve a user's placement upward so every populated level is available.
+     *
+     * @return array{state_id: int|null, lga_id: int|null, ward_id: int|null, polling_unit_id: int|null}
+     */
+    private function geographyOf(User $user): array
+    {
+        $geo = [
+            'state_id' => $user->state_id,
+            'lga_id' => $user->lga_id,
+            'ward_id' => $user->ward_id,
+            'polling_unit_id' => $user->polling_unit_id,
+        ];
+
+        if ($geo['polling_unit_id'] !== null) {
+            $pollingUnit = PollingUnit::query()
+                ->with('ward:id,lga_id')
+                ->find($geo['polling_unit_id']);
+
+            if ($pollingUnit !== null) {
+                $geo['ward_id'] ??= $pollingUnit->ward_id;
+                $geo['lga_id'] ??= $pollingUnit->ward?->lga_id;
+            }
+        }
+
+        if ($geo['ward_id'] !== null) {
+            $ward = Ward::query()->find($geo['ward_id']);
+            $geo['lga_id'] ??= $ward?->lga_id;
+        }
+
+        if ($geo['lga_id'] !== null) {
+            $lga = Lga::query()->find($geo['lga_id']);
+            $geo['state_id'] ??= $lga?->state_id;
+        }
+
+        return $geo;
     }
 
     /**

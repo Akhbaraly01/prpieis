@@ -5,11 +5,11 @@ namespace App\Support;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
-final class ApmGeographyImporter
+final class GeographyCaptureImporter
 {
     private const CHUNK = 500;
 
-    private const SOURCE_KEY = 'apm-geography-capture';
+    private const SOURCE_KEY = 'reits-geography-capture';
 
     public function __construct(private readonly string $path) {}
 
@@ -234,7 +234,7 @@ final class ApmGeographyImporter
     }
 
     /**
-     * @param  array<int, array{apm_state_id:int,state_name:string,state_code:string}>  $stateMap
+     * @param  array<int, array{reits_state_id:int,state_name:string,state_code:string}>  $stateMap
      * @param  \Illuminate\Support\Collection<int, object{id:int,name:string,code:string}>  $dbStates
      * @return array<int, int>
      */
@@ -249,7 +249,7 @@ final class ApmGeographyImporter
 
         $map = [];
         foreach ($stateMap as $state) {
-            $sourceId = (int) $state['apm_state_id'];
+            $sourceId = (int) $state['reits_state_id'];
             $normalized = $this->normalize($state['state_name']);
 
             if ($normalized === 'fctabuja' || $normalized === 'fct') {
@@ -303,7 +303,7 @@ final class ApmGeographyImporter
 
         return (int) DB::table('data_sources')->insertGetId([
             'key' => self::SOURCE_KEY,
-            'name' => 'APM Ward and Polling Unit Geography Capture',
+            'name' => 'REITS Ward and Polling Unit Geography Capture',
             'publisher' => 'Realtime Election Intelligence Tracking System',
             'url' => null,
             'published_at' => null,

@@ -17,9 +17,9 @@ use Illuminate\Support\Str;
 use RuntimeException;
 use Throwable;
 
-class ImportApm2027 extends Command
+class ImportReits2027 extends Command
 {
-    protected $signature = 'elections:import-apm-2027
+    protected $signature = 'elections:import-reits-2027
         {--path= : Directory containing candidates-2027.json, races-13.json and races-14.json}
         {--dry-run : Validate and report without writing}';
 
@@ -70,7 +70,7 @@ class ImportApm2027 extends Command
 
     public function handle(): int
     {
-        $directory = $this->option('path') ?: base_path('../data/apm-capture');
+        $directory = $this->option('path') ?: base_path('../data/reits-capture');
         $directory = realpath($directory) ?: $directory;
 
         $this->info("REITS capture: {$directory}");
@@ -400,9 +400,9 @@ class ImportApm2027 extends Command
         $checksum = hash_file('sha256', $this->path($directory, 'candidates-2027.json'));
 
         return DataSource::query()->updateOrCreate(
-            ['key' => 'apm-2027-candidates'],
+            ['key' => 'reits-2027-candidates'],
             [
-                'name' => 'APM 2027 Candidate and Race Dataset',
+                'name' => 'REITS 2027 Candidate and Race Dataset',
                 'publisher' => 'Realtime Election Intelligence Tracking System',
                 'url' => null,
                 'retrieved_at' => $capturedAt !== '' ? Carbon::parse($capturedAt) : now(),
@@ -463,7 +463,7 @@ class ImportApm2027 extends Command
         }
 
         $election->forceFill([
-            'apm_race_id' => 1504,
+            'reits_race_id' => 1504,
             'total_units' => 176846,
         ])->save();
 
@@ -495,7 +495,7 @@ class ImportApm2027 extends Command
             }
 
             $election->forceFill([
-                'apm_race_id' => $entry['race_id'],
+                'reits_race_id' => $entry['race_id'],
             ])->save();
         }
     }
@@ -504,7 +504,7 @@ class ImportApm2027 extends Command
     {
         foreach ($plan['new_entries'] as $entry) {
             $election = Election::query()->updateOrCreate(
-                ['apm_race_id' => $entry['race_id']],
+                ['reits_race_id' => $entry['race_id']],
                 [
                     'name' => $entry['label'],
                     'slug' => Str::limit(Str::slug($entry['label'].' '.$entry['state_code'].' '.$entry['race_id']), 120, ''),
@@ -516,9 +516,9 @@ class ImportApm2027 extends Command
                     'description' => 'Scheduled for '.Carbon::parse($entry['election_date'])->format('j F Y').'. Candidate records are curated by REITS and are not verified against INEC final lists. Results will be published only after official verification.',
                     'is_demo' => false,
                     'district_name' => $entry['district_name'],
-                    'apm_senatorial_district_id' => $entry['senatorial_district_id'],
-                    'apm_federal_constituency_id' => $entry['federal_constituency_id'],
-                    'apm_state_constituency_id' => $entry['state_constituency_id'],
+                    'reits_senatorial_district_id' => $entry['senatorial_district_id'],
+                    'reits_federal_constituency_id' => $entry['federal_constituency_id'],
+                    'reits_state_constituency_id' => $entry['state_constituency_id'],
                     'total_units' => $entry['total_units'],
                 ],
             );
@@ -576,10 +576,10 @@ class ImportApm2027 extends Command
         $raceIds = array_column($plan['new_entries'], 'race_id');
         $governorshipIds = array_column($plan['governorships'], 'race_id');
 
-        $newElections = Election::query()->whereIn('apm_race_id', $raceIds)->get();
+        $newElections = Election::query()->whereIn('reits_race_id', $raceIds)->get();
         $newElectionIds = $newElections->pluck('id')->all();
-        $presidential = Election::query()->where('apm_race_id', 1504)->first();
-        $governorships = Election::query()->whereIn('apm_race_id', $governorshipIds)->count();
+        $presidential = Election::query()->where('reits_race_id', 1504)->first();
+        $governorships = Election::query()->whereIn('reits_race_id', $governorshipIds)->count();
 
         $errors = [];
 

@@ -759,7 +759,7 @@ export default function AdminEnrollment({
                                                 <Input
                                                     value={form.staff_id}
                                                     onChange={(e) => setForm({ ...form, staff_id: e.target.value })}
-                                                    placeholder="APM-AG-0001"
+                                                    placeholder="REITS-AG-0001"
                                                     className="w-full font-mono"
                                                 />
                                             </div>

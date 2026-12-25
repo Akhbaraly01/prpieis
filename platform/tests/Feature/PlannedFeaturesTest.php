@@ -80,12 +80,12 @@ class PlannedFeaturesTest extends TestCase
             'status' => ElectionStatus::Declared,
             'slug' => 'export-test-election',
         ]);
-        $apm = Party::factory()->create(['name' => 'Allied Peoples Movement', 'acronym' => 'APM']);
+        $lp = Party::factory()->create(['name' => 'Labour Party', 'acronym' => 'LP']);
         $apc = Party::factory()->create(['name' => 'All Progressives Congress', 'acronym' => 'APC']);
         ElectionCandidate::factory()->create([
             'election_id' => $election->id,
-            'party_id' => $apm->id,
-            'name' => 'APM Flag Bearer',
+            'party_id' => $lp->id,
+            'name' => 'LP Flag Bearer',
             'declared_votes' => 1000,
         ]);
         ElectionCandidate::factory()->create([
@@ -98,13 +98,13 @@ class PlannedFeaturesTest extends TestCase
         $csv = $this->get("/elections/{$election->slug}/export.csv")->assertOk();
         $csv->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
         $body = $csv->streamedContent();
-        $this->assertStringContainsString('APM Flag Bearer', $body);
+        $this->assertStringContainsString('LP Flag Bearer', $body);
         $this->assertStringContainsString('position,candidate', $body);
 
         $json = $this->get("/elections/{$election->slug}/export.json")->assertOk();
         $json->assertJsonPath('basis', 'declared')
-            ->assertJsonPath('leader.name', 'APM Flag Bearer')
-            ->assertJsonPath('candidates.0.name', 'APM Flag Bearer')
+            ->assertJsonPath('leader.name', 'LP Flag Bearer')
+            ->assertJsonPath('candidates.0.name', 'LP Flag Bearer')
             ->assertJsonPath('citation', fn (string $citation) => str_contains($citation, 'Realtime Election Intelligence Tracking System'));
     }
 

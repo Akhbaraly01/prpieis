@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---------------------------------------------------------------------------
-# PDPRETS — production image
+# REITS — production image
 # Laravel 13 (PHP 8.5) + Inertia/React frontend served by Apache.
 # Two stages: Node builds the Vite bundle, PHP serves the application.
 # ---------------------------------------------------------------------------

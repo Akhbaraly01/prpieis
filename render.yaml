@@ -1,4 +1,4 @@
-# Render Blueprint — APM Realtime Election Intelligence Tracking System (APM REITS)
+# Render Blueprint — REITS (Realtime Election Intelligence Tracking System)
 #
 # One Docker web service. No worker or cron service is declared because the
 # application dispatches no queued jobs and registers no scheduled tasks
@@ -9,7 +9,7 @@
 
 services:
   - type: web
-    name: apm-reits
+    name: reits
     runtime: docker
     plan: free
     region: frankfurt
@@ -21,7 +21,7 @@ services:
     autoDeploy: true
     envVars:
       - key: APP_NAME
-        value: "APM Realtime Election Intelligence Tracking System"
+        value: "REITS (Realtime Election Intelligence Tracking System)"
       - key: APP_ENV
         value: production
       - key: APP_DEBUG

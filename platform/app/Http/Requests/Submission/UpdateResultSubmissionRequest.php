@@ -18,10 +18,11 @@ class UpdateResultSubmissionRequest extends FormRequest
             return false;
         }
 
-        // Reports are immutable for their submitters: only super/main
-        // admins holding submissions.manage may edit a report (agents
-        // re-upload after an admin removes a faulty report).
-        return $user->hasPermission(\App\Enums\Permission::SubmissionsManage);
+        // Only pending reports are editable. Admins holding submissions.manage
+        // may edit by default; agents need a temporary per-submission grant
+        // from an admin (revoked grants are permanent for that report).
+        return $submission instanceof \App\Models\ResultSubmission
+            && $submission->isEditableBy($user);
     }
 
     /**

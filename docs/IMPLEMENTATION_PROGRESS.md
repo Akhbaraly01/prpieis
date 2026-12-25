@@ -5,13 +5,13 @@
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Foundation, geography, elections archive, auth/RBAC | IMPLEMENTED |
-| 3 | Live result submission (agent reporting) | IMPLEMENTED â€” browser verified |
-| 3 | Evidence upload (signed PO forms) | IMPLEMENTED â€” browser verified |
-| 3 | Submission review (verifier workflow) | IMPLEMENTED â€” feature tested |
-| 4 | 2027 governorship candidate data from INEC final lists | IMPLEMENTED â€” 28 states, 445 candidates |
-| 4 | 2027 presidential candidate data | BLOCKED â€” official final list not imported; UI and API fail closed with an honest empty state |
+| 3 | Live result submission (agent reporting) | IMPLEMENTED — browser verified |
+| 3 | Evidence upload (signed PO forms) | IMPLEMENTED — browser verified |
+| 3 | Submission review (verifier workflow) | IMPLEMENTED — feature tested |
+| 4 | 2027 governorship candidate data from INEC final lists | IMPLEMENTED — 28 states, 445 candidates |
+| 4 | 2027 presidential candidate data | BLOCKED — official final list not imported; UI and API fail closed with an honest empty state |
 | 5 | Party results management + admin | IMPLEMENTED |
-| 6 | Security hardening and threat model | PARTIALLY VERIFIED â€” headers, rate limiting, CORS, upload hardening and HTTPS options implemented; ZAP passive baseline captured, active scan pending |
+| 6 | Security hardening and threat model | PARTIALLY VERIFIED — headers, rate limiting, CORS, upload hardening and HTTPS options implemented; ZAP passive baseline captured, active scan pending |
 | 4 | Volunteer, coverage, polls, projections | NOT STARTED |
 | 4 | Methodology, for-media, candidate photos | NOT STARTED |
 | 5 | Donate, support, privacy, terms, media citations | NOT STARTED |
@@ -28,7 +28,7 @@
 - Node v26.12.1; npm 11.11.0; React 19.3.1; Vite 7.3.8; TypeScript 6.0.3.
 - `npx tsc --noEmit` passes; `npm run build` succeeds (2,880 modules).
 - **58 passing feature tests / 484 assertions** in a 29.51 s full run on 2026-12-07. Includes the no-candidate guard, state-scope checks, Geo API aggregate coverage, health endpoint coverage and situation-room election relation coverage.
-- Playwright verified the submission form on desktop: election selection, locked state, stateâ†’LGAâ†’wardâ†’PU cascade, candidate rendering, empty presidential state and navigation.
+- Playwright verified the submission form on desktop: election selection, locked state, state→LGA→ward→PU cascade, candidate rendering, empty presidential state and navigation.
 
 ## Database (verified on 2026-12-06)
 | Table | Rows | Notes |
@@ -52,25 +52,25 @@
 - `/api/states` was optimized from 26.5 s to 1.56 s by replacing per-row polling-unit hydration with aggregate counts/sums; `GeoApiAggregatesTest` covers state/LGA/ward totals.
 - `GET /states/{state}`, `/lgas/{lga}`, `/wards/{ward}`, `/polling-units/{polling_unit}` render live counts and results.
 - URL-safe codes: states `LA`, LGAs `LGA-506`, wards `AB-01-01`, PUs `AB-01-09-001`.
-- Import: `php artisan neis:import-geography` (idempotent upsert, `--fresh`, `--dry-run`); `GeographyCompletionSeeder` delegates to it.
+- Import: `php artisan reits:import-geography` (idempotent upsert, `--fresh`, `--dry-run`); `GeographyCompletionSeeder` delegates to it.
 - Playwright verified state, LGA, ward and PU pages with real data.
 
 ## 2027 candidate provenance (implemented)
 - Official reconciliation source: 28 INEC per-state governorship PDFs in `data/inec-final-lists/`, saved from the INEC 2027 press page.
 - Curated import dataset: `data/inec-final-lists/candidates-2027-official.json`; report: `data/inec-final-lists/verification-report.json`.
-- Reconciliation result: `dataset_candidates=450`, `official_candidate_rows=446`, `found=445`, `missing=0`, `corrected=1`, `excluded_neis_extras=4`, `placeholders=1`, `party_corrections=1`, `importable_candidates=445`, `all_official_rows_accounted_for=true`.
-- Excluded NEIS extras absent from official PDFs: Abia `Ogah Iroetugo Ndubuisi` (NDC); Adamawa `Abdulrahman Bashir Haske` (APM); Borno `Goni Bulama` (AA); Sokoto `Bello Hassan` (A).
+- Reconciliation result: `dataset_candidates=450`, `official_candidate_rows=446`, `found=445`, `missing=0`, `corrected=1`, `excluded_unverified_extras=4`, `placeholders=1`, `party_corrections=1`, `importable_candidates=445`, `all_official_rows_accounted_for=true`.
+- Excluded unverified extras absent from official PDFs: Abia `Ogah Iroetugo Ndubusi` (NDC); Adamawa `Abdulrahman Bashir Haske` (APM); Borno `Goni Bulama` (AA); Sokoto `Bello Hassan` (A).
 - Kano NDC row `COURT ORDER` is retained as a placeholder, never imported as a person; Kano therefore has 19 DB candidates against 20 official rows.
-- Plateau correction: `Jiga Isa Jarzuka` (APGA) â†’ official `JEGA ISA ARZUKA`, curated `Jega Isa Arzuka`.
+- Plateau correction: `Jiga Isa Jarzuka` (APGA) → official `JEGA ISA ARZUKA`, curated `Jega Isa Arzuka`.
 - Delta official token `YP` is stored as canonical `YPP` with `official_party: "YP"`; the non-existent `YP` party is not created.
-- Local/curated state-code mismatch handled by normalized state name plus aliases `KB â†’ KE` (Kebbi) and `RV â†’ RI` (Rivers).
+- Local/curated state-code mismatch handled by normalized state name plus aliases `KB → KE` (Kebbi) and `RV → RI` (Rivers).
 - Importer: `php artisan inec:import-2027-candidates` (`--path`, `--fresh`, `--dry-run`); it creates/updates parties, replace-upserts candidates, purges fabricated 2027 candidates, writes/verifies `elections.state_id` and asserts 445 candidates.
-- Candidate photos and party logos are **not** downloaded from NEIS/external sources; `photo_path`/`logo_path` remain null unless a licensed asset is supplied.
+- Candidate photos and party logos are **not** downloaded from external sources; `photo_path`/`logo_path` remain null unless a licensed asset is supplied.
 
 ## Presidential 2027 policy (implemented fail-closed behavior)
 - The 2027 presidential candidate list has **not** been imported. The four previously seeded placeholders were deleted.
 - `GET /api/elections/2027-presidential-election/candidates` returns `200 []`; the election header shows `0 candidate(s) registered`.
-- `/submission/create` displays â€œNo candidates have been published for this election yet.â€ instead of a permanent loading state.
+- `/submission/create` displays "No candidates have been published for this election yet." instead of a permanent loading state.
 - `StoreResultSubmissionRequest` and `SubmitController` now reject submissions when an election has no published candidates (`election_slug` error). A meaningless zero-vote submission cannot be recorded.
 - Do not seed invented presidential candidates; import only from an official INEC publication with the same reconciliation discipline.
 
@@ -79,15 +79,15 @@
 - `Election` exposes `state_id`, casts, `state()` relation; `scopeVisible` still gates demo data.
 - `SubmitController@create` sends `state_code`/`state_name`; `store` and `StoreResultSubmissionRequest` reject a polling unit outside the election state and any party not on that ballot.
 - `GeoApiController::electionCandidates` scopes by the election's `state_id`; a conflicting `?state=` query cannot widen a state election.
-- `CascadingSelect` receives `lockedStateCode`; the state selector is disabled with â€œLocked to {name} for this election.â€ when the election is state-scoped.
+- `CascadingSelect` receives `lockedStateCode`; the state selector is disabled with "Locked to {name} for this election." when the election is state-scoped.
 - The election selector is keyed by slug so candidate/state state resets when switching elections.
 - Feature tests in `tests/Feature/ResultSubmissionStateScopeTest.php` cover out-of-state rejection, in-state acceptance, conflicting query scoping, and no-candidate rejection.
 
 ## Submission system and browser verification
-- `GET /submission/create` includes election selection, cascading stateâ†’LGAâ†’wardâ†’PU selection, per-candidate vote inputs, accredited/rejected totals, GPS, notes, and one-to-five signed PO form uploads.
+- `GET /submission/create` includes election selection, cascading state→LGA→ward→PU selection, per-candidate vote inputs, accredited/rejected totals, GPS, notes, and one-to-five signed PO form uploads.
 - `POST /submission` persists the submission, one `PollingUnitResult` per ballot party, evidence files with SHA-256 checksums, and audit rows; validation checks total valid votes, accredited voters, rejected votes, duplicate submissions, state scope and ballot membership.
 - `GET /submission` and `GET /submission/{submission}` provide history and detail; `GET /evidence/{file}` is limited to the uploader or a verifier.
-- Playwright verified Lagos governorship: state locked to Lagos, cascade Lagos â†’ Ikeja â†’ ANIFOWOSHE/IKEJA â†’ AKINREMI / BALOGUN JUNCTION, and the full 17-candidate Lagos ballot rendered.
+- Playwright verified Lagos governorship: state locked to Lagos, cascade Lagos → Ikeja → ANIFOWOSHE/IKEJA → AKINREMI / BALOGUN JUNCTION, and the full 17-candidate Lagos ballot rendered.
 - Playwright verified 2027 presidential: no state lock, state selector enabled, honest empty-candidate message after selecting a PU, and 0 console errors.
 - Candidate loading now has an explicit loading state, a request-id race guard, `res.ok` handling and an empty state; stale requests cannot overwrite a newer election selection.
 
@@ -118,7 +118,7 @@
 - Import the official 2027 presidential candidate list when published; keep zero placeholders until then.
 - PU sub-units (registration areas / PU components) are not modelled.
 - Senate, House of Representatives and State House of Assembly candidate imports need a race/district schema (`election_races`, `race_id`).
-- Five-check verification pipeline, result aggregation PUâ†’wardâ†’LGAâ†’stateâ†’national, 2023 PU-level IReV data, realtime and maps remain to be built.
+- Five-check verification pipeline, result aggregation PU→ward→LGA→state→national, 2023 PU-level IReV data, realtime and maps remain to be built.
 - ZAP baseline, k6 load tests, CI and observability remain pending.
 - Clean up browser-audit users, E2E submissions/evidence and screenshots before the final checkpoint.
 - Document all remaining work in the second-wave whole-system audit plan.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Container entrypoint for PDPRETS.
+# Container entrypoint for REITS.
 #
 # 1. Binds Apache to the port the platform hands us ($PORT, Render uses 10000).
 # 2. Prepares writable storage directories.
@@ -14,7 +14,7 @@ set -eu
 PORT="${PORT:-2027}"
 export PORT
 
-echo "[entrypoint] starting PDPRETS on port ${PORT}"
+echo "[entrypoint] starting REITS on port ${PORT}"
 
 # --- 1. Apache listens on $PORT -------------------------------------------
 # Writes are best-effort: on Hugging Face Spaces the container runs as
@@ -67,7 +67,7 @@ if [ "${RUN_BAUCHI_SCENARIO_SEEDER:-false}" = "true" ]; then
 fi
 
 # --- 3c. Optional full demo seed -------------------------------------------
-# Runs the complete DatabaseSeeder (users, geography, elections, APM
+# Runs the complete DatabaseSeeder (users, geography, elections, APC
 # collation demo chain, content, polls) on a fresh database. All seeders are
 # firstOrCreate/updateOrCreate based, so restarts do not duplicate rows.
 # Demo data stays hidden unless APP_DEMO_MODE=true.

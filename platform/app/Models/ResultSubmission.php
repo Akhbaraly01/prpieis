@@ -92,6 +92,39 @@ class ResultSubmission extends Model
         return $this->hasOne(VerificationReview::class, 'submission_id')->latestOfMany();
     }
 
+    public function editGrants(): HasMany
+    {
+        return $this->hasMany(SubmissionEditGrant::class, 'submission_id');
+    }
+
+    /**
+     * Whether the user may edit this report right now.
+     *
+     * Only pending reports are editable. Admins holding submissions.manage
+     * may edit by default; any other user needs an active, non-revoked,
+     * unexpired per-submission grant from an admin.
+     */
+    public function isEditableBy(?User $user): bool
+    {
+        if ($user === null || $this->status !== SubmissionStatus::Pending) {
+            return false;
+        }
+
+        if ($user->hasPermission(\App\Enums\Permission::SubmissionsManage)) {
+            return true;
+        }
+
+        return $this->activeEditGrantFor($user) !== null;
+    }
+
+    public function activeEditGrantFor(User $user): ?SubmissionEditGrant
+    {
+        return $this->editGrants()
+            ->where('user_id', $user->id)
+            ->active()
+            ->first();
+    }
+
     public function scopeVisible(Builder $query): Builder
     {
         return $query->when(

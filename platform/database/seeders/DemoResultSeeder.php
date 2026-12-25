@@ -151,21 +151,21 @@ class DemoResultSeeder extends Seeder
         // Boost by stable party_id, never by acronym relation or position:
         // candidate re-imports can reorder candidates, which previously
         // handed the 52% majority share to whichever party sat at the
-        // APM candidate's old index (PRP in the first governorship batch).
-        $apmPartyId = Party::query()->where('acronym', 'APC')->value('id');
-        $apmIndex = $apmPartyId !== null
-            ? $candidates->search(fn ($c) => (int) $c->party_id === (int) $apmPartyId)
+        // APC candidate's old index (in the first governorship batch).
+        $apcPartyId = Party::query()->where('acronym', 'APC')->value('id');
+        $apcIndex = $apcPartyId !== null
+            ? $candidates->search(fn ($c) => (int) $c->party_id === (int) $apcPartyId)
             : false;
 
         // Test-data only (demo_mode + is_demo): a few INEC ballots have no
-        // APM candidate at all (e.g. Kebbi/Ogun governorships). Add a clearly
-        // labelled demo APM contestant so pre-election verification can show
-        // APM leading every seeded election. Remove all is_demo data before
+        // APC candidate at all (e.g. Kebbi/Ogun governorships). Add a clearly
+        // labelled demo APC contestant so pre-election verification can show
+        // APC leading every seeded election. Remove all is_demo data before
         // the real election.
-        if ($apmIndex === false && $apmPartyId !== null) {
+        if ($apcIndex === false && $apcPartyId !== null) {
             ElectionCandidate::query()->create([
                 'election_id' => $election->id,
-                'party_id' => $apmPartyId,
+                'party_id' => $apcPartyId,
                 'state_id' => $election->state_id,
                 'name' => 'All Progressives Congress Candidate (Demo)',
                 'slug' => 'apc-demo-candidate-'.$election->id,
@@ -173,11 +173,11 @@ class DemoResultSeeder extends Seeder
             ]);
             $candidates = $election->candidates()->orderBy('id')->get()->values();
             $count = $candidates->count();
-            $apmIndex = $candidates->search(fn ($c) => (int) $c->party_id === (int) $apmPartyId);
+            $apcIndex = $candidates->search(fn ($c) => (int) $c->party_id === (int) $apcPartyId);
         }
 
-        if ($apmIndex === false) {
-            throw new RuntimeException("Election {$election->id} has no APM candidate to seed as the leader.");
+        if ($apcIndex === false) {
+            throw new RuntimeException("Election {$election->id} has no APC candidate to seed as the leader.");
         }
 
         $stateId = $stateIdOverride ?? $election->state_id;
@@ -206,7 +206,7 @@ class DemoResultSeeder extends Seeder
         }
 
         $puQuery
-                ->chunkById(self::CHUNK, function ($pus) use ($election, $candidates, $count, $apmIndex, $sourceId, $now, &$submitted, &$results): void {
+                ->chunkById(self::CHUNK, function ($pus) use ($election, $candidates, $count, $apcIndex, $sourceId, $now, &$submitted, &$results): void {
                 $submissionData = [];
                 $submissionRefs = [];
                 $puMeta = [];
@@ -252,7 +252,7 @@ class DemoResultSeeder extends Seeder
                         'reportedAt' => $reportedAt,
                         'candidates' => $candidates,
                         'count' => $count,
-                        'apmIndex' => $apmIndex,
+                        'apcIndex' => $apcIndex,
                     ];
                 }
 
@@ -273,7 +273,7 @@ class DemoResultSeeder extends Seeder
                     }
 
                     $meta = $puMeta[$pu->id];
-                    $votes = $this->splitVotes($meta['valid'], $meta['count'], $meta['apmIndex']);
+                    $votes = $this->splitVotes($meta['valid'], $meta['count'], $meta['apcIndex']);
 
                     // One row per party: some legislative ballots list the same
                     // party twice (two candidates), and the unique constraint is
@@ -335,20 +335,20 @@ class DemoResultSeeder extends Seeder
     /**
      * @return array<int, int>
      */
-    private function splitVotes(int $total, int $count, int|false $apmIndex): array
+    private function splitVotes(int $total, int $count, int|false $apcIndex): array
     {
         if ($count === 0) {
             return [];
         }
 
-        if ($apmIndex === false) {
-            throw new RuntimeException('Cannot seed demo results without a APM candidate to lead.');
+        if ($apcIndex === false) {
+            throw new RuntimeException('Cannot seed demo results without an APC candidate to lead.');
         }
 
         $votes = array_fill(0, $count, 0);
-        $apmShare = (int) floor($total * 0.52);
-        $votes[$apmIndex] = $apmShare;
-        $remaining = $total - $apmShare;
+        $apcShare = (int) floor($total * 0.52);
+        $votes[$apcIndex] = $apcShare;
+        $remaining = $total - $apcShare;
 
         $others = $count - 1;
         if ($others > 0) {
@@ -356,7 +356,7 @@ class DemoResultSeeder extends Seeder
             $extra = $remaining - ($base * $others);
             $j = 0;
             for ($i = 0; $i < $count; $i++) {
-                if ($apmIndex !== false && $i === $apmIndex) {
+                if ($apcIndex !== false && $i === $apcIndex) {
                     continue;
                 }
                 $votes[$i] = $base + ($j < $extra ? 1 : 0);

@@ -28,7 +28,7 @@ class BauchiGovernorshipScenarioSeeder extends Seeder
 
     private const CHUNK = 1000;
 
-    private const APM_ACRONYM = 'APC';
+    private const LEADER_ACRONYM = 'APC';
 
     public function run(): void
     {
@@ -65,13 +65,13 @@ class BauchiGovernorshipScenarioSeeder extends Seeder
 
         // Boost by stable party_id, not by acronym relation or position,
         // so candidate re-ordering can never hand the majority to another party.
-        $apmPartyId = Party::query()->where('acronym', self::APM_ACRONYM)->value('id');
-        $apmIndex = $apmPartyId !== null
-            ? $candidates->search(fn ($candidate) => (int) $candidate->party_id === (int) $apmPartyId)
+        $apcPartyId = Party::query()->where('acronym', self::LEADER_ACRONYM)->value('id');
+        $apcIndex = $apcPartyId !== null
+            ? $candidates->search(fn ($candidate) => (int) $candidate->party_id === (int) $apcPartyId)
             : false;
 
-        if ($apmIndex === false) {
-            throw new RuntimeException('The Bauchi governorship election has no APM candidate.');
+        if ($apcIndex === false) {
+            throw new RuntimeException('The Bauchi governorship election has no APC candidate.');
         }
 
         $units = PollingUnit::query()
@@ -120,14 +120,14 @@ class BauchiGovernorshipScenarioSeeder extends Seeder
             return;
         }
 
-            DB::transaction(function () use ($election, $units, $candidates, $apmIndex, $sourceId): void {
+            DB::transaction(function () use ($election, $units, $candidates, $apcIndex, $sourceId): void {
             $this->clearDemoRows($election->id);
 
             [$submitted, $results] = $this->seedUnits(
                 $election,
                 $units,
                 $candidates->values(),
-                $apmIndex,
+                $apcIndex,
                 $sourceId,
             );
 
@@ -150,7 +150,7 @@ class BauchiGovernorshipScenarioSeeder extends Seeder
         Election $election,
         $units,
         $candidates,
-        int $apmIndex,
+        int $apcIndex,
         int $sourceId,
     ): array {
         $now = now();
@@ -226,7 +226,7 @@ class BauchiGovernorshipScenarioSeeder extends Seeder
             $votes = $this->splitVotes(
                 $meta['valid'],
                 $candidateCount,
-                $apmIndex,
+                $apcIndex,
                 50 + ($meta['index'] % 5),
             );
 
@@ -295,23 +295,23 @@ class BauchiGovernorshipScenarioSeeder extends Seeder
     /**
      * @return array<int, int>
      */
-    private function splitVotes(int $total, int $count, int $apmIndex, int $apmPercent): array
+    private function splitVotes(int $total, int $count, int $apcIndex, int $apcPercent): array
     {
         if ($count === 0) {
             return [];
         }
 
         $votes = array_fill(0, $count, 0);
-        $apmShare = (int) floor($total * $apmPercent / 100);
+        $apcShare = (int) floor($total * $apcPercent / 100);
 
         if ($total > 0) {
-            // Guarantee a strict APM majority even in very small polling units.
-            $apmShare = max($apmShare, intdiv($total, 2) + 1);
+            // Guarantee a strict APC majority even in very small polling units.
+            $apcShare = max($apcShare, intdiv($total, 2) + 1);
         }
 
-        $apmShare = min($total, $apmShare);
-        $votes[$apmIndex] = $apmShare;
-        $remaining = $total - $apmShare;
+        $apcShare = min($total, $apcShare);
+        $votes[$apcIndex] = $apcShare;
+        $remaining = $total - $apcShare;
 
         $others = $count - 1;
         if ($others > 0) {
@@ -320,7 +320,7 @@ class BauchiGovernorshipScenarioSeeder extends Seeder
             $offset = 0;
 
             for ($i = 0; $i < $count; $i++) {
-                if ($i === $apmIndex) {
+                if ($i === $apcIndex) {
                     continue;
                 }
 

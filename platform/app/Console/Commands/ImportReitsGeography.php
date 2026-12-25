@@ -2,14 +2,14 @@
 
 namespace App\Console\Commands;
 
-use App\Support\ApmGeographyImporter;
+use App\Support\GeographyCaptureImporter;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
-class ImportApmGeography extends Command
+class ImportReitsGeography extends Command
 {
-    protected $signature = 'apm:import-geography
+    protected $signature = 'reits:import-geography
         {--path= : Directory containing state-map.json, lgas.json, wards.json and polling-units.ndjson}
         {--fresh : Replace existing geography and dependent result rows}
         {--dry-run : Validate and report without writing}';
@@ -18,13 +18,13 @@ class ImportApmGeography extends Command
 
     public function handle(): int
     {
-        $path = $this->option('path') ?: base_path('../data/apm-capture/normalized');
+        $path = $this->option('path') ?: base_path('../data/reits-capture/normalized');
         $path = realpath($path) ?: $path;
 
         $this->info("Dataset: {$path}");
 
         try {
-            $importer = new ApmGeographyImporter($path);
+            $importer = new GeographyCaptureImporter($path);
             $result = $importer->import(
                 fresh: (bool) $this->option('fresh'),
                 dryRun: (bool) $this->option('dry-run'),

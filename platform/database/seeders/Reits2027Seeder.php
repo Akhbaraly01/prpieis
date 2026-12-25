@@ -6,12 +6,12 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
 use RuntimeException;
 
-class Apm2027Seeder extends Seeder
+class Reits2027Seeder extends Seeder
 {
     public function run(): void
     {
         $this->runCommand('inec:import-2027-candidates');
-        $this->runCommand('elections:import-apm-2027');
+        $this->runCommand('elections:import-reits-2027');
     }
 
     private function runCommand(string $command): void

@@ -34,8 +34,6 @@ export type Brand = {
     name: string;
     short_name: string;
     acronym: string;
-    party: string;
-    party_acronym: string;
     tagline: string;
     logo: string;
 };

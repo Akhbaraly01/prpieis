@@ -2,9 +2,9 @@
 
 ## Identity
 - **Project:** National Election Intelligence, Party Results Management, Polling-Unit Reporting and Electoral Data Platform.
-- **Working name:** Transparency (independent working title; no NEIS branding copied).
+- **Working name:** REITS (Realtime Election Intelligence Tracking System; independent branding, no third-party branding copied).
 - **Repository:** `C:\Users\Lenovo\Desktop\transparency` (greenfield).
-- **Reference system:** https://neis.ng and https://polls.neis.ng/ (behavioural reference only).
+- **Reference system:** an external election-intelligence reference site (behavioural reference only; no branding, markup, assets or copy reused).
 - **Status:** Phase 1 — foundation and landing page implementation.
 
 ## Mission
@@ -17,7 +17,7 @@ Give citizens, parties, observers and newsrooms a verifiable, source-linked view
 4. Every published statistic must carry a provenance record (source, retrieval time, licence).
 5. No fabricated statistics, records, citations or users. Development fixtures are explicitly labelled and disabled in production.
 6. No dead buttons: every control performs a real, tested action or is absent.
-7. Never scan, load-test or attack NEIS/INEC or any third party. Security tooling targets only our own environments.
+7. Never scan, load-test or attack any third-party or INEC system. Security tooling targets only our own environments.
 8. No copied proprietary code, assets or data from the reference system.
 9. No commits, pushes or deployments without explicit authorization.
 10. Privacy by design (NDPA 2023), least privilege, auditability.

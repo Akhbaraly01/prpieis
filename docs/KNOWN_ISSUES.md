@@ -9,7 +9,7 @@
 | KI-03 | npm install exceeded 10-minute window once | Frontend deps were incomplete after first attempt | Re-ran install; `tsc` and production build now pass | RESOLVED |
 | KI-04 | Composer create-project post-scripts were cut by timeout | APP_KEY initially empty; no SQLite file | Ran `key:generate` and migrations manually against PostgreSQL | RESOLVED |
 | KI-05 | PostgreSQL local auth is `trust` for loopback | Weak local security | Development only; production must use scram + TLS; documented in security model | OPEN |
-| KI-06 | Full ward/polling-unit directory not imported | Drill-down limited to aggregate counts and future imports | `neis:import-geography` now imports and verifies 37/774/8,809/176,846 with 0 orphans | RESOLVED |
+| KI-06 | Full ward/polling-unit directory not imported | Drill-down limited to aggregate counts and future imports | `reits:import-geography` now imports and verifies 37/774/8,809/176,846 with 0 orphans | RESOLVED |
 | KI-07 | No payment provider credentials | Donations cannot charge cards | Record pledges/ledger entries; live payment explicitly deferred | DEFERRED |
 | KI-08 | 2023 result figures required re-verification | Archived totals could not be published | Verified against INEC/IReV, Guardian and BBC reporting; seeded top-four totals plus aggregate metrics | RESOLVED |
 | KI-09 | No CI runner configured yet | Automated checks are local only | Add GitHub Actions workflow; no deployment | OPEN |
@@ -26,7 +26,7 @@
 | KI-20 | Candidate name matching is heuristic (normalized SN/name) | Potential false negative/positive on unusual official spellings | Keep reconciliation report and fail closed; replace with a robust official PDF parser later | OPEN |
 | KI-21 | 2027 candidate import report only covers governorship | No equivalent reconciliation exists for other races | Extend the verification pipeline when official lists are imported | OPEN |
 | KI-22 | `codebase-memory` index is stale | Semantic search may miss recent files | Re-index after the documentation/security pass | OPEN |
-| KI-23 | ZAP and k6 audits not yet complete | Passive ZAP baseline captured; active scan and k6 load tests are not yet run | Run against `127.0.0.1:8000` only, never against NEIS/INEC; active scan only with mutating routes excluded | OPEN |
+| KI-23 | ZAP and k6 audits not yet complete | Passive ZAP baseline captured; active scan and k6 load tests are not yet run | Run against `127.0.0.1:8000` only, never against third-party/INEC; active scan only with mutating routes excluded | OPEN |
 | KI-24 | Full test suite count changed after adding the no-candidate guard | Progress/docs cited stale counts | Re-ran `php artisan test --compact`; now **58 tests / 484 assertions** and docs are updated | RESOLVED |
 | KI-25 | ZAP reports PHP 8.5.4 with known CVEs and CSP `unsafe-inline` | High-risk PHP banner and medium CSP findings on the local baseline | Treat PHP CVE finding as environment-level: patch production PHP and set `expose_php=Off`; document CSP inline requirement from Vite/Inertia or add nonces in a later hardening pass | OPEN |
 | KI-26 | Static files served by `php artisan serve` bypass Laravel middleware | `X-Content-Type-Options` missing on some static/error responses in dev | Apache `.htaccess` now sets headers; production Nginx/Apache must set equivalent headers for static assets | OPEN |

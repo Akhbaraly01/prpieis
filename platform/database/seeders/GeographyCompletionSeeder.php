@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Support\ApmGeographyImporter;
+use App\Support\GeographyCaptureImporter;
 use Illuminate\Database\Seeder;
 use RuntimeException;
 
@@ -10,7 +10,7 @@ class GeographyCompletionSeeder extends Seeder
 {
     public function run(): void
     {
-        $path = base_path('../data/apm-capture/normalized');
+        $path = base_path('../data/reits-capture/normalized');
 
         if (! is_dir($path)) {
             // Fresh deployments (Docker/cloud) ship without the 50 MB capture
@@ -21,7 +21,7 @@ class GeographyCompletionSeeder extends Seeder
             return;
         }
 
-        $importer = new ApmGeographyImporter($path);
+        $importer = new GeographyCaptureImporter($path);
         $importer->import(fresh: false, dryRun: false);
     }
 }

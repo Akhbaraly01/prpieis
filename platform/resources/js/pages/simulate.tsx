@@ -13,7 +13,7 @@ const UNITS = 37; // 36 states + FCT
 const SPREAD_REQUIRED = Math.ceil((UNITS * 2) / 3); // two-thirds of units -> 25
 
 const defaultCandidates: Candidate[] = [
-    { name: 'APM candidate', votes: 8500000, statesOver25: 30 },
+    { name: 'Candidate A', votes: 8500000, statesOver25: 30 },
     { name: 'APC candidate', votes: 6400000, statesOver25: 22 },
     { name: 'PDP candidate', votes: 4100000, statesOver25: 18 },
 ];

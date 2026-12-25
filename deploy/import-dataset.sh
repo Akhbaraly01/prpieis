@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Import the PRPIEIS production dataset into the Aiven PostgreSQL service.
+# Import the REITS production dataset into the Aiven PostgreSQL service.
 #
 # Safety rules baked in:
 #   * Refuses to run if the target already contains application tables, unless

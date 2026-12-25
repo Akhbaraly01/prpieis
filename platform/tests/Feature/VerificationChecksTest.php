@@ -47,7 +47,7 @@ class VerificationChecksTest extends TestCase
             'registered_voters' => 500,
         ]);
 
-        $this->party = Party::factory()->create(['name' => 'Allied Peoples Movement', 'acronym' => 'APM']);
+        $this->party = Party::factory()->create(['name' => 'All Progressives Congress', 'acronym' => 'APC']);
         $this->election = Election::factory()->create([
             'status' => ElectionStatus::Live,
             'state_id' => $state->id,

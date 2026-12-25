@@ -19,7 +19,7 @@ const sizes = {
 };
 
 /**
- * APM REITS mark.
+ * REITS mark.
  * Vector-only so it stays crisp in both themes and at any size.
  */
 export function BrandMark({ className }: { className?: string }) {
