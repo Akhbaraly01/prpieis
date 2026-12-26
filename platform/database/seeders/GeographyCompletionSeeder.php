@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Support\GeographyCaptureImporter;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class GeographyCompletionSeeder extends Seeder
@@ -21,7 +22,22 @@ class GeographyCompletionSeeder extends Seeder
             return;
         }
 
+        // Idempotent on re-runs (the Docker entrypoint re-seeds on every
+        // deploy): once the capture geography is in place, skip. On the
+        // first run, import fresh so the partial base LGAs created by
+        // GeographySeeder are replaced by the authoritative capture data
+        // instead of colliding with its sequential ids.
+        $alreadyImported = DB::table('polling_units')
+            ->where('source_record_id', 'like', 'pu:%')
+            ->exists();
+
+        if ($alreadyImported) {
+            $this->command?->info('Geography capture already imported; skipping completion.');
+
+            return;
+        }
+
         $importer = new GeographyCaptureImporter($path);
-        $importer->import(fresh: false, dryRun: false);
+        $importer->import(fresh: true, dryRun: false);
     }
 }

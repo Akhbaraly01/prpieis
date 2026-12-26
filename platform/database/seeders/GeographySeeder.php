@@ -79,6 +79,13 @@ class GeographySeeder extends Seeder
             ],
         ];
 
+        // The Docker entrypoint re-seeds on every deploy. Once the full
+        // capture geography is imported, these partial base LGAs would only
+        // duplicate rows under slightly different names — skip them.
+        if (Lga::query()->exists()) {
+            return;
+        }
+
         foreach ($lgas as $stateCode => $names) {
             $state = State::query()->where('code', $stateCode)->firstOrFail();
 
