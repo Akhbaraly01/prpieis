@@ -4,7 +4,7 @@ import './bootstrap';
 import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Transparency';
+const appName = import.meta.env.VITE_APP_NAME || 'REITS';
 
 createInertiaApp({
     title: (title) => (title ? `${title} — ${appName}` : appName),
