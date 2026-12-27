@@ -29,7 +29,7 @@ class ImportReits2027 extends Command
 
     private const EXPECTED_NEW_RACE_CANDIDATES = 14897;
 
-    private const EXPECTED_TOTAL_CANDIDATES = 15368;
+    private const EXPECTED_TOTAL_CANDIDATES = 15825;
 
     private const EXPECTED_TOTAL_ELECTIONS = 1491;
 

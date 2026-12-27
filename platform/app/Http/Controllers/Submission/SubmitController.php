@@ -9,6 +9,7 @@ use App\Enums\UserStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Submission\StoreResultSubmissionRequest;
 use App\Http\Requests\Submission\UpdateResultSubmissionRequest;
+use App\Enums\ElectionType;
 use App\Models\DataSource;
 use App\Models\Election;
 use App\Models\ElectionCandidate;
@@ -62,6 +63,8 @@ class SubmitController extends Controller
 
     public function create(Request $request): Response
     {
+        $placement = $this->placementFor($request->user());
+
         $elections = Election::query()
             ->visible()
             ->whereIn('status', ['upcoming', 'archived', 'declared', 'live', 'collation'])
@@ -70,9 +73,12 @@ class SubmitController extends Controller
             ->orderByDesc('election_date')
             ->get()
             ->map(fn ($e) => [
+                'id' => $e->id,
                 'slug' => $e->slug,
                 'name' => $e->name,
+                'type' => $e->type->value,
                 'type_label' => $e->type->label(),
+                'state_id' => $e->state_id,
                 'status' => $e->status->value,
                 'status_label' => $e->status->label(),
                 'election_date' => $e->election_date?->toDateString(),
@@ -80,6 +86,38 @@ class SubmitController extends Controller
                 'state_code' => $e->state?->code,
                 'state_name' => $e->state?->name,
             ]);
+
+        if (! $placement['is_national']) {
+            $lgaIds = $this->placementLgaIds($placement);
+            $electionIds = $elections->pluck('id')->all();
+            $unitLgasByElection = [];
+            if (! empty($electionIds)) {
+                $unitLgasByElection = DB::table('election_units')
+                    ->whereIn('election_id', $electionIds)
+                    ->get()
+                    ->groupBy('election_id')
+                    ->map(fn ($rows) => $rows->pluck('lga_id')->all())
+                    ->all();
+            }
+
+            $elections = $elections->filter(
+                fn ($election) => $this->electionIsRelevant($election, $placement, $lgaIds, $unitLgasByElection[$election['id']] ?? []),
+            )->values();
+        }
+
+        $electionGroups = [];
+        foreach (ElectionType::cases() as $type) {
+            $items = $elections->where('type', $type->value)->values()->all();
+            if (empty($items)) {
+                continue;
+            }
+
+            $electionGroups[] = [
+                'value' => $type->value,
+                'label' => $type->label(),
+                'elections' => $items,
+            ];
+        }
 
         $states = State::query()
             ->orderBy('name')
@@ -91,9 +129,94 @@ class SubmitController extends Controller
 
         return Inertia::render('submission/create', [
             'elections' => $elections,
+            'election_groups' => $electionGroups,
+            'placement' => $placement,
             'states' => $states,
             'assignment' => $this->assignmentFor($request->user()),
         ]);
+    }
+
+    /**
+     * Normalized placement of the signed-in user for election scoping.
+     *
+     * @return array{level: string|null, is_national: bool, state_id: int|null, lga_id: int|null, ward_id: int|null, polling_unit_id: int|null}
+     */
+    private function placementFor(?User $user): array
+    {
+        $placement = [
+            'level' => null,
+            'is_national' => false,
+            'state_id' => null,
+            'lga_id' => null,
+            'ward_id' => null,
+            'polling_unit_id' => null,
+        ];
+
+        if ($user === null) {
+            return $placement;
+        }
+
+        $user->loadMissing(['state', 'lga', 'ward', 'pollingUnit']);
+
+        $placement['level'] = AgentScope::levelFor($user);
+        $placement['is_national'] = AgentScope::isNational($user);
+        $placement['state_id'] = $user->state_id;
+        $placement['lga_id'] = $user->lga_id;
+        $placement['ward_id'] = $user->ward_id;
+        $placement['polling_unit_id'] = $user->polling_unit_id;
+
+        return $placement;
+    }
+
+    /**
+     * LGAs implied by the user's placement (their LGA, plus their ward's LGA).
+     *
+     * @return array<int>
+     */
+    private function placementLgaIds(array $placement): array
+    {
+        $lgaIds = [];
+
+        if ($placement['lga_id'] !== null) {
+            $lgaIds[] = (int) $placement['lga_id'];
+        }
+
+        if ($placement['ward_id'] !== null) {
+            $wardLgaId = DB::table('wards')->where('id', (int) $placement['ward_id'])->value('lga_id');
+            if ($wardLgaId !== null) {
+                $lgaIds[] = (int) $wardLgaId;
+            }
+        }
+
+        return array_unique($lgaIds);
+    }
+
+    /**
+     * Whether an election is relevant to a placed agent's jurisdiction.
+     * Presidential elections are visible to everyone; governorship elections
+     * are scoped to the agent's state; district elections require an
+     * election-unit row covering one of the agent's LGAs.
+     */
+    private function electionIsRelevant(array $election, array $placement, array $lgaIds, array $unitLgas): bool
+    {
+        $type = $election['type'];
+
+        if ($type === ElectionType::Presidential->value) {
+            return true;
+        }
+
+        if ($type === ElectionType::Governorship->value) {
+            return $placement['state_id'] !== null
+                && $election['state_id'] === $placement['state_id'];
+        }
+
+        if ($placement['state_id'] === null
+            || $election['state_id'] !== $placement['state_id']
+            || empty($lgaIds)) {
+            return false;
+        }
+
+        return ! empty(array_intersect($unitLgas, $lgaIds));
     }
 
     public function store(StoreResultSubmissionRequest $request): RedirectResponse
@@ -115,12 +238,25 @@ class SubmitController extends Controller
             $pollingUnit = PollingUnit::query()->where('code', $validated['polling_unit_code'])->firstOrFail();
             $election = Election::query()->where('slug', $validated['election_slug'])->firstOrFail();
 
+            $pollingUnit->loadMissing('ward.lga');
             $pollingUnitStateId = $pollingUnit->ward?->lga?->state_id;
 
             if ($election->state_id !== null && $pollingUnitStateId !== $election->state_id) {
                 throw ValidationException::withMessages([
                     'polling_unit_code' => 'The selected polling unit is not in the state for this election.',
                 ]);
+            }
+
+            // A district election only covers the LGAs mapped to it; a placed
+            // agent must file from a polling unit inside one of those LGAs.
+            $unitLgas = DB::table('election_units')->where('election_id', $election->id)->pluck('lga_id');
+            if ($unitLgas->isNotEmpty()) {
+                $puLgaId = $pollingUnit->ward?->lga_id;
+                if ($puLgaId === null || ! $unitLgas->contains((int) $puLgaId)) {
+                    throw ValidationException::withMessages([
+                        'polling_unit_code' => 'This polling unit is outside the area covered by the selected election.',
+                    ]);
+                }
             }
 
             $boxNumber = (string) ($validated['box_number'] ?? '01');

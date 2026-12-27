@@ -16,7 +16,7 @@ final class GeographyCaptureImporter
     /**
      * @return array{states:int,lgas:int,wards:int,polling_units:int,boxes:int,truncated:bool}
      */
-    public function import(bool $fresh = false, bool $dryRun = false, ?callable $progress = null): array
+    public function import(bool $fresh = false, bool $dryRun = false, ?callable $progress = null, bool $chunked = false): array
     {
         $progress ??= static fn (string $message) => null;
 
@@ -141,6 +141,12 @@ final class GeographyCaptureImporter
             );
         }
 
+        if ($chunked) {
+            $this->importInCommittedChunks($fresh, $lgaRows, $wardRows, $pusPath, $sourceId, $progress, $result);
+
+            return $result;
+        }
+
         DB::transaction(function () use ($fresh, $lgaRows, $wardRows, $pusPath, $sourceId, $progress, &$result): void {
             if ($fresh) {
                 $progress('Truncating existing geography and dependent result data...');
@@ -231,6 +237,125 @@ final class GeographyCaptureImporter
         });
 
         return $result;
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $lgaRows
+     * @param  array<int, array<string, mixed>>  $wardRows
+     * @param  array{states:int,lgas:int,wards:int,polling_units:int,boxes:int,truncated:bool}  $result
+     */
+    private function importInCommittedChunks(bool $fresh, array $lgaRows, array $wardRows, string $pusPath, ?int $sourceId, callable $progress, array &$result): void
+    {
+        $hasCaptureWards = (bool) DB::table('wards')->where('source_record_id', 'like', 'ward:%')->exists();
+
+        if ($fresh && ! $hasCaptureWards) {
+            $progress('Truncating existing geography and dependent result data...');
+            DB::statement('TRUNCATE TABLE polling_units, wards, lgas RESTART IDENTITY CASCADE');
+            $result['truncated'] = true;
+        } elseif ($fresh) {
+            $progress('Resuming geography import; keeping already committed rows.');
+        }
+
+        $this->upsertChunks('lgas', $lgaRows, $progress, 'LGAs');
+
+        $wardChunks = array_chunk($wardRows, self::CHUNK);
+        foreach ($wardChunks as $index => $chunk) {
+            DB::table('wards')->upsert($chunk, ['id'], ['lga_id', 'name', 'code', 'registered_voters', 'data_source_id', 'source_record_id', 'updated_at']);
+            $progress(sprintf('Wards %d/%d', min(($index + 1) * self::CHUNK, count($wardRows)), count($wardRows)));
+        }
+
+        $existingPus = [];
+        foreach (DB::table('polling_units')->pluck('id') as $id) {
+            $existingPus[(int) $id] = true;
+        }
+        $existingBoxes = [];
+        foreach (DB::table('polling_unit_boxes')->pluck('polling_unit_id') as $id) {
+            $existingBoxes[(int) $id] = true;
+        }
+
+        $handle = fopen($pusPath, 'rb');
+        if ($handle === false) {
+            throw new RuntimeException("Unable to read polling unit dataset: {$pusPath}");
+        }
+        try {
+            $pus = [];
+            $boxes = [];
+            $done = 0;
+            $skipped = 0;
+            $flush = function () use (&$pus, &$boxes, &$done, $progress, &$result): void {
+                $batch = $pus;
+                $boxBatch = $boxes;
+                $count = count($batch);
+                DB::transaction(function () use ($batch, $boxBatch): void {
+                    DB::table('polling_units')->upsert(
+                        $batch,
+                        ['id'],
+                        ['ward_id', 'name', 'code', 'registered_voters', 'status', 'data_source_id', 'source_record_id', 'updated_at'],
+                    );
+                    DB::table('polling_unit_boxes')->upsert(
+                        $boxBatch,
+                        ['polling_unit_id', 'box_number'],
+                        ['name', 'registered_voters', 'data_source_id', 'source_record_id', 'updated_at'],
+                    );
+                });
+                $done += $count;
+                $pus = [];
+                $boxes = [];
+                $progress(sprintf('Committed polling unit chunk: %d/%d', $done, $result['polling_units']));
+            };
+
+            while (($line = fgets($handle)) !== false) {
+                $line = trim($line);
+                if ($line === '') {
+                    continue;
+                }
+                $pu = json_decode($line, true, 512, JSON_THROW_ON_ERROR);
+                $puId = (int) $pu['pu_id'];
+                if (isset($existingPus[$puId], $existingBoxes[$puId])) {
+                    $skipped++;
+                    continue;
+                }
+                $voters = $pu['registered_voters'] !== null ? (int) $pu['registered_voters'] : null;
+                $now = now()->toDateTimeString();
+                $pus[] = [
+                    'id' => $puId,
+                    'ward_id' => (int) $pu['ward_id'],
+                    'name' => $pu['pu_name'],
+                    'code' => $this->urlSafeCode($pu['pu_code']),
+                    'registered_voters' => $voters,
+                    'status' => 'active',
+                    'data_source_id' => $sourceId,
+                    'source_record_id' => 'pu:'.$puId,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+                $boxes[] = [
+                    'polling_unit_id' => $puId,
+                    'box_number' => '01',
+                    'name' => 'Main ballot box',
+                    'registered_voters' => $voters,
+                    'data_source_id' => $sourceId,
+                    'source_record_id' => 'pu:'.$puId.':box:01',
+                    'is_demo' => false,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+                if (count($pus) >= self::CHUNK) {
+                    $flush();
+                }
+            }
+            if ($pus !== []) {
+                $flush();
+            }
+            $progress(sprintf('Polling units already present: %d', $skipped));
+        } finally {
+            fclose($handle);
+        }
+
+        $this->resetSequence('lgas');
+        $this->resetSequence('wards');
+        $this->resetSequence('polling_units');
+        $this->resetSequence('polling_unit_boxes');
     }
 
     /**

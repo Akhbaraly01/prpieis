@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             GeographyCompletionSeeder::class,
             ElectionSeeder::class,
             Reits2027Seeder::class,
+            SeedElectionGeography::class,
             DemoResultSeeder::class,
             BauchiGovernorshipScenarioSeeder::class,
             ContentSeeder::class,

@@ -12,15 +12,33 @@ import {
 import { numberToWords } from '@/lib/number-to-words';
 
 type Election = {
+    id: number;
     slug: string;
     name: string;
+    type: string;
     type_label: string;
+    state_id: number | null;
+    state_code: string | null;
+    state_name: string | null;
     status: string;
     status_label: string;
     election_date: string | null;
     candidate_count: number;
-    state_code: string | null;
-    state_name: string | null;
+};
+
+type ElectionGroup = {
+    value: string;
+    label: string;
+    elections: Election[];
+};
+
+type Placement = {
+    level: string | null;
+    is_national: boolean;
+    state_id: number | null;
+    lga_id: number | null;
+    ward_id: number | null;
+    polling_unit_id: number | null;
 };
 
 type State = {
@@ -38,6 +56,8 @@ type Candidate = {
 
 type Props = {
     elections: Election[];
+    election_groups: ElectionGroup[];
+    placement: Placement;
     states: State[];
     assignment?: Assignment;
 };
@@ -63,9 +83,16 @@ const statusTone: Record<string, 'primary' | 'success' | 'warning' | 'neutral'> 
     archived: 'neutral',
 };
 
-export default function SubmissionCreate({ elections, states, assignment }: Props) {
+export default function SubmissionCreate({
+    elections,
+    election_groups = [],
+    placement = { level: null, is_national: false, state_id: null, lga_id: null, ward_id: null, polling_unit_id: null },
+    states,
+    assignment,
+}: Props) {
     const lockedPollingUnit = assignment?.locked && assignment.polling_unit_code ? assignment : null;
     const [selectedElection, setSelectedElection] = useState<Election | null>(null);
+    const [selectedType, setSelectedType] = useState<string | null>(null);
     const [candidates, setCandidates] = useState<Candidate[]>([]);
     const [candidatesLoading, setCandidatesLoading] = useState(false);
     const candidateRequest = useRef(0);
@@ -135,6 +162,10 @@ export default function SubmissionCreate({ elections, states, assignment }: Prop
         const election = elections.find((e) => e.slug === slug);
         if (! election) return;
 
+        if (selectedType !== null && election.type !== selectedType) {
+            setSelectedType(null);
+        }
+
         setSelectedElection(election);
         form.setData('election_slug', slug);
         form.setData('polling_unit_code', lockedPollingUnit?.polling_unit_code ?? '');
@@ -151,6 +182,36 @@ export default function SubmissionCreate({ elections, states, assignment }: Prop
 
         loadCandidates(slug, lockedPollingUnit?.state_code ?? undefined);
     };
+
+    const activeElections = selectedType
+        ? (election_groups.find((group) => group.value === selectedType)?.elections ?? [])
+        : election_groups.flatMap((group) => group.elections);
+
+    const groupLabel = (value: string) =>
+        election_groups.find((group) => group.value === value)?.label ?? value;
+
+    useEffect(() => {
+        if (selectedElection) return;
+
+        if (activeElections.length === 1) {
+            const election = activeElections[0];
+            setSelectedElection(election);
+            form.setData('election_slug', election.slug);
+            form.setData('polling_unit_code', lockedPollingUnit?.polling_unit_code ?? '');
+            setCandidates([]);
+            resetBallotState();
+            setGeoSelection(null);
+
+            if (lockedPollingUnit) {
+                form.setData(
+                    'registered_voters',
+                    lockedPollingUnit.registered_voters ? String(lockedPollingUnit.registered_voters) : '',
+                );
+            }
+
+            loadCandidates(election.slug, lockedPollingUnit?.state_code ?? election.state_code ?? undefined);
+        }
+    }, [selectedType, activeElections, lockedPollingUnit]);
 
     useEffect(() => {
         if (! lockedPollingUnit) return;
@@ -291,16 +352,44 @@ export default function SubmissionCreate({ elections, states, assignment }: Prop
 
                 <div className="glass rounded-3xl p-6 mb-8">
                     <h2 className="text-lg font-semibold mb-4">1. Select Election</h2>
+                    <div className="flex flex-wrap gap-2 mb-3">
+                        {election_groups.map((group) => (
+                            <button
+                                key={group.value}
+                                type="button"
+                                onClick={() => setSelectedType(group.value)}
+                                className={`px-3 py-1.5 rounded-xl text-sm font-medium border transition ${
+                                    selectedType === group.value
+                                        ? 'bg-primary text-primary-foreground border-primary'
+                                        : 'border-border bg-card text-foreground hover:bg-muted'
+                                }`}
+                            >
+                                {group.label} <span className="text-xs opacity-60">({group.elections.length})</span>
+                            </button>
+                        ))}
+                        <button
+                            type="button"
+                            onClick={() => setSelectedType(null)}
+                            className={`px-3 py-1.5 rounded-xl text-sm font-medium border transition ${
+                                selectedType === null
+                                    ? 'bg-primary text-primary-foreground border-primary'
+                                    : 'border-border bg-card text-foreground hover:bg-muted'
+                            }`}
+                        >
+                            All relevant
+                        </button>
+                    </div>
                     <SearchSelect
                         className="max-w-md"
                         value={form.data.election_slug || null}
                         onChange={(value) => handleElectionChange(value ?? '')}
-                        options={elections.map((e) => ({
+                        options={activeElections.map((e) => ({
                             value: e.slug,
                             label: `${e.name} (${e.type_label} - ${e.status_label})`,
+                            group: e.type_label,
                             keywords: e.state_name ?? undefined,
                         }))}
-                        placeholder="Choose an election"
+                        placeholder={`Choose an election${selectedType ? ` (${groupLabel(selectedType)})` : ''}`}
                         searchPlaceholder="Search elections by name or type…"
                     />
                     {selectedElection && (

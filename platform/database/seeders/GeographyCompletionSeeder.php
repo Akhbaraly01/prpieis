@@ -27,17 +27,23 @@ class GeographyCompletionSeeder extends Seeder
         // first run, import fresh so the partial base LGAs created by
         // GeographySeeder are replaced by the authoritative capture data
         // instead of colliding with its sequential ids.
+        $chunked = filter_var(env('GEOGRAPHY_IMPORT_CHUNKED', false), FILTER_VALIDATE_BOOL);
+
         $alreadyImported = DB::table('polling_units')
             ->where('source_record_id', 'like', 'pu:%')
             ->exists();
 
-        if ($alreadyImported) {
+        if ($alreadyImported && ! $chunked) {
             $this->command?->info('Geography capture already imported; skipping completion.');
 
             return;
         }
 
+        $progress = $this->command !== null
+            ? fn (string $message) => $this->command->line('  '.$message)
+            : null;
+
         $importer = new GeographyCaptureImporter($path);
-        $importer->import(fresh: true, dryRun: false);
+        $importer->import(fresh: true, dryRun: false, progress: $progress, chunked: $chunked);
     }
 }
