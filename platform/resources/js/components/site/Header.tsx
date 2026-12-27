@@ -19,7 +19,7 @@ export function Header() {
                     <Logo appName={appName} shortName={brand?.short_name} />
                 </div>
 
-                <nav className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto lg:flex" aria-label="Primary">
+                <nav className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden lg:flex" aria-label="Primary">
                     <Link
                         href="/"
                         className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-muted transition duration-200 hover:bg-white/40 hover:text-foreground hover:shadow-[0_1px_0_rgb(255_255_255/0.35)_inset,0_8px_20px_-10px_rgb(0_0_0/0.35)] active:scale-95 dark:hover:bg-white/10"

@@ -1,9 +1,10 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
+import { useEffect, useRef, useState } from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { Button, buttonStyles } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { PublicLayout } from '@/layouts/PublicLayout';
-import { ArrowRight, Plus, FileText, Search, ClipboardList, FileCheck2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Plus, FileText, Search, ClipboardList, FileCheck2, ShieldCheck, X } from 'lucide-react';
 
 type DiscrepancyReport = {
   id: number;
@@ -78,15 +79,53 @@ export default function DiscrepancyIndex({ reports, statuses, resolutions, filte
   const url = usePage().url;
   const urlObj = new URL(url, window.location.origin);
 
+  const [searchValue, setSearchValue] = useState(filters.search || '');
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hasActiveFilters = !!(filters.search || filters.status || filters.resolution);
+
+  // Debounced search: local typing stays instant, one visit per pause.
+  useEffect(() => {
+    if (searchValue === (filters.search || '')) return;
+
+    if (searchTimer.current) clearTimeout(searchTimer.current);
+    searchTimer.current = setTimeout(() => {
+      const params = new URLSearchParams(urlObj.searchParams);
+      if (searchValue) {
+        params.set('search', searchValue);
+      } else {
+        params.delete('search');
+      }
+      params.delete('page');
+      router.get(urlObj.pathname, Object.fromEntries(params.entries()), {
+        preserveScroll: true,
+        preserveState: true,
+        replace: true,
+      });
+    }, 600);
+
+    return () => {
+      if (searchTimer.current) clearTimeout(searchTimer.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchValue]);
+
   const handleFilterChange = (key: string, value: string) => {
+    const params = new URLSearchParams(urlObj.searchParams);
     if (value) {
-      urlObj.searchParams.set(key, value);
+      params.set(key, value);
     } else {
-      urlObj.searchParams.delete(key);
+      params.delete(key);
     }
-    router.get(urlObj.pathname, Object.fromEntries(urlObj.searchParams.entries()), {
+    params.delete('page');
+    router.get(urlObj.pathname, Object.fromEntries(params.entries()), {
       preserveScroll: true,
+      preserveState: true,
     });
+  };
+
+  const clearFilters = () => {
+    setSearchValue('');
+    router.get(urlObj.pathname, {}, { preserveScroll: true, preserveState: true });
   };
 
   return (
@@ -114,22 +153,25 @@ export default function DiscrepancyIndex({ reports, statuses, resolutions, filte
       <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
         <div className="flex items-center gap-2">
           <FileText className="size-4 text-muted" />
-          <Input
-            placeholder="Search reports..."
-            value={filters.search || ''}
-            onChange={(e) => {
-              const params = new URLSearchParams(urlObj.searchParams);
-              if (e.target.value) {
-                params.set('search', e.target.value);
-              } else {
-                params.delete('search');
-              }
-              router.get(urlObj.pathname, Object.fromEntries(params.entries()), {
-                preserveScroll: true,
-              });
-            }}
-            className="w-64"
-          />
+          <div className="relative">
+            <Input
+              placeholder="Search by reference, unit, reporter…"
+              aria-label="Search discrepancy reports"
+              value={searchValue}
+              onChange={(e) => setSearchValue(e.target.value)}
+              className="w-64 pr-9"
+            />
+            {searchValue && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setSearchValue('')}
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted transition hover:bg-muted hover:text-foreground"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <select
@@ -161,13 +203,43 @@ export default function DiscrepancyIndex({ reports, statuses, resolutions, filte
         </div>
       </div>
 
+      {hasActiveFilters && (
+        <div className="mb-6 flex flex-wrap items-center gap-3 text-sm text-muted">
+          <span>
+            {reports.total} report{reports.total === 1 ? '' : 's'} found
+          </span>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1.5 font-medium text-foreground transition hover:bg-muted"
+          >
+            <X className="size-3.5" aria-hidden="true" />
+            Clear filters
+          </button>
+        </div>
+      )}
+
       {reports.data.length === 0 ? (
         <div className="glass rounded-3xl p-10 text-center">
           <ClipboardList className="mx-auto size-10 text-muted" aria-hidden="true" />
-          <h3 className="mt-4 text-base font-semibold">No discrepancy reports found.</h3>
+          <h3 className="mt-4 text-base font-semibold">
+            {hasActiveFilters ? 'No discrepancy reports match your filters.' : 'No discrepancy reports found.'}
+          </h3>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-            Reports will appear here as agents and citizens submit discrepancies.
+            {hasActiveFilters
+              ? 'Try a different search, or clear the filters to see all reports in your area.'
+              : 'Reports will appear here as agents and citizens submit discrepancies.'}
           </p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-4 inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:bg-muted"
+            >
+              <X className="size-4" aria-hidden="true" />
+              Clear filters
+            </button>
+          )}
         </div>
       ) : (
         <div className="overflow-x-auto rounded-3xl border border-border bg-card">
@@ -235,7 +307,7 @@ export default function DiscrepancyIndex({ reports, statuses, resolutions, filte
                     onClick={() => {
                       const params = Object.fromEntries(urlObj.searchParams.entries());
                       params['page'] = String(reports.current_page - 1);
-                      router.get(urlObj.pathname, params, { preserveScroll: true });
+                      router.get(urlObj.pathname, params, { preserveScroll: true, preserveState: true });
                     }}
                   >
                     ← Previous
@@ -247,7 +319,7 @@ export default function DiscrepancyIndex({ reports, statuses, resolutions, filte
                     onClick={() => {
                       const params = Object.fromEntries(urlObj.searchParams.entries());
                       params['page'] = String(reports.current_page + 1);
-                      router.get(urlObj.pathname, params, { preserveScroll: true });
+                      router.get(urlObj.pathname, params, { preserveScroll: true, preserveState: true });
                     }}
                   >
                     Next →

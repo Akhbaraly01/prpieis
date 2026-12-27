@@ -648,16 +648,29 @@ class AdminController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:120', 'unique:elections'],
             'type' => ['required', Rule::in(array_column(\App\Enums\ElectionType::cases(), 'value'))],
+            'state_id' => ['nullable', 'integer', 'exists:states,id'],
             'election_date' => ['required', 'date'],
             'status' => ['required', Rule::in(array_column(\App\Enums\ElectionStatus::cases(), 'value'))],
             'description' => ['nullable', 'string', 'max:5000'],
             'is_demo' => ['boolean'],
         ]);
 
+        $user = $request->user();
+        $electionStateId = $request->filled('state_id') ? (int) $request->input('state_id') : null;
+
+        if (! AgentScope::isNational($user)) {
+            // Scoped officers can only create elections for their own state.
+            abort_unless($user->state_id !== null, 403, 'Only national administrators can create national elections.');
+            $electionStateId = (int) $user->state_id;
+        }
+
+        $this->assertElectionManageable($request, null, $electionStateId);
+
         $election = Election::create([
             'name' => $request->input('name'),
             'slug' => $request->input('slug'),
             'type' => $request->input('type'),
+            'state_id' => $electionStateId,
             'election_date' => $request->input('election_date'),
             'status' => $request->input('status'),
             'description' => $request->input('description'),
@@ -677,15 +690,21 @@ class AdminController extends Controller
 
     public function updateElection(Request $request, Election $election)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:120', Rule::unique('elections')->ignore($election->id)],
             'type' => ['required', Rule::in(array_column(\App\Enums\ElectionType::cases(), 'value'))],
+            'state_id' => ['nullable', 'integer', 'exists:states,id'],
             'election_date' => ['required', 'date'],
             'status' => ['required', Rule::in(array_column(\App\Enums\ElectionStatus::cases(), 'value'))],
             'description' => ['nullable', 'string', 'max:5000'],
             'is_demo' => ['boolean'],
         ]);
+
+        $this->assertElectionManageable($request, $election);
+        if (array_key_exists('state_id', $validated) && $validated['state_id'] !== null) {
+            $this->assertElectionManageable($request, null, (int) $validated['state_id']);
+        }
 
         $oldValues = [
             'name' => $election->name,
@@ -700,6 +719,9 @@ class AdminController extends Controller
             'name' => $request->input('name'),
             'slug' => $request->input('slug'),
             'type' => $request->input('type'),
+            'state_id' => array_key_exists('state_id', $validated)
+                ? ($validated['state_id'] !== null ? (int) $validated['state_id'] : null)
+                : $election->state_id,
             'election_date' => $request->input('election_date'),
             'status' => $request->input('status'),
             'description' => $request->input('description'),
@@ -719,6 +741,8 @@ class AdminController extends Controller
 
     public function destroyElection(Request $request, Election $election)
     {
+        $this->assertElectionManageable($request, $election);
+
         if ($election->candidates()->exists() || $election->submissions()->exists() || PollingUnitResult::query()->where('election_id', $election->id)->exists()) {
             return back()->with('error', 'This election already has candidates or results and cannot be deleted. Archive it instead to preserve the record.');
         }
@@ -1142,6 +1166,12 @@ class AdminController extends Controller
             'is_demo' => ['nullable', 'boolean'],
         ]);
 
+        $targetElection = Election::query()->findOrFail($validated['election_id']);
+        $this->assertElectionManageable($request, $targetElection);
+        if (! empty($validated['state_id'])) {
+            $this->assertElectionManageable($request, null, (int) $validated['state_id']);
+        }
+
         abort_if(
             ElectionCandidate::query()
                 ->where('election_id', $validated['election_id'])
@@ -1182,6 +1212,13 @@ class AdminController extends Controller
             'is_demo' => ['nullable', 'boolean'],
         ]);
 
+        $targetElection = Election::query()->findOrFail($validated['election_id']);
+        $this->assertElectionManageable($request, $candidate->election);
+        $this->assertElectionManageable($request, $targetElection);
+        if (! empty($validated['state_id'])) {
+            $this->assertElectionManageable($request, null, (int) $validated['state_id']);
+        }
+
         abort_if(
             ElectionCandidate::query()
                 ->where('election_id', $validated['election_id'])
@@ -1218,6 +1255,8 @@ class AdminController extends Controller
 
     public function destroyCandidate(Request $request, ElectionCandidate $candidate)
     {
+        $this->assertElectionManageable($request, $candidate->election);
+
         if (PollingUnitResult::query()->where('election_candidate_id', $candidate->id)->exists()) {
             return back()->with('error', 'This candidate already has polling-unit results and cannot be deleted. Correct the record instead to preserve the audit trail.');
         }
@@ -1234,6 +1273,29 @@ class AdminController extends Controller
         );
 
         return back()->with('success', "Candidate {$candidateName} deleted successfully.");
+    }
+
+    /**
+     * Non-national officers may only manage elections inside their own
+     * state. National elections (no state) and other states' elections are
+     * out of reach even with a manage permission, so a scoped role can
+     * never override another area's records.
+     */
+    private function assertElectionManageable(Request $request, ?Election $election, ?int $targetStateId = null): void
+    {
+        $user = $request->user();
+
+        if ($user === null || AgentScope::isNational($user)) {
+            return;
+        }
+
+        $effectiveStateId = $targetStateId ?? $election?->state_id;
+
+        abort_unless(
+            $user->state_id !== null && $effectiveStateId !== null && (int) $effectiveStateId === (int) $user->state_id,
+            403,
+            'This election is outside your assigned area.'
+        );
     }
 
     public function geography(Request $request): Response

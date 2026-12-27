@@ -163,6 +163,9 @@ class DiscrepancyReportController extends Controller
             $query->where(function ($q) use ($search): void {
                 $q->where('reference', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhere('reported_by_name', 'like', "%{$search}%")
+                    ->orWhere('reported_by_email', 'like', "%{$search}%")
+                    ->orWhereHas('election', fn ($e) => $e->where('name', 'like', "%{$search}%"))
                     ->orWhereHas('pollingUnit', fn ($pu) => $pu
                         ->where('name', 'like', "%{$search}%")
                         ->orWhere('code', 'like', "%{$search}%"));
