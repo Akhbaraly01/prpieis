@@ -211,10 +211,12 @@ export default function SubmissionCreate({
         election_groups.find((group) => group.value === value)?.label ?? value;
 
     useEffect(() => {
-        if (selectedElection) return;
-
+        // Auto-allocate when the active type (or the whole relevant set) has
+        // exactly one election — including switching when the user picks a
+        // different type chip after an election was already selected.
         if (activeElections.length === 1) {
             const election = activeElections[0];
+            if (selectedElection?.slug === election.slug) return;
             setSelectedElection(election);
             form.setData('election_slug', election.slug);
             form.setData('polling_unit_code', lockedPollingUnit?.polling_unit_code ?? '');
@@ -231,7 +233,7 @@ export default function SubmissionCreate({
 
             loadCandidates(election.slug, lockedPollingUnit?.state_code ?? election.state_code ?? undefined);
         }
-    }, [selectedType, activeElections, lockedPollingUnit]);
+    }, [selectedType, activeElections, lockedPollingUnit, selectedElection]);
 
     useEffect(() => {
         if (! lockedPollingUnit) return;
