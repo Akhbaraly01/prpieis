@@ -95,6 +95,7 @@ export default function SubmissionCreate({
     const [selectedType, setSelectedType] = useState<string | null>(null);
     const [candidates, setCandidates] = useState<Candidate[]>([]);
     const [candidatesLoading, setCandidatesLoading] = useState(false);
+    const [candidatesError, setCandidatesError] = useState<string | null>(null);
     const candidateRequest = useRef(0);
     const [geoSelection, setGeoSelection] = useState<GeoSelection | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -120,26 +121,45 @@ export default function SubmissionCreate({
         evidence_files: [] as File[],
     });
 
-    const loadCandidates = (slug: string, stateCode?: string) => {
+    const loadCandidates = async (slug: string, stateCode?: string) => {
         const query = stateCode ? `?state=${encodeURIComponent(stateCode)}` : '';
         const requestId = ++candidateRequest.current;
+        const url = `/api/elections/${encodeURIComponent(slug)}/candidates${query}`;
 
         setCandidatesLoading(true);
+        setCandidatesError(null);
 
-        fetch(`/api/elections/${encodeURIComponent(slug)}/candidates${query}`)
-            .then((res) => {
+        // Retry transient failures (e.g. the free-tier server waking up and
+        // answering 502 for the first request) before giving up, so a slow
+        // cold start never masquerades as "no candidates published".
+        for (let attempt = 0; attempt < 4; attempt++) {
+            try {
+                const res = await fetch(url);
                 if (! res.ok) throw new Error('Failed to load candidates.');
-                return res.json();
-            })
-            .then((data: Candidate[]) => {
-                if (requestId === candidateRequest.current) setCandidates(data);
-            })
-            .catch(() => {
-                if (requestId === candidateRequest.current) setCandidates([]);
-            })
-            .finally(() => {
-                if (requestId === candidateRequest.current) setCandidatesLoading(false);
-            });
+
+                const data = (await res.json()) as Candidate[];
+                if (requestId === candidateRequest.current) {
+                    setCandidates(data);
+                    setCandidatesError(null);
+                    setCandidatesLoading(false);
+                }
+                return;
+            } catch {
+                if (requestId !== candidateRequest.current) return;
+                if (attempt < 3) {
+                    await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
+                    if (requestId !== candidateRequest.current) return;
+                }
+            }
+        }
+
+        if (requestId === candidateRequest.current) {
+            setCandidates([]);
+            setCandidatesError(
+                'The candidate list could not be loaded. The server may still be waking up — please retry.',
+            );
+            setCandidatesLoading(false);
+        }
     };
 
     const resetBallotState = () => {
@@ -246,6 +266,7 @@ export default function SubmissionCreate({
         } else {
             setCandidates([]);
             setCandidatesLoading(false);
+            setCandidatesError(null);
         }
     };
 
@@ -259,6 +280,7 @@ export default function SubmissionCreate({
                 setSelectedElection(null);
                 setCandidates([]);
                 setCandidatesLoading(false);
+                setCandidatesError(null);
                 setGeoSelection(null);
                 if (fileInputRef.current) {
                     fileInputRef.current.value = '';
@@ -616,11 +638,40 @@ export default function SubmissionCreate({
                             )}
 
                             {form.data.polling_unit_code && candidatesLoading && (
-                                <p className="mb-4 text-sm text-muted">Loading candidates...</p>
+                                <p className="mb-4 text-sm text-muted">
+                                    Loading candidates...{' '}
+                                    <span className="text-xs">
+                                        (the server may be waking up — this can take up to a minute)
+                                    </span>
+                                </p>
                             )}
 
                             {form.data.polling_unit_code &&
                                 ! candidatesLoading &&
+                                candidatesError && (
+                                    <div className="mb-4 glass-card rounded-3xl px-4 py-3">
+                                        <p className="text-sm text-danger">{candidatesError}</p>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                selectedElection &&
+                                                loadCandidates(
+                                                    selectedElection.slug,
+                                                    lockedPollingUnit?.state_code ??
+                                                        selectedElection.state_code ??
+                                                        undefined,
+                                                )
+                                            }
+                                            className="mt-2 rounded-xl border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground transition hover:bg-muted"
+                                        >
+                                            Retry loading candidates
+                                        </button>
+                                    </div>
+                                )}
+
+                            {form.data.polling_unit_code &&
+                                ! candidatesLoading &&
+                                ! candidatesError &&
                                 candidates.length === 0 && (
                                     <p className="mb-4 glass-card rounded-3xl px-4 py-3 text-sm text-muted">
                                         No candidates have been published for this election yet.
