@@ -34,9 +34,9 @@ class SecurityHeaders
             $response->headers->set('Content-Security-Policy', $this->contentSecurityPolicy($nonce));
         }
 
-        if ($request->isSecure()) {
-            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
-        }
+        // Production is always behind HTTPS (Render/Cloudflare terminate TLS);
+        // send HSTS unconditionally so proxy detection can never drop it.
+        $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 
         return $response;
     }
