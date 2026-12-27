@@ -31,9 +31,10 @@ type Candidate = {
 type Props = {
     elections: Election[];
     states: State[];
+    user?: { name: string; email: string } | null;
 };
 
-export default function DiscrepancyCreate({ elections, states }: Props) {
+export default function DiscrepancyCreate({ elections, states, user = null }: Props) {
     const [selectedElection, setSelectedElection] = useState<Election | null>(null);
     const [candidates, setCandidates] = useState<Candidate[]>([]);
     const [geoSelection, setGeoSelection] = useState<GeoSelection | null>(null);
@@ -41,12 +42,14 @@ export default function DiscrepancyCreate({ elections, states }: Props) {
     const form = useForm({
         election_id: '',
         polling_unit_id: '',
+        reported_by_name: user?.name ?? '',
+        reported_by_email: user?.email ?? '',
         description: '',
         agent_reported_votes: {} as Record<number, number>,
         inec_reported_votes: {} as Record<number, number>,
     });
 
-    const loadCandidates = (electionId: string, stateCode?: string) => {
+    const loadCandidates = async (electionId: string, stateCode?: string) => {
         const slug = elections.find((e) => String(e.id) === electionId)?.slug;
         if (! slug) {
             setCandidates([]);
@@ -54,11 +57,24 @@ export default function DiscrepancyCreate({ elections, states }: Props) {
         }
 
         const query = stateCode ? `?state=${encodeURIComponent(stateCode)}` : '';
+        const url = `/api/elections/${encodeURIComponent(slug)}/candidates${query}`;
 
-        fetch(`/api/elections/${encodeURIComponent(slug)}/candidates${query}`)
-            .then((res) => res.json())
-            .then((data: Candidate[]) => setCandidates(data))
-            .catch(() => setCandidates([]));
+        // Retry transient failures (e.g. cold-start 502s) before giving up.
+        for (let attempt = 0; attempt < 4; attempt++) {
+            try {
+                const res = await fetch(url);
+                if (! res.ok) throw new Error('Failed to load candidates.');
+
+                setCandidates((await res.json()) as Candidate[]);
+                return;
+            } catch {
+                if (attempt < 3) {
+                    await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
+                }
+            }
+        }
+
+        setCandidates([]);
     };
 
     const handleElectionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -116,6 +132,8 @@ export default function DiscrepancyCreate({ elections, states }: Props) {
     const canSubmit =
         !! form.data.election_id &&
         !! form.data.polling_unit_id &&
+        form.data.reported_by_name.trim().length >= 2 &&
+        /.+@.+\..+/.test(form.data.reported_by_email.trim()) &&
         form.data.description.trim().length >= 10 &&
         ! form.processing;
 
@@ -125,11 +143,11 @@ export default function DiscrepancyCreate({ elections, states }: Props) {
 
             <div className="mb-6">
                 <a
-                    href="/discrepancies"
+                    href={user ? '/discrepancies' : '/'}
                     className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground"
                 >
                     <ArrowLeft className="size-4" aria-hidden="true" />
-                    Back to discrepancy reports
+                    {user ? 'Back to discrepancy reports' : 'Back to home'}
                 </a>
                 <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
                     Report a Discrepancy
@@ -217,7 +235,51 @@ export default function DiscrepancyCreate({ elections, states }: Props) {
                         </div>
 
                         <div className="glass rounded-3xl p-6">
-                            <h2 className="mb-2 text-lg font-semibold">4. Candidate Figures (optional)</h2>
+                            <h2 className="mb-2 text-lg font-semibold">4. Your Contact Details</h2>
+                            <p className="mb-4 text-sm text-muted">
+                                No account is needed to report. Leave your name and email so reviewers can
+                                follow up with you about this report.
+                            </p>
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <div>
+                                    <label className="mb-1 block text-sm font-medium text-muted">
+                                        Your full name
+                                    </label>
+                                    <Input
+                                        type="text"
+                                        value={form.data.reported_by_name}
+                                        onChange={(e) => form.setData('reported_by_name', e.target.value)}
+                                        placeholder="e.g. Adaeze Okafor"
+                                        className="w-full"
+                                    />
+                                    {form.errors.reported_by_name && (
+                                        <p className="mt-2 text-sm text-danger">
+                                            {form.errors.reported_by_name}
+                                        </p>
+                                    )}
+                                </div>
+                                <div>
+                                    <label className="mb-1 block text-sm font-medium text-muted">
+                                        Email address
+                                    </label>
+                                    <Input
+                                        type="email"
+                                        value={form.data.reported_by_email}
+                                        onChange={(e) => form.setData('reported_by_email', e.target.value)}
+                                        placeholder="you@example.com"
+                                        className="w-full"
+                                    />
+                                    {form.errors.reported_by_email && (
+                                        <p className="mt-2 text-sm text-danger">
+                                            {form.errors.reported_by_email}
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="glass rounded-3xl p-6">
+                            <h2 className="mb-2 text-lg font-semibold">5. Candidate Figures (optional)</h2>
                             <p className="mb-4 text-sm text-muted">
                                 If you have both sets of figures for this polling unit, enter them per
                                 candidate so reviewers can compare them directly.

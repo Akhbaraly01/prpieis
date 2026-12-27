@@ -76,6 +76,11 @@ Route::get('privacy', [PublicContentController::class, 'privacy'])->name('privac
 Route::get('terms', [PublicContentController::class, 'terms'])->name('terms');
 Route::get('coverage', [PublicContentController::class, 'coverage'])->name('coverage');
 
+// Public discrepancy reporting — no account needed. Guests may only create
+// reports (throttled); listing/reviewing stays inside the auth group below.
+Route::get('discrepancies/create', [DiscrepancyReportController::class, 'create'])->name('discrepancies.create');
+Route::post('discrepancies', [DiscrepancyReportController::class, 'store'])->middleware('throttle:6,1')->name('discrepancies.store');
+
 Route::middleware('guest')->group(function (): void {
     Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
@@ -97,8 +102,6 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::delete('evidence/{evidence_file}', [EvidenceUploadController::class, 'destroy'])->name('evidence.destroy');
 
     Route::get('discrepancies', [DiscrepancyReportController::class, 'index'])->name('discrepancies.index');
-    Route::get('discrepancies/create', [DiscrepancyReportController::class, 'create'])->name('discrepancies.create');
-    Route::post('discrepancies', [DiscrepancyReportController::class, 'store'])->name('discrepancies.store');
     Route::get('discrepancies/{report}', [DiscrepancyReportController::class, 'show'])->name('discrepancies.show');
     Route::put('discrepancies/{report}', [DiscrepancyReportController::class, 'update'])->name('discrepancies.update');
     Route::delete('discrepancies/{report}', [DiscrepancyReportController::class, 'destroy'])->name('discrepancies.destroy');

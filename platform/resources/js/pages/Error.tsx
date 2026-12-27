@@ -1,5 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
-import { PublicLayout } from '@/layouts/PublicLayout';
+import { Head } from '@inertiajs/react';
 
 type Props = {
     status: number;
@@ -13,30 +12,35 @@ const messages: Record<number, string> = {
     500: 'Something went wrong on our side. Please try again shortly.',
 };
 
+// Standalone by design: exception rendering bypasses the shared-props
+// middleware, so this page must not depend on layout/shared data.
 export default function Error({ status }: Props) {
     const message = messages[status] ?? 'This page could not be displayed.';
 
     return (
-        <PublicLayout>
+        <>
             <Head title={`${status} — Error`} />
-            <div className="container-page flex flex-col items-center py-16 text-center sm:py-24">
-                <p className="text-6xl font-bold tracking-tight text-primary sm:text-7xl">{status}</p>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-base">{message}</p>
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                    <Link
-                        href="/"
-                        className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90"
-                    >
-                        Back to home
-                    </Link>
-                    <Link
-                        href="/elections"
-                        className="inline-flex h-11 items-center rounded-full border border-border bg-card px-5 text-sm font-semibold text-foreground transition hover:bg-muted"
-                    >
-                        Browse elections
-                    </Link>
+            <div className="flex min-h-screen items-center justify-center bg-background px-4 py-16">
+                <div className="w-full max-w-md text-center">
+                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">REITS</p>
+                    <p className="mt-6 text-6xl font-bold tracking-tight text-primary sm:text-7xl">{status}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{message}</p>
+                    <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                        <a
+                            href="/"
+                            className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90"
+                        >
+                            Back to home
+                        </a>
+                        <a
+                            href="/elections"
+                            className="inline-flex h-11 items-center rounded-full border border-border bg-card px-5 text-sm font-semibold text-foreground transition hover:bg-muted"
+                        >
+                            Browse elections
+                        </a>
+                    </div>
                 </div>
             </div>
-        </PublicLayout>
+        </>
     );
 }

@@ -37,6 +37,10 @@ class DiscrepancyReportController extends Controller
 
         return Inertia::render('discrepancy/create', [
             'elections' => $elections,
+            'user' => $request->user() ? [
+                'name' => $request->user()->fullName() ?? $request->user()->name,
+                'email' => $request->user()->email,
+            ] : null,
             'states' => State::query()
                 ->orderBy('name')
                 ->get()
@@ -80,6 +84,14 @@ class DiscrepancyReportController extends Controller
             ],
             $request->user()?->id,
         );
+
+        // Guests have no account to view the report detail page with, so send
+        // them back to the form with their reference instead of a 403/login.
+        if ($request->user() === null) {
+            return redirect()
+                ->route('discrepancies.create')
+                ->with('success', "Discrepancy report {$report->reference} submitted successfully. Please keep this reference — a reviewer will follow up by email.");
+        }
 
         return redirect()
             ->route('discrepancies.show', $report)
