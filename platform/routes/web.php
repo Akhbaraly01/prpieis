@@ -167,6 +167,9 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     // Admin web console — role-gated sections
     // ========================================================================
     Route::prefix('admin')->name('admin.')->group(function (): void {
+        // Bare /admin — send officers to their scoped dashboard.
+        Route::get('/', fn () => redirect()->route('admin.dashboard'))->name('index');
+
         // Dashboard — any admin-console role.
         Route::get('dashboard', [AdminController::class, 'dashboard'])
             ->middleware('role-permission:super_admin,admin,party_admin,analyst_admin,state_admin,lga_admin,situation_room_admin,super_agent,agent,viewer|roles.permissions.manage')
