@@ -22,6 +22,8 @@ type DiscrepancyReport = {
   reported_by: { name: string | null; email: string | null } | null;
   reported_by_name: string | null;
   reported_by_email: string | null;
+  reported_by_phone: string | null;
+  reported_by_address: string | null;
   description: string | null;
   agent_reported_votes: Record<string, number> | null;
   inec_reported_votes: Record<string, number> | null;
@@ -143,6 +145,12 @@ export default function DiscrepancyShow({ report }: Props) {
           <p className="text-sm font-medium text-muted">Reported By</p>
           <p className="mt-1 text-lg font-semibold">{report.reported_by_name ?? 'Anonymous'}</p>
           <p className="mt-1 text-xs text-muted">{report.reported_by_email}</p>
+          {report.reported_by_phone && (
+            <p className="mt-1 text-xs text-muted">{report.reported_by_phone}</p>
+          )}
+          {report.reported_by_address && (
+            <p className="mt-1 text-xs text-muted">{report.reported_by_address}</p>
+          )}
         </div>
       </div>
 

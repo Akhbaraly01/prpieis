@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 #[Fillable([
     'election_id', 'state_id', 'lga_id', 'ward_id', 'polling_unit_id',
     'submission_id', 'reported_by', 'reported_by_name', 'reported_by_email',
+    'reported_by_phone', 'reported_by_address',
     'description', 'agent_reported_votes', 'inec_reported_votes',
     'evidence_files', 'status', 'reviewed_by', 'reviewed_at', 'review_notes',
     'resolution',

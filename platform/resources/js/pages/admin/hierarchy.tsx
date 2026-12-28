@@ -327,7 +327,8 @@ export default function AdminHierarchy() {
                     </Badge>
                 </h2>
                 <div className="mt-4 overflow-x-auto">
-                    <table className="w-full min-w-[720px] text-left text-sm">
+                    <div className="overflow-x-auto">
+<table className="w-full min-w-[720px] text-left text-sm">
                         <thead className="text-xs uppercase tracking-wide text-muted-foreground">
                             <tr>
                                 <th className="px-3 py-2">Reference</th>
@@ -380,6 +381,7 @@ export default function AdminHierarchy() {
                             )}
                         </tbody>
                     </table>
+</div>
                 </div>
             </div>
         </AdminLayout>

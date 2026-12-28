@@ -129,7 +129,8 @@ export default function SubmissionIndex({ submissions, statuses, selectedStatus 
                 </div>
             ) : (
                 <div className="overflow-x-auto rounded-3xl border border-border bg-card">
-                    <table className="w-full min-w-[720px] text-left text-sm">
+                    <div className="overflow-x-auto">
+<table className="w-full min-w-[720px] text-left text-sm">
                         <thead className="bg-foreground/[0.02]">
                             <tr>
                                 <th className="px-5 py-3 font-medium text-muted">Reference</th>
@@ -207,6 +208,7 @@ export default function SubmissionIndex({ submissions, statuses, selectedStatus 
                             ))}
                         </tbody>
                     </table>
+</div>
 
                     {submissions.last_page > 1 && (
                         <div className="mt-6 flex items-center justify-between">

@@ -67,7 +67,8 @@ export default function AdminAuditLogs({ logs }: Props) {
             {can('audit_logs.audit_logs.view') && (
                 <div className="glass-card rounded-3xl shadow-sm ring-1 ring-transparent overflow-hidden">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-[720px] text-sm">
+                        <div className="overflow-x-auto">
+<table className="w-full min-w-[720px] text-sm">
                             <thead className="bg-muted/50 text-muted-foreground">
                                 <tr>
                                     <th className="px-4 py-3 text-left">Action</th>
@@ -106,6 +107,7 @@ export default function AdminAuditLogs({ logs }: Props) {
                                 )}
                             </tbody>
                         </table>
+</div>
                     </div>
                 </div>
             )}

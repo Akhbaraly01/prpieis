@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/Input';
 import { PublicLayout } from '@/layouts/PublicLayout';
 import { AlertTriangle, ArrowLeft, Info } from 'lucide-react';
 import { CascadingSelect, type GeoSelection } from '@/components/submission/CascadingSelect';
+import SearchSelect from '@/components/ui/SearchSelect';
 
 type Election = {
     id: number;
@@ -44,6 +45,8 @@ export default function DiscrepancyCreate({ elections, states, user = null }: Pr
         polling_unit_id: '',
         reported_by_name: user?.name ?? '',
         reported_by_email: user?.email ?? '',
+        reported_by_phone: '',
+        reported_by_address: '',
         description: '',
         agent_reported_votes: {} as Record<number, number>,
         inec_reported_votes: {} as Record<number, number>,
@@ -77,8 +80,7 @@ export default function DiscrepancyCreate({ elections, states, user = null }: Pr
         setCandidates([]);
     };
 
-    const handleElectionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const id = e.target.value;
+    const handleElectionChange = (id: string) => {
         const election = elections.find((item) => String(item.id) === id) ?? null;
 
         setSelectedElection(election);
@@ -134,6 +136,8 @@ export default function DiscrepancyCreate({ elections, states, user = null }: Pr
         !! form.data.polling_unit_id &&
         form.data.reported_by_name.trim().length >= 2 &&
         /.+@.+\..+/.test(form.data.reported_by_email.trim()) &&
+        (! user || form.data.reported_by_phone.trim().length >= 7) &&
+        (! user || form.data.reported_by_address.trim().length >= 5) &&
         form.data.description.trim().length >= 10 &&
         ! form.processing;
 
@@ -174,18 +178,19 @@ export default function DiscrepancyCreate({ elections, states, user = null }: Pr
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                 <div className="glass rounded-3xl p-6">
                     <h2 className="mb-4 text-lg font-semibold">1. Select Election</h2>
-                    <select
-                        value={form.data.election_id}
-                        onChange={handleElectionChange}
-                        className="w-full max-w-md rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/25"
-                    >
-                        <option value="">Choose an election</option>
-                        {elections.map((election) => (
-                            <option key={election.id} value={election.id}>
-                                {election.name} ({election.type_label} — {election.status_label})
-                            </option>
-                        ))}
-                    </select>
+                    <SearchSelect
+                        className="max-w-md"
+                        value={form.data.election_id || null}
+                        onChange={(value) => handleElectionChange(value ?? '')}
+                        options={elections.map((election) => ({
+                            value: String(election.id),
+                            label: `${election.name} (${election.type_label} — ${election.status_label})`,
+                            group: election.type_label,
+                            keywords: `${election.slug} ${election.status_label} ${election.election_date ?? ''}`,
+                        }))}
+                        placeholder="Choose an election"
+                        searchPlaceholder="Search elections by name, type or status…"
+                    />
                     {selectedElection && (
                         <div className="mt-3 flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3">
                             <Info className="mt-0.5 size-4 text-primary" aria-hidden="true" />
@@ -237,8 +242,8 @@ export default function DiscrepancyCreate({ elections, states, user = null }: Pr
                         <div className="glass rounded-3xl p-6">
                             <h2 className="mb-2 text-lg font-semibold">4. Your Contact Details</h2>
                             <p className="mb-4 text-sm text-muted">
-                                No account is needed to report. Leave your name and email so reviewers can
-                                follow up with you about this report.
+                                No account is needed to report. Leave your name, email, phone and
+                                address so reviewers can follow up with you about this report.
                             </p>
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <div>
@@ -272,6 +277,41 @@ export default function DiscrepancyCreate({ elections, states, user = null }: Pr
                                     {form.errors.reported_by_email && (
                                         <p className="mt-2 text-sm text-danger">
                                             {form.errors.reported_by_email}
+                                        </p>
+                                    )}
+                                </div>
+                                <div className="sm:col-span-2">
+                                    <label className="mb-1 block text-sm font-medium text-muted">
+                                        Phone number
+                                    </label>
+                                    <Input
+                                        type="tel"
+                                        inputMode="tel"
+                                        value={form.data.reported_by_phone}
+                                        onChange={(e) => form.setData('reported_by_phone', e.target.value)}
+                                        placeholder="+234 800 123 4567"
+                                        className="w-full"
+                                    />
+                                    {form.errors.reported_by_phone && (
+                                        <p className="mt-2 text-sm text-danger">
+                                            {form.errors.reported_by_phone}
+                                        </p>
+                                    )}
+                                </div>
+                                <div className="sm:col-span-2">
+                                    <label className="mb-1 block text-sm font-medium text-muted">
+                                        Address
+                                    </label>
+                                    <textarea
+                                        value={form.data.reported_by_address}
+                                        onChange={(e) => form.setData('reported_by_address', e.target.value)}
+                                        rows={2}
+                                        placeholder="House, street, area, city, state"
+                                        className="w-full rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/25"
+                                    />
+                                    {form.errors.reported_by_address && (
+                                        <p className="mt-2 text-sm text-danger">
+                                            {form.errors.reported_by_address}
                                         </p>
                                     )}
                                 </div>

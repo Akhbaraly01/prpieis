@@ -243,7 +243,8 @@ export default function DiscrepancyIndex({ reports, statuses, resolutions, filte
         </div>
       ) : (
         <div className="overflow-x-auto rounded-3xl border border-border bg-card">
-          <table className="w-full min-w-[720px] text-left text-sm">
+          <div className="overflow-x-auto">
+<table className="w-full min-w-[720px] text-left text-sm">
             <thead className="bg-foreground/[0.02]">
               <tr>
                 <th className="px-5 py-3 font-medium text-muted">Reference</th>
@@ -294,6 +295,7 @@ export default function DiscrepancyIndex({ reports, statuses, resolutions, filte
               ))}
             </tbody>
           </table>
+</div>
 
           {reports.last_page > 1 && (
             <div className="mt-6 flex items-center justify-between">

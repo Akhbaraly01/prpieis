@@ -365,7 +365,8 @@ export default function ElectionShow({ election, live, children, candidates, sou
                                 </div>
                             ) : (
                                 <div className="glass mt-4 overflow-x-auto rounded-3xl">
-                                    <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+                                    <div className="overflow-x-auto">
+<table className="w-full min-w-[40rem] border-collapse text-left text-sm">
                                         <caption className="sr-only">
                                             {useLive ? 'Live field' : 'Declared'} candidate standings for {election.name}
                                         </caption>
@@ -454,6 +455,7 @@ export default function ElectionShow({ election, live, children, candidates, sou
                                             })}
                                         </tbody>
                                     </table>
+</div>
                                 </div>
                             )}
                         </section>
